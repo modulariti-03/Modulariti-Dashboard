@@ -56,7 +56,7 @@ const employeesData = [
       },
       {
         title: 'Client Follow Up',
-        url: 'https://script.google.com/macros/s/AKfycbwn8ULUXZT6-rGIxGywiXDAKCemjqdmIdAt7oR6IiIskPRj9vvzpXtcnnDiXqWwGANPfA/exec'
+        url: 'https://script.google.com/macros/s/AKfycbwn8ULUXZT6-rGIxGywiXDAKCemjqdmIdAt7oR6IiIskPRj9vvzpXtcnnDiXqWwGANPfA/exec?page=edit'
       },
       {
         title: 'Enquiry Capture Updation',
