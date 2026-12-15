@@ -3,76 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
- <link rel="icon" type="image/png" href="favicon\favicon-96x96.png" sizes="96x96" />
-<link rel="icon" type="image/svg+xml" href="favicon\favicon.svg" />
-<link rel="shortcut icon" href="favicon\favicon.ico" />
-<link rel="apple-touch-icon" sizes="180x180" href="favicon\apple-touch-icon.png" />
-<link rel="manifest" href="favicon\site.webmanifest" />
-  <title>Company Dashboard</title>
-  
+  <link rel="icon" type="image/png" href="favicon/favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="favicon/favicon.svg" />
+  <link rel="shortcut icon" href="favicon/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png" />
+  <link rel="manifest" href="favicon/site.webmanifest" />
+  <title>MODULARITI</title>
+
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="navbar.css">
 
-   <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
-<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-<link rel="shortcut icon" href="/favicon.ico" />
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-<link rel="manifest" href="/site.webmanifest" />
-  <!-- Custom Styles for Dynamic Sheet Modal Table -->
   <style>
-    .sheet-table-wrapper {
-      width: 100%;
-      max-height: 520px;
-      overflow: auto;
-      border: 1px solid #e2e8f0;
-      border-radius: 8px;
-      background: #ffffff;
-    }
-    .dynamic-sheet-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.88rem;
-      text-align: left;
-    }
-    .dynamic-sheet-table thead th {
-      position: sticky;
-      top: 0;
-      background-color: #f8fafc;
-      color: #0f172a;
-      font-weight: 700;
-      padding: 12px 14px;
-      border-bottom: 2px solid #cbd5e1;
-      white-space: nowrap;
-      z-index: 10;
-    }
-    .dynamic-sheet-table tbody td {
-      padding: 10px 14px;
-      border-bottom: 1px solid #e2e8f0;
-      color: #334155;
-      vertical-align: top;
-    }
-    .dynamic-sheet-table tbody tr:hover {
-      background-color: #f1f5f9;
-    }
-    .badge-filter-info {
-      background: #f3b56a;
-      color: #f79927;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 600;
-    }
-    .modal-table-search {
-      padding: 6px 12px;
-      border: 1px solid #f6ab34;
-      border-radius: 6px;
-      font-size: 0.85rem;
-      width: 220px;
-    }
-
-
-    
-   
     #sheetDataModal.modal-overlay {
       display: none;
       position: fixed !important;
@@ -187,10 +129,22 @@
       border-bottom: 1px solid #e2e8f0;
       color: #334155;
       vertical-align: top;
+      white-space: pre-line;
     }
 
     .dynamic-sheet-table tbody tr:hover {
       background-color: #f8fafc;
+    }
+
+    /* Equal column width for Daily Report */
+    .dynamic-sheet-table.fixed-equal-cols {
+      table-layout: fixed;
+    }
+    .dynamic-sheet-table.fixed-equal-cols thead th,
+    .dynamic-sheet-table.fixed-equal-cols tbody td {
+      white-space: pre-line;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
     }
 
     .badge-filter-info {
@@ -209,7 +163,6 @@
       font-size: 0.85rem;
       width: 240px;
     }
-  
   </style>
 </head>
 <body>
@@ -220,116 +173,95 @@
     }
   </script>
 
-  <div class="app-container">
-    <aside class="sidebar">
-      <div>
-        <div class="sidebar-header">
-          <img src="Modulariti_Logo.png" alt="Company Logo" class="logo" onerror="this.src='https://via.placeholder.com/180x50?text=Avaniysh+Interior'">
-        </div>
-        <nav class="sidebar-nav">
-          <ul>
-            <li>
-              <a href="documents.html" class="nav-btn">
-                <i class="fa-solid fa-file-contract"></i> <span>About Company</span>
-              </a>
-            </li>
-            <li>
-              <a href="index.html" class="nav-btn">
-                <i class="fa-solid fa-house"></i> <span>Sales Overview</span>
-              </a>
-            </li>
-            <li>
-              <a href="employee.html" class="nav-btn">
-                <i class="fa-solid fa-users"></i> <span>BDM</span>
-              </a>
-            </li>
-            <li>
-              <a href="systems.html" class="nav-btn" data-target="system-view">
-                <i class="fa-solid fa-gears"></i> <span>Systems</span>
-              </a>
-            </li>
-            <li>
-              <a href="CRM.html" class="nav-btn active" data-target="system-view">
-                 <i class="fa-solid fa-handshake"></i> <span>CRM</span>
-              </a>
-            </li>
-            <li>
-              <a href="MIS.html" class="nav-btn" data-target="system-view">
-                <i class="fa-solid fa-chart-line"></i> <span>MIS</span>
-              </a>
-            </li>
-          </ul>
-        </nav>
-      </div>
+ <header class="topnav" id="topnav">
+    <div class="topnav-brand">
+      <img src="Modulariti_Logo.png" alt="MODULARITI Logo" class="topnav-logo" onerror="this.src='https://via.placeholder.com/180x50?text=MODULARITI'">
+    </div>
 
-      <div class="sidebar-footer">
-        <p style="font-size: 11px; margin-bottom: 6px; text-align: center;">© <span id="year"></span> MODULARITI. All Rights Reserved.</p>
-        <button class="btn-logout" onclick="logout()">
-          <i class="fa-solid fa-right-from-bracket"></i> <span>Sign Out</span>
+<button class="topnav-toggle" onclick="toggleNav()" aria-label="Menu">
+  <i class="fa-solid fa-bars"></i>
+</button>
+
+    <nav class="topnav-menu">
+      <a href="documents.html" class="topnav-link"><i class="fa-solid fa-file-contract"></i><span>ABOUT COMPANY</span></a>
+      <a href="index.html" class="topnav-link"><i class="fa-solid fa-house"></i><span>SALES OVERVIEW</span></a>
+      <a href="employee.html" class="topnav-link"><i class="fa-solid fa-users"></i><span>BDM</span></a>
+      <a href="systems.html" class="topnav-link"><i class="fa-solid fa-gears"></i><span>SYSTEMS</span></a>
+      <a href="CRM.html" class="topnav-link active"><i class="fa-solid fa-handshake"></i><span>CRM</span></a>
+      <a href="MIS.html" class="topnav-link"><i class="fa-solid fa-chart-line"></i><span>MIS</span></a>
+    </nav>
+    <button class="topnav-logout" onclick="logout()">
+      <i class="fa-solid fa-right-from-bracket"></i><span>Sign Out</span>
+    </button>
+  </header>
+
+  <main class="main-content">
+    <header class="page-header flex-header">
+      <div>
+        <h1 style="font-size: 1.5rem; font-weight: 700;">Systems Dashboards</h1>
+        <div class="header-divider"></div>
+      </div>
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="systemSearchInput" onkeyup="filterSystems()" placeholder="Search dashboard...">
+      </div>
+    </header>
+
+    <div class="systems-grid" id="systemsGrid">
+
+      <!-- Daily Report Card (Harshada Shirsale) -->
+      <div class="system-card">
+        <div class="system-card-header">
+          <div class="system-card-icon"><i class="fa-solid fa-clipboard-list"></i></div>
+          <div class="system-card-info"><h3>DAILY REPORT - CRM</h3></div>
+        </div>
+        <button type="button" class="btn-open-system" onclick="openSheetModal('dailyReport')">
+          <span>View Details</span> <i class="fa-solid fa-table"></i>
         </button>
       </div>
-    </aside>
 
-    <main class="main-content">
-      <header class="page-header flex-header">
-        <div>
-          <h1 style="font-size: 1.5rem; font-weight: 700;">Systems Dashboards</h1>
-          <div class="header-divider"></div>
+      <div class="system-card">
+        <div class="system-card-header">
+          <div class="system-card-icon"><i class="fa-solid fa-book-open"></i></div>
+          <div class="system-card-info"><h3>CATALOG</h3></div>
         </div>
-        <div class="search-box">
-          <i class="fa-solid fa-magnifying-glass"></i>
-          <input type="text" id="systemSearchInput" onkeyup="filterSystems()" placeholder="Search dashboard...">
-        </div>
-      </header>
-
-      <div class="systems-grid" id="systemsGrid">
-
-
-        <!-- NEW 5 CARDS -->
-        <div class="system-card">
-          <div class="system-card-header">
-            <div class="system-card-icon"><i class="fa-solid fa-book-open"></i></div>
-            <div class="system-card-info"><h3>Catalog</h3></div>
-          </div>
-          <button type="button" class="btn-open-system" onclick="openSheetModal('catalog')">
-            <span>View Details</span> <i class="fa-solid fa-table"></i>
-          </button>
-        </div>
-
-
-        <div class="system-card">
-          <div class="system-card-header">
-            <div class="system-card-icon"><i class="fa-solid fa-phone-volume"></i></div>
-            <div class="system-card-info"><h3>Call Record</h3></div>
-          </div>
-          <button type="button" class="btn-open-system" onclick="openSheetModal('callRecord')">
-            <span>View Last 5 Days</span> <i class="fa-solid fa-table"></i>
-          </button>
-        </div>
-
-        <div class="system-card">
-          <div class="system-card-header">
-            <div class="system-card-icon"><i class="fa-solid fa-envelope-open-text"></i></div>
-            <div class="system-card-info"><h3>Mail Record</h3></div>
-          </div>
-          <button type="button" class="btn-open-system" onclick="openSheetModal('mailRecord')">
-            <span>View Last 5 Days</span> <i class="fa-solid fa-table"></i>
-          </button>
-        </div>
-
-        <div class="system-card">
-          <div class="system-card-header">
-            <div class="system-card-icon"><i class="fa-solid fa-screwdriver-wrench"></i></div>
-            <div class="system-card-info"><h3>Service Camp</h3></div>
-          </div>
-          <button type="button" class="btn-open-system" onclick="openSheetModal('serviceCamp')">
-            <span>View Details</span> <i class="fa-solid fa-table"></i>
-          </button>
-        </div>
-
+        <button type="button" class="btn-open-system" onclick="openSheetModal('catalog')">
+          <span>View Details</span> <i class="fa-solid fa-table"></i>
+        </button>
       </div>
-    </main>
-  </div>
+
+      <div class="system-card">
+        <div class="system-card-header">
+          <div class="system-card-icon"><i class="fa-solid fa-phone-volume"></i></div>
+          <div class="system-card-info"><h3>CALL RECORD</h3></div>
+        </div>
+        <button type="button" class="btn-open-system" onclick="openSheetModal('callRecord')">
+          <span>View Last 5 Days</span> <i class="fa-solid fa-table"></i>
+        </button>
+      </div>
+
+      <div class="system-card">
+        <div class="system-card-header">
+          <div class="system-card-icon"><i class="fa-solid fa-envelope-open-text"></i></div>
+          <div class="system-card-info"><h3>MAIL RECORD</h3></div>
+        </div>
+        <button type="button" class="btn-open-system" onclick="openSheetModal('mailRecord')">
+          <span>View Last 5 Days</span> <i class="fa-solid fa-table"></i>
+        </button>
+      </div>
+
+      <div class="system-card">
+        <div class="system-card-header">
+          <div class="system-card-icon"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+          <div class="system-card-info"><h3>SERVICE CAMP</h3></div>
+        </div>
+        <button type="button" class="btn-open-system" onclick="openSheetModal('serviceCamp')">
+          <span>View Details</span> <i class="fa-solid fa-table"></i>
+        </button>
+      </div>
+
+    </div>
+  </main>
 
   <!-- MIS Modal (Existing) -->
   <div class="modal-overlay" id="misModal" onclick="closeMisModal(event)">
@@ -367,8 +299,6 @@
   </div>
 
   <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
-
     function logout() {
       sessionStorage.removeItem('isLoggedIn');
       window.location.href = 'login.html';
@@ -384,28 +314,45 @@
     }
 
     const SHEET_CONFIG = {
+      dailyReport: {
+        title: "Daily Report - CRM",
+        sheetId: "1Rr7qofjizKYkGuq-IGY2F5g9ymkP-KbhNtltRyhpm44",
+        gid: "755021398",
+        selectedCols: [1, 4, 5, 8],
+        customHeaders: [
+          "Name",
+          "Yesterday Work Done (MODULARITI)",
+          "Yesterday Work Done (AISPL)",
+          "Today's Work Planned"
+        ],
+        yesterdayOnly: true,
+        hideSearch: true,
+        equalColWidth: true,
+        dateColIndex: 2,
+        nameColIndex: 1,
+        targetName: "harshada shirsale"
+      },
       catalog: {
         title: "Catalog Details",
         sheetId: "1yjm-fc_-BD4I_jLdEIQy3CiNow7QjbT8zf3yvngePTE",
         gid: "0",
-        selectedCols: [0, 1, 2], 
+        selectedCols: [0, 1, 2],
         last5DaysOnly: false,
         dateColIndex: 1
       },
-      
       callRecord: {
         title: "Call Record",
         sheetId: "1Mcadrop9Jdh5UgdPmp4IKoKSyxYkBVDyDDhUg4M9-Xg",
         gid: "207631452",
-        selectedCols: [ 1, 2, 3, 4,5,6], 
+        selectedCols: [1, 2, 3, 4, 5, 6],
         last5DaysOnly: true,
-       dateColIndex: 1
+        dateColIndex: 1
       },
       mailRecord: {
         title: "Mail Record",
         sheetId: "12W9phknOOIzwRt-Cze-4511vujJc5rlnYB8dKja0qDw",
         gid: "239184326",
-        selectedCols: [1, 2, 3, 5], 
+        selectedCols: [1, 2, 3, 5],
         last5DaysOnly: true,
         dateColIndex: 1
       },
@@ -413,12 +360,11 @@
         title: "Service Camp Details",
         sheetId: "16m-5-eW1Gf0_wsS80b6k1InTyqN4u4zY77kjLMZCsNo",
         gid: "1295716919",
-        selectedCols: [1, 2, 3, 5,6,7], 
+        selectedCols: [1, 2, 3, 5, 6, 7],
         last5DaysOnly: false,
         dateColIndex: 1
       }
     };
-
 
     function parseSheetDate(cell) {
       if (!cell) return null;
@@ -434,9 +380,15 @@
         return null;
       }
 
-      const dmyMatch = fmtVal.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/);
-      if (dmyMatch) {
-        return new Date(Number(dmyMatch[3]), Number(dmyMatch[1]) - 1, Number(dmyMatch[2]));
+      const slashMatch = fmtVal.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/);
+      if (slashMatch) {
+        const part1 = Number(slashMatch[1]);
+        const part2 = Number(slashMatch[2]);
+        const year = Number(slashMatch[3]);
+        if (part1 > 12) {
+          return new Date(year, part2 - 1, part1);
+        }
+        return new Date(year, part1 - 1, part2);
       }
 
       let parsed = new Date(fmtVal);
@@ -450,10 +402,21 @@
       if (!config) return;
 
       document.getElementById("sheetModalTitle").innerHTML = `<i class="fa-solid fa-table" style="color: var(--primary-accent);"></i> ${config.title}`;
-      document.getElementById("sheetFilterBadge").textContent = config.last5DaysOnly
-        ? "Showing: Previous 5 Days"
-        : "Showing: All Records";
-      document.getElementById("modalTableSearch").value = "";
+
+      let badgeText = "Showing: All Records";
+      if (config.yesterdayOnly) {
+        const yest = new Date();
+        yest.setDate(yest.getDate() - 1);
+        badgeText = `Report (${yest.toLocaleDateString('en-GB')})`;
+      } else if (config.last5DaysOnly) {
+        badgeText = "Showing: Previous 5 Days";
+      }
+      document.getElementById("sheetFilterBadge").textContent = badgeText;
+
+      const searchInput = document.getElementById("modalTableSearch");
+      searchInput.value = "";
+      searchInput.style.display = config.hideSearch ? "none" : "inline-block";
+
       document.getElementById("sheetStatusText").textContent = "Fetching live data...";
 
       const container = document.getElementById("sheetTableContainer");
@@ -473,7 +436,7 @@
         if (scriptEl) scriptEl.remove();
 
         if (!response || response.status === "error") {
-          container.innerHTML = `<p style="color: #dc2626; padding: 20px; text-align: center;">Unable to load the data.Please check whether the Google Sheet has <b>"Anyone with the link - Viewer"</b> permission enabled.</p>`;
+          container.innerHTML = `<p style="color: #dc2626; padding: 20px; text-align: center;">Unable to load the data. Please check whether the Google Sheet has <b>"Anyone with the link - Viewer"</b> permission enabled.</p>`;
           document.getElementById("sheetStatusText").textContent = "Error loading data";
           return;
         }
@@ -500,20 +463,47 @@
         ? config.selectedCols.filter(idx => idx < allCols.length)
         : allCols.map((_, idx) => idx);
 
-      let headers = colIndices.map(idx => allCols[idx].label || `Column ${idx + 1}`);
+      const hasCustomHeaders = config.customHeaders && config.customHeaders.length === colIndices.length;
+
+      let headers = hasCustomHeaders
+        ? [...config.customHeaders]
+        : colIndices.map(idx => (allCols[idx].label || `Column ${idx + 1}`).trim());
+
       let dataRows = rawRows;
 
-      if (headers.every(h => h.startsWith("Column ")) && rawRows.length > 0 && rawRows[0].c) {
+      if (!hasCustomHeaders && headers.every(h => h.startsWith("Column ")) && rawRows.length > 0 && rawRows[0].c) {
         headers = colIndices.map(idx => {
           const cell = rawRows[0].c[idx];
-          return cell ? (cell.f || cell.v || `Col ${idx + 1}`) : `Col ${idx + 1}`;
+          return cell ? String(cell.f || cell.v || `Col ${idx + 1}`).trim() : `Col ${idx + 1}`;
         });
+        dataRows = rawRows.slice(1);
+      } else if (hasCustomHeaders && allCols.every(c => !c.label) && rawRows.length > 0) {
         dataRows = rawRows.slice(1);
       }
 
       dataRows = dataRows.filter(r => r.c && r.c.some(cell => cell && (cell.v !== null && cell.v !== '')));
 
-      if (config.last5DaysOnly) {
+      if (config.targetName && config.nameColIndex !== undefined) {
+        dataRows = dataRows.filter(r => {
+          const nameCell = r.c[config.nameColIndex];
+          const rowName = nameCell ? String(nameCell.f || nameCell.v || '').trim().toLowerCase() : '';
+          return rowName === config.targetName.toLowerCase();
+        });
+      }
+
+      if (config.yesterdayOnly) {
+        const yesterday = new Date();
+        yesterday.setDate(yesterday.getDate() - 1);
+        yesterday.setHours(0, 0, 0, 0);
+
+        dataRows = dataRows.filter(r => {
+          const dateCell = r.c[config.dateColIndex];
+          const rowDate = parseSheetDate(dateCell);
+          if (!rowDate) return false;
+          rowDate.setHours(0, 0, 0, 0);
+          return rowDate.getTime() === yesterday.getTime();
+        });
+      } else if (config.last5DaysOnly) {
         const now = new Date();
         const fiveDaysAgo = new Date();
         fiveDaysAgo.setDate(now.getDate() - 5);
@@ -541,16 +531,38 @@
         dataRows.reverse();
       }
 
-      document.getElementById("sheetStatusText").textContent = `Total Records: ${dataRows.length}`;
+      document.getElementById("sheetStatusText").textContent = ``;
 
       if (dataRows.length === 0) {
         container.innerHTML = `<div style="padding: 30px; text-align: center; color: #64748b;">No records found for this filter criteria.</div>`;
         return;
       }
 
+      if (config.yesterdayOnly && dataRows.length > 0) {
+        const filledDateCell = dataRows[0].c[config.dateColIndex];
+        const filledDate = parseSheetDate(filledDateCell);
+
+        if (filledDate) {
+          const nextDay = new Date(filledDate);
+          nextDay.setDate(filledDate.getDate() + 1);
+
+          const filledDateStr = filledDate.toLocaleDateString('en-GB');
+          const nextDayStr = nextDay.toLocaleDateString('en-GB');
+
+          headers = [
+            "Name",
+            `${filledDateStr} (MODULARITI)`,
+            `${filledDateStr} (AISPL)`,
+            `${nextDayStr} (Today's Planned)`
+          ];
+        }
+      }
+
+      const tableClass = config.equalColWidth ? "dynamic-sheet-table fixed-equal-cols" : "dynamic-sheet-table";
+
       let html = `
         <div class="sheet-table-wrapper">
-          <table class="dynamic-sheet-table" id="activeSheetTable">
+          <table class="${tableClass}" id="activeSheetTable">
             <thead>
               <tr>
                 ${headers.map(h => `<th>${h}</th>`).join('')}
@@ -588,9 +600,7 @@
       }
     }
 
-    
     const SPREADSHEET_ID = "1V9R9rJ848xIzODTdFZ4f_-OJpZMNbIqpYhX_9WNLJbM";
-    
     const misMembersList = [
       { name: "Lokesh Katariya", gid: "1220193515" },
     ];
@@ -611,13 +621,6 @@
       const statusText = document.getElementById("dataStatusText");
 
       statusText.textContent = "Loading data...";
-      container.innerHTML = `
-        <div class="loading-spinner">
-          <i class="fa-solid fa-circle-notch fa-spin" style="font-size: 2rem; color: var(--primary-accent);"></i>
-          <span>Loading scoring table for ${memberName}...</span>
-        </div>
-      `;
-
       container.innerHTML = `
         <iframe
           src="https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/htmlembed?gid=${gid}&single=true&widget=false&headers=false&chrome=false"
@@ -645,6 +648,10 @@
         document.getElementById("misModal").style.display = "none";
       }
     }
+     function toggleNav() {
+    document.getElementById('topnav').classList.toggle('open');
+  }
   </script>
+ 
 </body>
 </html>
