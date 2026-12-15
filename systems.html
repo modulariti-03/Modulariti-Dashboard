@@ -8,17 +8,12 @@
   <link rel="shortcut icon" href="favicon/favicon.ico" />
   <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png" />
   <link rel="manifest" href="favicon/site.webmanifest" />
-  <title>Company Dashboard</title>
-  
+  <title>MODULARITI</title>
+
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="navbar.css">
 
-   <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
-<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-<link rel="shortcut icon" href="/favicon.ico" />
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-<link rel="manifest" href="/site.webmanifest" />
-  <!-- Custom Styles for Dynamic Sheet Modal Table -->
   <style>
     .sheet-table-wrapper {
       width: 100%;
@@ -70,9 +65,6 @@
       width: 220px;
     }
 
-
-    
-   
     #sheetDataModal.modal-overlay {
       display: none;
       position: fixed !important;
@@ -209,7 +201,6 @@
       font-size: 0.85rem;
       width: 240px;
     }
-  
   </style>
 </head>
 <body>
@@ -220,128 +211,97 @@
     }
   </script>
 
-  <div class="app-container">
-    <aside class="sidebar">
+ <header class="topnav" id="topnav">
+    <div class="topnav-brand">
+      <img src="Modulariti_Logo.png" alt="MODULARITI Logo" class="topnav-logo" onerror="this.src='https://via.placeholder.com/180x50?text=MODULARITI'">
+    </div>
+
+<button class="topnav-toggle" onclick="toggleNav()" aria-label="Menu">
+  <i class="fa-solid fa-bars"></i>
+</button>
+
+    <nav class="topnav-menu">
+      <a href="documents.html" class="topnav-link"><i class="fa-solid fa-file-contract"></i><span>ABOUT COMPANY</span></a>
+      <a href="index.html" class="topnav-link"><i class="fa-solid fa-house"></i><span>SALES OVERVIEW</span></a>
+      <a href="employee.html" class="topnav-link"><i class="fa-solid fa-users"></i><span>BDM</span></a>
+      <a href="systems.html" class="topnav-link active"><i class="fa-solid fa-gears"></i><span>SYSTEMS</span></a>
+      <a href="CRM.html" class="topnav-link"><i class="fa-solid fa-handshake"></i><span>CRM</span></a>
+      <a href="MIS.html" class="topnav-link"><i class="fa-solid fa-chart-line"></i><span>MIS</span></a>
+    </nav>
+    <button class="topnav-logout" onclick="logout()">
+      <i class="fa-solid fa-right-from-bracket"></i><span>Sign Out</span>
+    </button>
+  </header>
+
+  <main class="main-content">
+    <header class="page-header flex-header">
       <div>
-        <div class="sidebar-header">
-          <img src="Modulariti_Logo.png" alt="Company Logo" class="logo" onerror="this.src='https://via.placeholder.com/180x50?text=Avaniysh+Interior'">
+        <h1 style="font-size: 1.5rem; font-weight: 700;">Systems Dashboards</h1>
+        <div class="header-divider"></div>
+      </div>
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="systemSearchInput" onkeyup="filterSystems()" placeholder="Search dashboard...">
+      </div>
+    </header>
+
+    <div class="systems-grid" id="systemsGrid">
+
+      <!-- Existing Cards -->
+      <div class="system-card">
+        <div class="system-card-header">
+          <div class="system-card-icon"><i class="fa-solid fa-list-check"></i></div>
+          <div class="system-card-info"><h3>MODULARITI DASHBOARD</h3></div>
         </div>
-        <nav class="sidebar-nav">
-          <ul>
-            <li>
-              <a href="documents.html" class="nav-btn">
-                <i class="fa-solid fa-file-contract"></i> <span>About Company</span>
-              </a>
-            </li>
-            <li>
-              <a href="index.html" class="nav-btn">
-                <i class="fa-solid fa-house"></i> <span>Sales Overview</span>
-              </a>
-            </li>
-            <li>
-              <a href="employee.html" class="nav-btn">
-                <i class="fa-solid fa-users"></i> <span>BDM</span>
-              </a>
-            </li>
-            <li>
-              <a href="systems.html" class="nav-btn active" data-target="system-view">
-                <i class="fa-solid fa-gears"></i> <span>Systems</span>
-              </a>
-            </li>
-            <li>
-              <a href="CRM.html" class="nav-btn" data-target="system-view">
-                <i class="fa-solid fa-handshake"></i> <span>CRM</span>
-              </a>
-            </li>
-            <li>
-              <a href="MIS.html" class="nav-btn" data-target="system-view">
-                <i class="fa-solid fa-chart-line"></i> <span>MIS</span>
-              </a>
-            </li>
-          </ul>
-        </nav>
+        <a href="https://datastudio.google.com/reporting/50231c2f-17be-4e26-bb98-9955a2913570/page/p_txtuq4la7d/edit" target="_blank" class="btn-open-system">
+          <span>Open Dashboard</span> <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </a>
       </div>
 
-      <div class="sidebar-footer">
-        <p style="font-size: 11px; margin-bottom: 6px; text-align: center;">© <span id="year"></span> MODULARITI. All Rights Reserved.</p>
-        <button class="btn-logout" onclick="logout()">
-          <i class="fa-solid fa-right-from-bracket"></i> <span>Sign Out</span>
+      <div class="system-card">
+        <div class="system-card-header">
+          <div class="system-card-icon"><i class="fa-solid fa-list-check"></i></div>
+          <div class="system-card-info"><h3>MODULARITI CHECKLIST</h3></div>
+        </div>
+        <a href="https://datastudio.google.com/reporting/272e7325-ad17-4692-b5c4-3af123622847" target="_blank" class="btn-open-system">
+          <span>Open Dashboard</span> <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </a>
+      </div>
+
+      <div class="system-card">
+        <div class="system-card-header">
+          <div class="system-card-icon"><i class="fa-solid fa-list-check"></i></div>
+          <div class="system-card-info"><h3>ENQUIRY CAPTURE DASHBOARD</h3></div>
+        </div>
+        <a href="https://script.google.com/macros/s/AKfycbwdIQUXqNy94jHl4UHYBDdIMGiRFypaQUVM4ehcdlg9UN9wV310tw1OH7vk5bFF7c0h9A/exec" target="_blank" class="btn-open-system">
+          <span>Open Dashboard</span> <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </a>
+      </div>
+
+      <div class="system-card">
+        <div class="system-card-header">
+          <div class="system-card-icon"><i class="fa-solid fa-list-check"></i></div>
+          <div class="system-card-info"><h3>CLIENT FOLLOW UP DASHBOARD</h3></div>
+        </div>
+        <a href="https://script.google.com/macros/s/AKfycbwn8ULUXZT6-rGIxGywiXDAKCemjqdmIdAt7oR6IiIskPRj9vvzpXtcnnDiXqWwGANPfA/exec" target="_blank" class="btn-open-system">
+          <span>Open Dashboard</span> <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </a>
+      </div>
+
+      <div class="system-card">
+        <div class="system-card-header">
+          <div class="system-card-icon"><i class="fa-solid fa-square-poll-vertical"></i></div>
+          <div class="system-card-info">
+            <h3>MIS SCORING</h3>
+          </div>
+        </div>
+        <button type="button" class="btn-open-system" onclick="openMisModal()">
+          <span>View Scoring Table</span> <i class="fa-solid fa-table"></i>
         </button>
       </div>
-    </aside>
 
-    <main class="main-content">
-      <header class="page-header flex-header">
-        <div>
-          <h1 style="font-size: 1.5rem; font-weight: 700;">Systems Dashboards</h1>
-          <div class="header-divider"></div>
-        </div>
-        <div class="search-box">
-          <i class="fa-solid fa-magnifying-glass"></i>
-          <input type="text" id="systemSearchInput" onkeyup="filterSystems()" placeholder="Search dashboard...">
-        </div>
-      </header>
-
-      <div class="systems-grid" id="systemsGrid">
-
-        <!-- Existing Cards -->
-        <div class="system-card">
-          <div class="system-card-header">
-            <div class="system-card-icon"><i class="fa-solid fa-list-check"></i></div>
-            <div class="system-card-info"><h3>Modulariti Dashboard</h3></div>
-          </div>
-          <a href="https://datastudio.google.com/reporting/50231c2f-17be-4e26-bb98-9955a2913570/page/p_txtuq4la7d/edit" target="_blank" class="btn-open-system">
-            <span>Open Dashboard</span> <i class="fa-solid fa-arrow-up-right-from-square"></i>
-          </a>
-        </div>
-
-        <div class="system-card">
-          <div class="system-card-header">
-            <div class="system-card-icon"><i class="fa-solid fa-list-check"></i></div>
-            <div class="system-card-info"><h3>Modulariti Checklist</h3></div>
-          </div>
-          <a href="https://datastudio.google.com/reporting/272e7325-ad17-4692-b5c4-3af123622847" target="_blank" class="btn-open-system">
-            <span>Open Dashboard</span> <i class="fa-solid fa-arrow-up-right-from-square"></i>
-          </a>
-        </div>
-
-        <div class="system-card">
-          <div class="system-card-header">
-            <div class="system-card-icon"><i class="fa-solid fa-list-check"></i></div>
-            <div class="system-card-info"><h3>Enquiry Capture Dashboard</h3></div>
-          </div>
-          <a href="https://script.google.com/macros/s/AKfycbwdIQUXqNy94jHl4UHYBDdIMGiRFypaQUVM4ehcdlg9UN9wV310tw1OH7vk5bFF7c0h9A/exec?page=view" target="_blank" class="btn-open-system">
-            <span>Open Dashboard</span> <i class="fa-solid fa-arrow-up-right-from-square"></i>
-          </a>
-        </div>
-
-        <div class="system-card">
-          <div class="system-card-header">
-            <div class="system-card-icon"><i class="fa-solid fa-list-check"></i></div>
-            <div class="system-card-info"><h3>Client Follow Up Dashboard</h3></div>
-          </div>
-          <a href="https://script.google.com/macros/s/AKfycbwn8ULUXZT6-rGIxGywiXDAKCemjqdmIdAt7oR6IiIskPRj9vvzpXtcnnDiXqWwGANPfA/exec?page=view" target="_blank" class="btn-open-system">
-            <span>Open Dashboard</span> <i class="fa-solid fa-arrow-up-right-from-square"></i>
-          </a>
-        </div>
-
-        <div class="system-card">
-          <div class="system-card-header">
-            <div class="system-card-icon"><i class="fa-solid fa-square-poll-vertical"></i></div>
-            <div class="system-card-info">
-              <h3>MIS Scoring</h3>
-            </div>
-          </div>
-          <button type="button" class="btn-open-system" onclick="openMisModal()">
-            <span>View Scoring Table</span> <i class="fa-solid fa-table"></i>
-          </button>
-        </div>
-
-        
-        
-      </div>
-    </main>
-  </div>
+    </div>
+  </main>
 
   <!-- MIS Modal (Existing) -->
   <div class="modal-overlay" id="misModal" onclick="closeMisModal(event)">
@@ -400,7 +360,7 @@
         title: "Catalog Details",
         sheetId: "1yjm-fc_-BD4I_jLdEIQy3CiNow7QjbT8zf3yvngePTE",
         gid: "0",
-        selectedCols: [0, 1, 2], 
+        selectedCols: [0, 1, 2],
         last5DaysOnly: false,
         dateColIndex: 1
       },
@@ -416,15 +376,15 @@
         title: "Modulariti Call Record",
         sheetId: "1Mcadrop9Jdh5UgdPmp4IKoKSyxYkBVDyDDhUg4M9-Xg",
         gid: "207631452",
-        selectedCols: [ 1, 2, 3, 4,5,6], 
+        selectedCols: [1, 2, 3, 4, 5, 6],
         last5DaysOnly: true,
-       dateColIndex: 1
+        dateColIndex: 1
       },
       mailRecord: {
         title: "Modulariti Mail Record",
         sheetId: "12W9phknOOIzwRt-Cze-4511vujJc5rlnYB8dKja0qDw",
         gid: "239184326",
-        selectedCols: [1, 2, 3, 5], 
+        selectedCols: [1, 2, 3, 5],
         last5DaysOnly: true,
         dateColIndex: 1
       },
@@ -432,12 +392,11 @@
         title: "Service Camp Details",
         sheetId: "16m-5-eW1Gf0_wsS80b6k1InTyqN4u4zY77kjLMZCsNo",
         gid: "1295716919",
-        selectedCols: [1, 2, 3, 5,6,7], 
+        selectedCols: [1, 2, 3, 5, 6, 7],
         last5DaysOnly: false,
         dateColIndex: 1
       }
     };
-
 
     function parseSheetDate(cell) {
       if (!cell) return null;
@@ -492,7 +451,7 @@
         if (scriptEl) scriptEl.remove();
 
         if (!response || response.status === "error") {
-          container.innerHTML = `<p style="color: #dc2626; padding: 20px; text-align: center;">Unable to load the data.Please check whether the Google Sheet has <b>"Anyone with the link - Viewer"</b> permission enabled.</p>`;
+          container.innerHTML = `<p style="color: #dc2626; padding: 20px; text-align: center;">Unable to load the data. Please check whether the Google Sheet has <b>"Anyone with the link - Viewer"</b> permission enabled.</p>`;
           document.getElementById("sheetStatusText").textContent = "Error loading data";
           return;
         }
@@ -607,14 +566,12 @@
       }
     }
 
-    
     const SPREADSHEET_ID = "1V9R9rJ848xIzODTdFZ4f_-OJpZMNbIqpYhX_9WNLJbM";
-    
+
     const misMembersList = [
       { name: "Lokesh Katariya", gid: "1220193515" },
       { name: "Anuradha Bansode", gid: "1649999565" },
       { name: "Harshada Shirsale", gid: "1800837815" }
-      
     ];
 
     function initMembersDropdown() {
@@ -667,6 +624,11 @@
         document.getElementById("misModal").style.display = "none";
       }
     }
+
+     function toggleNav() {
+    document.getElementById('topnav').classList.toggle('open');
+  }
   </script>
+    
 </body>
 </html>
