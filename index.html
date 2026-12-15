@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MODULARITI Dashboard</title>
+  <title>MODULARITI</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="icon" type="image/png" href="favicon/favicon-96x96.png" sizes="96x96" />
   <link rel="icon" type="image/svg+xml" href="favicon/favicon.svg" />
@@ -12,12 +12,8 @@
   <link rel="manifest" href="favicon/site.webmanifest" />
   <!-- FontAwesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="navbar.css">
 
-   <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
-<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-<link rel="shortcut icon" href="/favicon.ico" />
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-<link rel="manifest" href="/site.webmanifest" />
   <style>
     body {
       margin: 0;
@@ -617,23 +613,6 @@
     }
 
     @media (max-width: 768px) {
-      .app-container {
-        flex-direction: column;
-        height: auto;
-        overflow: visible;
-      }
-
-      .sidebar {
-        width: 100%;
-        height: auto;
-        position: relative;
-        padding: 16px;
-      }
-
-      .main-content {
-        padding: 16px;
-      }
-
       .search-box,
       .table-search-input {
         width: 100%;
@@ -642,114 +621,83 @@
   </style>
 </head>
 <body>
- <script>
+  <script>
     if (sessionStorage.getItem('isLoggedIn') !== 'true') {
       window.location.href = 'login.html';
     }
   </script>
 
-  <div class="app-container">
-    <!-- Sidebar Navigation -->
-    <aside class="sidebar">
+  <header class="topnav" id="topnav">
+    
+    <div class="topnav-brand">
+      <img src="Modulariti_Logo.png" alt="MODULARITI Logo" class="topnav-logo" onerror="this.src='https://via.placeholder.com/180x50?text=MODULARITI'">
+    </div>
+
+    <button class="topnav-toggle" onclick="toggleNav()" aria-label="Menu">
+  <i class="fa-solid fa-bars"></i>
+</button>
+
+    <nav class="topnav-menu">
+      <a href="documents.html" class="topnav-link"><i class="fa-solid fa-file-contract"></i><span>ABOUT COMPANY</span></a>
+      <a href="index.html" class="topnav-link active"><i class="fa-solid fa-house"></i><span>SALES OVERVIEW</span></a>
+      <a href="employee.html" class="topnav-link"><i class="fa-solid fa-users"></i><span>BDM</span></a>
+      <a href="systems.html" class="topnav-link"><i class="fa-solid fa-gears"></i><span>SYSTEMS</span></a>
+      <a href="CRM.html" class="topnav-link"><i class="fa-solid fa-handshake"></i><span>CRM</span></a>
+      <a href="MIS.html" class="topnav-link"><i class="fa-solid fa-chart-line"></i><span>MIS</span></a>
+    </nav>
+    <button class="topnav-logout" onclick="logout()">
+      <i class="fa-solid fa-right-from-bracket"></i><span>Sign Out</span>
+    </button>
+  </header>
+
+  <main class="main-content">
+    <header class="page-header flex-header">
       <div>
-        <div class="sidebar-header">
-          <img src="Modulariti_Logo.png" alt="MODULARITI Logo" class="logo" onerror="this.src='https://via.placeholder.com/180x50?text=MODULARITI'">
+        <div class="home-title-row">
+          <h1 style="font-size: 1.5rem; font-weight: 700; margin: 0;">Home</h1>
         </div>
-        <nav class="sidebar-nav">
-          <ul>
-            <li>
-              <a href="documents.html" class="nav-btn">
-                <i class="fa-solid fa-file-contract"></i> <span>About Company</span>
-              </a>
-            </li>
-            <li>
-              <a href="index.html" class="nav-btn active">
-                <i class="fa-solid fa-house"></i> <span>Sales Overview</span>
-              </a>
-            </li>
-            <li>
-              <a href="employee.html" class="nav-btn ">
-                <i class="fa-solid fa-users"></i> <span>BDM</span>
-              </a>
-            </li>
-            <li>
-              <a href="systems.html" class="nav-btn" data-target="system-view">
-                <i class="fa-solid fa-gears"></i> <span>Systems</span>
-              </a>
-            </li>
-            <li>
-              <a href="CRM.html" class="nav-btn" data-target="system-view">
-                 <i class="fa-solid fa-handshake"></i> <span>CRM</span>
-              </a>
-            </li>
-            <li>
-              <a href="MIS.html" class="nav-btn" data-target="system-view">
-                <i class="fa-solid fa-chart-line"></i> <span>MIS</span>
-              </a>
-            </li>
-          </ul>
-        </nav>
+        <div class="header-divider"></div>
+        <h2 style="font-size: 1.5rem; font-weight: 700; font-family: 'Times New Roman', Times, serif; margin-top: 10px;">Sales Overview</h2>
       </div>
-
-      <!-- Sign Out Button -->
-      <div class="sidebar-footer">
-        <p style="font-size: 11px; margin-bottom: 6px; text-align: center;">© <span id="year"></span> MODULARITI. All Rights Reserved.</p>
-        <button class="btn-logout" onclick="logout()">
-          <i class="fa-solid fa-right-from-bracket"></i> <span>Sign Out</span>
-        </button>
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="systemSearchInput" onkeyup="filterDashboardCards()" placeholder="Search dashboard...">
+        <span class="home-date-pill" id="homeDateWithDay"> Loading date...</span>
       </div>
-    </aside>
+    </header>
 
-    <!-- Main Content Area -->
-    <main class="main-content">
-      <header class="page-header flex-header">
-        <div>
-          <div class="home-title-row">
-            <h1 style="font-size: 1.5rem; font-weight: 700; margin: 0;">Home</h1>
-          </div>
-          <div class="header-divider"></div>
-          <h2 style="font-size: 1.5rem; font-weight: 700; font-family: 'Times New Roman', Times, serif; margin-top: 10px;">Sales Overview</h2>
-        </div>
-        <div class="search-box">
-          <i class="fa-solid fa-magnifying-glass"></i>
-          <input type="text" id="systemSearchInput" onkeyup="filterDashboardCards()" placeholder="Search dashboard...">
-          <span class="home-date-pill" id="homeDateWithDay"> Loading date...</span>
-        </div>
-      </header>
-
-      <div class="controls-bar">
-        <div id="sync-status">
-          <i class="fa-solid fa-circle-info"></i>
-          <span id="sync-status-text">Initializing dashboard...</span>
-        </div>
-        <button class="btn-refresh" onclick="loadAllSheetsData()">
-          <i class="fa-solid fa-rotate"></i> Refresh Data
-        </button>
+    <div class="controls-bar">
+      <div id="sync-status">
+        <i class="fa-solid fa-circle-info"></i>
+        <span id="sync-status-text">Initializing dashboard...</span>
       </div>
+      <button class="btn-refresh" onclick="loadAllSheetsData()">
+        <i class="fa-solid fa-rotate"></i> Refresh Data
+      </button>
+    </div>
 
-      <!-- Today's Schedule Notification Banner (Above Cards) -->
-      <section class="schedule-notification" id="scheduleNotification">
-        <div class="notif-left">
-          <div class="notif-icon">
-            <i class="fa-solid fa-bell"></i>
-          </div>
-          <div class="notif-content">
-            <h4>
-              Today's Schedule
-              <span class="notif-date-badge" id="notifDateBadge">Loading...</span>
-            </h4>
-            <div class="notif-text" id="notifScheduleBody">Fetching schedule from sheet...</div>
-          </div>
+    <!-- Today's Schedule Notification Banner (Above Cards) -->
+    <section class="schedule-notification" id="scheduleNotification">
+      <div class="notif-left">
+        <div class="notif-icon">
+          <i class="fa-solid fa-bell"></i>
         </div>
-        <button class="btn-add-schedule" onclick="openAddScheduleModal()">
-          <i class="fa-solid fa-plus"></i> Add Schedule
-        </button>
-      </section>
+        <div class="notif-content">
+          <h4>
+            Today's Schedule
+            <span class="notif-date-badge" id="notifDateBadge">Loading...</span>
+          </h4>
+          <div class="notif-text" id="notifScheduleBody">Fetching schedule from sheet...</div>
+        </div>
+      </div>
+      <button class="btn-add-schedule" onclick="openAddScheduleModal()">
+        <i class="fa-solid fa-plus"></i> Add Schedule
+      </button>
+    </section>
 
-      <!-- Cards Grid -->
-      <section class="dashboard-cards-grid" id="dashboardCardsGrid"></section>
-    </main>
-  </div>
+    <!-- Cards Grid -->
+    <section class="dashboard-cards-grid" id="dashboardCardsGrid"></section>
+  </main>
 
   <!-- Universal Card Details Popup Modal (For All Cards) -->
   <div class="modal-overlay" id="cardDetailsPopupModal">
@@ -796,9 +744,7 @@
     </div>
   </div>
 
- <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
-
+  <script>
     // Schedule Notification Config (gid=592168534)
     const SCHEDULE_CONFIG = {
       sheetId: "1A5K6GL8q7HuKtehvk-a_Ji3uOaEavjnRHZrRAh0qufQ",
@@ -1034,10 +980,10 @@
       {
         id: "card-po-amount",
         title: "Total PO",
-        sheetId: "1v4m2mSUhfrNqK1V0AIpr6PIfWk1E9xTUExOSBm5Me-0",          
-        sheetName: "Modulariti PO",             
-        columnName: "Sr. No.",        
-        calculationType: "count",             
+        sheetId: "1v4m2mSUhfrNqK1V0AIpr6PIfWk1E9xTUExOSBm5Me-0",
+        sheetName: "Modulariti PO",
+        columnName: "Sr. No.",
+        calculationType: "count",
         isCurrency: false,
         subtextPrefix: "Click to view POs",
         icon: "fa-solid fa-file-invoice",
@@ -1095,10 +1041,10 @@
       {
         id: "card-po-count",
         title: "Total Client Meet",
-        sheetId: "1A5K6GL8q7HuKtehvk-a_Ji3uOaEavjnRHZrRAh0qufQ",          
+        sheetId: "1A5K6GL8q7HuKtehvk-a_Ji3uOaEavjnRHZrRAh0qufQ",
         sheetName: "Client Follow Up",
-        columnName: "Category",             
-        calculationType: "count",            
+        columnName: "Category",
+        calculationType: "count",
         isCurrency: false,
         subtextPrefix: "Click to view Clients",
         icon: "fa-solid fa-users",
@@ -1108,10 +1054,10 @@
       {
         id: "card-enquiry-count",
         title: "Total Enquiry",
-        sheetId: "1lvM9C2ujtwB0OVdUxIxZesYiKk_-FBCAalroeyf3pfY",          
+        sheetId: "1lvM9C2ujtwB0OVdUxIxZesYiKk_-FBCAalroeyf3pfY",
         sheetName: "Form Responses 3",
-        columnName: "Doer Name",             
-        calculationType: "count",            
+        columnName: "Doer Name",
+        calculationType: "count",
         isCurrency: false,
         subtextPrefix: "Click to view Enquiries",
         icon: "fa-solid fa-clipboard-question",
@@ -1121,11 +1067,11 @@
       {
         id: "card-Experience-center-count",
         title: "Experience Center Visits",
-        sheetId: "1A5K6GL8q7HuKtehvk-a_Ji3uOaEavjnRHZrRAh0qufQ",          
+        sheetId: "1A5K6GL8q7HuKtehvk-a_Ji3uOaEavjnRHZrRAh0qufQ",
         sheetName: "Introduction",
-        columnName: "Kokuyo Visit",             
-        calculationType: "count",    
-        condition: "Done",        
+        columnName: "Kokuyo Visit",
+        calculationType: "count",
+        condition: "Done",
         isCurrency: false,
         subtextPrefix: "Click to view Visits",
         icon: "fa-solid fa-building-user",
@@ -1135,10 +1081,10 @@
       {
         id: "card-calling-count",
         title: "Total Vendor PO",
-        sheetId: "1ZQDiJCug3yv5sc0qFIcfa7fLo_RpsiV73nyUOFeG_OY",          
+        sheetId: "1ZQDiJCug3yv5sc0qFIcfa7fLo_RpsiV73nyUOFeG_OY",
         sheetName: "Vendors",
-        columnName: "PO No. Vendor",             
-        calculationType: "count",            
+        columnName: "PO No. Vendor",
+        calculationType: "count",
         isCurrency: false,
         subtextPrefix: "Click to view Vendor POs",
         icon: "fa-solid fa-truck-field",
@@ -1426,7 +1372,7 @@
     async function loadAllSheetsData() {
       const statusText = document.getElementById('sync-status-text');
       statusText.textContent = "Syncing data from sheets...";
-      
+
       for (let key in sheetCache) delete sheetCache[key];
 
       const notificationPromise = loadScheduleNotification();
@@ -1690,7 +1636,11 @@
       renderInitialCards();
       loadAllSheetsData();
     });
+
+     function toggleNav() {
+    document.getElementById('topnav').classList.toggle('open');
+  }
   </script>
-   <script src="script.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>
