@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Company Dashboard - About Modulariti</title>
+  <title>MODULARITI</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="icon" type="image/png" href="favicon/favicon-96x96.png" sizes="96x96" />
   <link rel="icon" type="image/svg+xml" href="favicon/favicon.svg" />
@@ -11,13 +11,8 @@
   <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png" />
   <link rel="manifest" href="favicon/site.webmanifest" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="navbar.css">
 
-
-   <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
-<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-<link rel="shortcut icon" href="/favicon.ico" />
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-<link rel="manifest" href="/site.webmanifest" />
   <style>
     :root {
       --brand-orange: #F07D00;
@@ -61,56 +56,55 @@
     }
 
     /* Common social icon button */
-.social-icon-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 30px;
-    height: 30px;
-    border-radius: 50%;
-    background: #ffffff;
-    font-size: 19px;
-    text-decoration: none;
-    transition: all 0.3s ease;
-}
+    .social-icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #ffffff;
+      font-size: 19px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
 
-/* LinkedIn - Blue */
-.social-icon-btn[title="LinkedIn"] {
-  background-color: #0A66C2;
-    color: #ffffff;
-}
+    /* LinkedIn - Blue */
+    .social-icon-btn[title="LinkedIn"] {
+      background-color: #0A66C2;
+      color: #ffffff;
+    }
 
-/* Instagram - Multi-colour Gradient */
-.social-icon-btn[title="Instagram"] {
-    background: linear-gradient(
+    /* Instagram - Multi-colour Gradient */
+    .social-icon-btn[title="Instagram"] {
+      background: linear-gradient(
         45deg,
         #FEDA75 0%,
         #FA7E1E 25%,
         #D62976 50%,
         #962FBF 75%,
         #4F5BD5 100%
-    );
-    color: #ffffff;
-}
+      );
+      color: #ffffff;
+    }
 
-/* Facebook - Blue */
-.social-icon-btn[title="Facebook"] {
-  background-color:#1877F2 ;
-    color: #fefeff;
-}
+    /* Facebook - Blue */
+    .social-icon-btn[title="Facebook"] {
+      background-color: #1877F2;
+      color: #fefeff;
+    }
 
-/* Website - Dark Grey */
-.social-icon-btn[title="Website"] {
-    background-color: #f7772d;
-    color: #ffffff;
-}
+    /* Website - Dark Grey */
+    .social-icon-btn[title="Website"] {
+      background-color: #f7772d;
+      color: #ffffff;
+    }
 
-/* Hover effect */
-.social-icon-btn:hover {
-    transform: translateY(-4px);
-}
+    /* Hover effect */
+    .social-icon-btn:hover {
+      transform: translateY(-4px);
+    }
 
-    
     /* About Content Card (h2, h3, ul > li) */
     .about-body-card {
       background: #ffffff;
@@ -168,7 +162,7 @@
 
     .clients-logo-grid {
       display: grid;
-      grid-template-columns: repeat(8, 85px);
+      grid-template-columns: repeat(10, 85px);
       gap: 15px 32px;
       justify-content: start;
       align-items: center;
@@ -249,49 +243,49 @@
     }
 
     .doc-card {
-  display: flex;
-  flex-direction: row; 
-  justify-content: space-between;
-  align-items: flex-start; 
-  width: 100%;
-  min-height: 80px;
-  padding: 24px;
-  box-sizing: border-box;
-  text-decoration: none;
-}
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: flex-start;
+      width: 100%;
+      min-height: 80px;
+      padding: 24px;
+      box-sizing: border-box;
+      text-decoration: none;
+    }
 
-.doc-header {
-  display: flex;
-  align-items: center;
-}
+    .doc-header {
+      display: flex;
+      align-items: center;
+    }
 
-.doc-logo {
-  width: 60px;
-  height: 60px;
-  object-fit: contain;
-}
+    .doc-logo {
+      width: 60px;
+      height: 60px;
+      object-fit: contain;
+    }
 
-.doc-footer {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end; 
-  text-align: right;
-  gap: 8px;
-}
+    .doc-footer {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      text-align: right;
+      gap: 8px;
+    }
 
-.doc-title {
-  font-size: 18px;
-  font-weight: 600;
-  color: #1e293b;
-}
+    .doc-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: #1e293b;
+    }
 
-.doc-action {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 14px;
-  color: #2563eb;
-}
+    .doc-action {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      color: #2563eb;
+    }
   </style>
 </head>
 <body>
@@ -301,193 +295,159 @@
     }
   </script>
 
-  <div class="app-container">
-    <aside class="sidebar">
-      <div>
-        <div class="sidebar-header">
-          <img src="Modulariti_Logo.png" alt="Company Logo" class="logo" onerror="this.src='https://via.placeholder.com/180x50?text=MODULARITI'">
-        </div>
-        <nav class="sidebar-nav">
-          <ul>
-            <li>
-              <a href="documents.html" class="nav-btn active">
-                <i class="fa-solid fa-file-contract"></i> <span>About Company</span>
-              </a>
-            </li>
-            <li>
-              <a href="index.html" class="nav-btn">
-                <i class="fa-solid fa-house"></i> <span>Sales Overview</span>
-              </a>
-            </li>
-            <li>
-              <a href="employee.html" class="nav-btn">
-                <i class="fa-solid fa-users"></i> <span>BDM</span>
-              </a>
-            </li>
-            <li>
-              <a href="systems.html" class="nav-btn" data-target="system-view">
-                <i class="fa-solid fa-gears"></i> <span>Systems</span>
-              </a>
-            </li>
-            <li>
-              <a href="CRM.html" class="nav-btn" data-target="system-view">
-               <i class="fa-solid fa-handshake"></i> <span>CRM</span>
-              </a>
-            </li>
-            <li>
-              <a href="MIS.html" class="nav-btn" data-target="system-view">
-               <i class="fa-solid fa-chart-line"></i> <span>MIS</span>
-              </a>
-            </li>
-          </ul>
-        </nav>
-      </div>
+  <header class="topnav" id="topnav">
 
-      <div class="sidebar-footer">
-        <p style="font-size: 11px; margin-bottom: 6px; text-align: center;">© <span id="year"></span> MODULARITI. All Rights Reserved.</p>
-        <button class="btn-logout" onclick="logout()">
-          <i class="fa-solid fa-right-from-bracket"></i> <span>Sign Out</span>
-        </button>
-      </div>
-    </aside>
-
-    <main class="main-content">
-      <section id="documents-view" class="content-view active">
-        
-        <!-- 1. Top Header: About Modulariti (Left) & Follow Us Icons (Right) -->
-        <div class="about-top-bar">
-          <h1>Modulariti</h1>
-          <div class="follow-us-wrap">
-            <span>Follow Us</span>
-            <a href="https://www.linkedin.com/in/modulariti/" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="LinkedIn">
-              <i class="fa-brands fa-linkedin-in"></i>
-            </a>
-            <a href="https://www.instagram.com/modulariti9/" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="Instagram">
-              <i class="fa-brands fa-instagram"></i>
-            </a>
-            <a href="https://www.facebook.com/profile.php?id=61592691494616" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="Facebook">
-              <i class="fa-brands fa-facebook-f"></i>
-            </a>
-            <a href="https://modulariti.in/" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="Website">
-              <i class="fa-solid fa-globe"></i>
-            </a>
-          </div>
-        </div>
-
-        <!-- 2. Company Overview Section (h2, h3, ul > li) -->
-        <div class="about-body-card">
-          <h2>Workspace Solution Provider</h2>
-          <h3>
-           Modulariti specializes in premium corporate interiors, ergonomic furniture systems, 
-           and workplace transformation solutions. Backed by global expertise through
-our partnership with Kokuyo, we create spaces that balance functionality, aesthetics, sustainability, and employee well-being.
-          </h3>
-          <ul class="about-highlights-list">
-            <li>Authorized Kokuyo Channel Partner - global standards, local delivery</li>
-            <li>End-to-end execution from concept, design, and manufacturing to installation</li>
-            <li>Ergonomic furniture systems designed around people and performance</li>
-            <li>Pan India project execution across corporate offices and campuses</li>
-          </ul>
-        </div>
-
-        <!-- 3. Our Clients Section (6 Circular Logos) -->
-        <div class="clients-section">
-          <h2>Our Clients</h2>
-          <div class="clients-logo-grid">
-            <div class="client-logo-circle">
-              <img src="Client Logo\ador.png" alt="Client 1"> 
-              <!-- <span class="client-logo-placeholder">Client 1</span> -->
-            </div>
-            <div class="client-logo-circle">
-            <img src="Client Logo\airlife.png" alt="Client 1"> 
-
-            </div>
-            <div class="client-logo-circle">
-              <img src="Client Logo\alto.png" alt="Client 1"> 
-            </div>
-            <div class="client-logo-circle">
-              <img src="Client Logo\ANA.png" alt="Client 1"> 
-            </div>
-            <div class="client-logo-circle">
-              <img src="Client Logo\aquatech.png" alt="Client 1"> 
-            </div>
-            <div class="client-logo-circle">
-              <img src="Client Logo\baramati.png" alt="Client 1"> 
-            </div>
-            <div class="client-logo-circle">
-              <img src="Client Logo\cloud 9.png" alt="Client 1"> 
-            </div>
-            <div class="client-logo-circle">
-              <img src="Client Logo\harshal_buildcon.png" alt="Client 1"> 
-            </div>
-            <div class="client-logo-circle">
-              <img src="Client Logo\interface.png" alt="Client 1"> 
-            </div>
-            <div class="client-logo-circle">
-              <img src="Client Logo\kalyani.png" alt="Client 1"> 
-            </div>
-            <div class="client-logo-circle">
-              <img src="Client Logo\khandesh cancer centre.png" alt="Client 1"> 
-            </div>
-            <div class="client-logo-circle">
-              <img src="Client Logo\LMT Tools.png" alt="Client 1"> 
-            </div>
-            <div class="client-logo-circle">
-              <img src="Client Logo\lokmanya-hospitals-pune.png" alt="Client 1"> 
-            </div>
-            <div class="client-logo-circle">
-              <img src="Client Logo\magna.png" alt="Client 1"> 
-            </div>
-            <div class="client-logo-circle">
-              <img src="Client Logo\Mitutoyo_South_Asia.png" alt="Client 1"> 
-            </div>
-            <div class="client-logo-circle">
-              <img src="Client Logo\revata.png" alt="Client 1"> 
-            </div>
-            <div class="client-logo-circle">
-              <img src="Client Logo\rieter.png" alt="Client 1"> 
-            </div>
-            <div class="client-logo-circle">
-              <img src="Client Logo\Sarvaha_1.png" alt="Client 1"> 
-            </div>
-            <div class="client-logo-circle">
-              <img src="Client Logo\standex.png" alt="Client 1"> 
-            </div>
-            <div class="client-logo-circle">
-              <img src="Client Logo\wex.png" alt="Client 1"> 
-            </div>
-          </div>
-        </div>
-
-        <!-- 4. Registered Office, GST & Company Profile Document -->
-        <div class="company-meta-grid">
-          <div class="office-info-card">
-            <h5>REGISTERED OFFICE:</h5>
-            <p>B 705, Freshia, A.G. Road, Opp Stanza Living, Baner, Pune, Maharashtra - 411021</p>
-
-            <h5 style="margin-bottom: 0;">
-              GST No.: <span style="font-weight: normal; color: #4b5563;">27ARFPB5689N1Z6</span>
-            </h5>
-          </div>
-
- <div class="doc-grid" style="margin-top: 0;">
-  <a href="https://drive.google.com/file/d/1-S3I-QbqChTQL4a36wFCwlsLfi6pJxoF/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="doc-card">
-    <div class="doc-header">
-      <img src="Modulariti_M_only.png" alt="Company Logo" class="doc-logo" />
+    <div class="topnav-brand">
+      <img src="Modulariti_Logo.png" alt="MODULARITI Logo" class="topnav-logo" onerror="this.src='https://via.placeholder.com/180x50?text=MODULARITI'">
     </div>
-    <div class="doc-footer">
-      <div class="doc-title">Company Profile</div>
-      <div class="doc-action">
-        <span>View Document</span> <i class="fa-solid fa-arrow-up-right-from-square"></i>
+
+  <button class="topnav-toggle" onclick="toggleNav()" aria-label="Menu">
+  <i class="fa-solid fa-bars"></i>
+</button>
+
+    <nav class="topnav-menu">
+      <a href="documents.html" class="topnav-link active"><i class="fa-solid fa-file-contract"></i><span>ABOUT COMPANY</span></a>
+      <a href="index.html" class="topnav-link"><i class="fa-solid fa-house"></i><span>SALES OVERVIEW</span></a>
+      <a href="employee.html" class="topnav-link"><i class="fa-solid fa-users"></i><span>BDM</span></a>
+      <a href="systems.html" class="topnav-link"><i class="fa-solid fa-gears"></i><span>SYSTEMS</span></a>
+      <a href="CRM.html" class="topnav-link"><i class="fa-solid fa-handshake"></i><span>CRM</span></a>
+      <a href="MIS.html" class="topnav-link"><i class="fa-solid fa-chart-line"></i><span>MIS</span></a>
+    </nav>
+    <button class="topnav-logout" onclick="logout()">
+      <i class="fa-solid fa-right-from-bracket"></i><span>Sign Out</span>
+    </button>
+  </header>
+
+  <main class="main-content">
+    <section id="documents-view" class="content-view active">
+
+      <div class="about-top-bar">
+        <h1>Modulariti</h1>
+        <div class="follow-us-wrap">
+          <span>Follow Us</span>
+          <a href="https://www.linkedin.com/in/modulariti/" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="LinkedIn">
+            <i class="fa-brands fa-linkedin-in"></i>
+          </a>
+          <a href="https://www.instagram.com/modulariti9/" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="Instagram">
+            <i class="fa-brands fa-instagram"></i>
+          </a>
+          <a href="https://www.facebook.com/profile.php?id=61592691494616" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="Facebook">
+            <i class="fa-brands fa-facebook-f"></i>
+          </a>
+          <a href="https://modulariti.in/" target="_blank" rel="noopener noreferrer" class="social-icon-btn" title="Website">
+            <i class="fa-solid fa-globe"></i>
+          </a>
+        </div>
       </div>
-    </div>
-  </a>
-</div>
+
+      <div class="about-body-card">
+        <h2>Workspace Solution Provider</h2>
+        <h3>
+          Modulariti specializes in premium corporate interiors, ergonomic furniture systems,
+          and workplace transformation solutions. Backed by global expertise through
+          our partnership with Kokuyo, we create spaces that balance functionality, aesthetics, sustainability, and employee well-being.
+        </h3>
+        <ul class="about-highlights-list">
+          <li>Authorized Kokuyo Channel Partner - global standards, local delivery</li>
+          <li>End-to-end execution from concept, design, and manufacturing to installation</li>
+          <li>Ergonomic furniture systems designed around people and performance</li>
+          <li>Pan India project execution across corporate offices and campuses</li>
+        </ul>
+      </div>
+
+      <div class="clients-section">
+        <h2>Our Clients</h2>
+        <div class="clients-logo-grid">
+          <div class="client-logo-circle">
+            <img src="Client Logo\ador.png" alt="Client 1">
+          </div>
+          <div class="client-logo-circle">
+            <img src="Client Logo\airlife.png" alt="Client 1">
+          </div>
+          <div class="client-logo-circle">
+            <img src="Client Logo\alto.png" alt="Client 1">
+          </div>
+          <div class="client-logo-circle">
+            <img src="Client Logo\ANA.png" alt="Client 1">
+          </div>
+          <div class="client-logo-circle">
+            <img src="Client Logo\aquatech.png" alt="Client 1">
+          </div>
+          <div class="client-logo-circle">
+            <img src="Client Logo\baramati.png" alt="Client 1">
+          </div>
+          <div class="client-logo-circle">
+            <img src="Client Logo\cloud 9.png" alt="Client 1">
+          </div>
+          <div class="client-logo-circle">
+            <img src="Client Logo\harshal_buildcon.png" alt="Client 1">
+          </div>
+          <div class="client-logo-circle">
+            <img src="Client Logo\interface.png" alt="Client 1">
+          </div>
+          <div class="client-logo-circle">
+            <img src="Client Logo\kalyani.png" alt="Client 1">
+          </div>
+          <div class="client-logo-circle">
+            <img src="Client Logo\khandesh cancer centre.png" alt="Client 1">
+          </div>
+          <div class="client-logo-circle">
+            <img src="Client Logo\LMT Tools.png" alt="Client 1">
+          </div>
+          <div class="client-logo-circle">
+            <img src="Client Logo\lokmanya-hospitals-pune.png" alt="Client 1">
+          </div>
+          <div class="client-logo-circle">
+            <img src="Client Logo\magna.png" alt="Client 1">
+          </div>
+          <div class="client-logo-circle">
+            <img src="Client Logo\Mitutoyo_South_Asia.png" alt="Client 1">
+          </div>
+          <div class="client-logo-circle">
+            <img src="Client Logo\revata.png" alt="Client 1">
+          </div>
+          <div class="client-logo-circle">
+            <img src="Client Logo\rieter.png" alt="Client 1">
+          </div>
+          <div class="client-logo-circle">
+            <img src="Client Logo\Sarvaha_1.png" alt="Client 1">
+          </div>
+          <div class="client-logo-circle">
+            <img src="Client Logo\standex.png" alt="Client 1">
+          </div>
+          <div class="client-logo-circle">
+            <img src="Client Logo\wex.png" alt="Client 1">
+          </div>
+        </div>
+      </div>
+
+      <div class="company-meta-grid">
+        <div class="office-info-card">
+          <h5>REGISTERED OFFICE:</h5>
+          <p>B 705, Freshia, A.G. Road, Opp Stanza Living, Baner, Pune, Maharashtra - 411021</p>
+
+          <h5 style="margin-bottom: 0;">
+            GST No.: <span style="font-weight: normal; color: #4b5563;">27ARFPB5689N1Z6</span>
+          </h5>
         </div>
 
-      </section>
-    </main>
-  </div>
+        <div class="doc-grid" style="margin-top: 0;">
+          <a href="https://drive.google.com/file/d/1-S3I-QbqChTQL4a36wFCwlsLfi6pJxoF/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="doc-card">
+            <div class="doc-header">
+              <img src="Modulariti_M_only.png" alt="Company Logo" class="doc-logo" />
+            </div>
+            <div class="doc-footer">
+              <div class="doc-title">Company Profile</div>
+              <div class="doc-action">
+                <span>View Document</span> <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+    </section>
+  </main>
 
   <script src="script.js"></script>
 </body>
