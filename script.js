@@ -1,4 +1,3 @@
-// ==================== EMPLOYEE DATABASE ====================
 const employeesData = [
   {
     id: 'lokesh-k',
@@ -22,7 +21,7 @@ const employeesData = [
       },
       {
         id: 'lokesh-hot-leads',
-        title: 'Hot Leads',
+        title: 'High-Potential Leads',
         docId: '1A5K6GL8q7HuKtehvk-a_Ji3uOaEavjnRHZrRAh0qufQ',
         gid: '0',
         columnName: 'Lead Type',
@@ -36,7 +35,7 @@ const employeesData = [
       },
       {
         id: 'lokesh-call-date',
-        title: 'Cold Calling',
+        title: 'Prospecting Calls',
         docId: '1A5K6GL8q7HuKtehvk-a_Ji3uOaEavjnRHZrRAh0qufQ',
         gid: '1185209512',
         columnName: 'Call Date',
@@ -51,23 +50,23 @@ const employeesData = [
     ],
     dashboards: [
       {
-        title: 'Modulariti Checklist',
+        title: 'Checklist',
         url: 'https://datastudio.google.com/reporting/70796c57-2040-4126-82bd-41cc0bca2ccd'
       },
       {
-        title: 'Client Follow Up',
-        url: 'https://script.google.com/macros/s/AKfycbwn8ULUXZT6-rGIxGywiXDAKCemjqdmIdAt7oR6IiIskPRj9vvzpXtcnnDiXqWwGANPfA/exec?page=edit'
+        title: 'Client Engagement Tracker',
+        url: 'https://script.google.com/macros/s/AKfycbwn8ULUXZT6-rGIxGywiXDAKCemjqdmIdAt7oR6IiIskPRj9vvzpXtcnnDiXqWwGANPfA/exec'
       },
       {
-        title: 'Enquiry Capture Updation',
-        url: 'https://script.google.com/macros/s/AKfycbwdIQUXqNy94jHl4UHYBDdIMGiRFypaQUVM4ehcdlg9UN9wV310tw1OH7vk5bFF7c0h9A/exec?page=edit'
+        title: 'Enquiry Management',
+        url: 'https://script.google.com/macros/s/AKfycbwdIQUXqNy94jHl4UHYBDdIMGiRFypaQUVM4ehcdlg9UN9wV310tw1OH7vk5bFF7c0h9A/exec'
       }
     ],
     sheets: [
-      { name: 'Enquiry Captured Sheet', docId: '1lvM9C2ujtwB0OVdUxIxZesYiKk_-FBCAalroeyf3pfY', gid: '516693356', selectedColumns: ['Doer Name', 'Project Name','Client Name',  'Location', 'Quoted Amount','Stage'] },
-      { name: 'Daily Report',formUrl:'https://docs.google.com/forms/d/e/1FAIpQLScfo8Li5Y6Ox53_6mxAGwTIHphh6jbmx0QQFWCaYRxOVh5W0w/viewform', docId: '1Pn6UY6wt0Ermdk93TRcmTpaWe7NRsFCsURi_hBCfvdU', gid: '1399501440', selectedColumns: ['Date','Executive Name', 'In - Time','Experience Center Visit',  'Enquiry Generated', 'Client Visit','Site Visit','Out Time','Next Day','Next Day Schedule'] },
-      { name: 'Client Meet Data',formUrl:'https://docs.google.com/forms/d/e/1FAIpQLSfckm345ytQotptRKNebaoWrk9D4qxTyfv1mCAEMepyo5zBSg/viewform', docId: '1O3U2i0kupIaLuAUCynX7j3VdPLFCt_xiifiTPUPbzLY', gid: '326542808', selectedColumns: ['Date', 'Category','Firm Name',  'Client Name', 'Location','Discussion Notes ','Stage'] },
-      { name: 'Petrol Expenses', formUrl:'https://docs.google.com/forms/d/e/1FAIpQLSceNmdF0mXkPjid9HOpIg81yq4PdDVNNA7reXcd0dmd18dIPw/viewform', docId: '18gjIt7CvJ4F075Dn1xRDl1Wo5NTSQwDKUM1EIOMz1xo', gid: '1028818296', selectedColumns: ['Date','Name', 'From', 'To', 'Km', 'Upload'] },
+      { name: 'Registered Lead', docId: '1lvM9C2ujtwB0OVdUxIxZesYiKk_-FBCAalroeyf3pfY', gid: '516693356', selectedColumns: ['Doer Name', 'Project Name','Client Name',  'Location', 'Quoted Amount','Stage'] },
+      { name: 'Daily Activity Report',formUrl:'https://docs.google.com/forms/d/e/1FAIpQLScfo8Li5Y6Ox53_6mxAGwTIHphh6jbmx0QQFWCaYRxOVh5W0w/viewform', docId: '1Pn6UY6wt0Ermdk93TRcmTpaWe7NRsFCsURi_hBCfvdU', gid: '1399501440', selectedColumns: ['Date','Executive Name', 'In - Time','Experience Center Visit',  'Enquiry Generated', 'Client Visit','Site Visit','Out Time','Next Day','Next Day Schedule'] },
+      { name: 'Client Meeting Tracker',formUrl:'https://docs.google.com/forms/d/e/1FAIpQLSfckm345ytQotptRKNebaoWrk9D4qxTyfv1mCAEMepyo5zBSg/viewform', docId: '1O3U2i0kupIaLuAUCynX7j3VdPLFCt_xiifiTPUPbzLY', gid: '326542808', selectedColumns: ['Date', 'Category','Firm Name',  'Client Name', 'Location','Discussion Notes ','Stage'] },
+      { name: 'Travel & Expense Claims', formUrl:'https://docs.google.com/forms/d/e/1FAIpQLSceNmdF0mXkPjid9HOpIg81yq4PdDVNNA7reXcd0dmd18dIPw/viewform', docId: '18gjIt7CvJ4F075Dn1xRDl1Wo5NTSQwDKUM1EIOMz1xo', gid: '1028818296', selectedColumns: ['Date','Name', 'From', 'To', 'Km', 'Upload'] },
       { name: 'Leave Application', formUrl:'https://docs.google.com/forms/d/e/1FAIpQLScVKjl4j1wPbzV4QFAK9TlP8xpOkrHYxej75WTdFzt-lkV4Dg/viewform', docId: '1mrjfYpGMSMY-Em7Y4O4m9JZgfED0gdvbdPBD9qscgcM', gid: '148992', selectedColumns: ['Employee Name', 'Leave Type', 'Reason/Purpose', 'Half Day', 'Start Date of Leave','End Date of Leave'] }
     ]
   },
