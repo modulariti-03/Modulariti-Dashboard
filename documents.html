@@ -103,45 +103,133 @@
     /* Hover effect */
     .social-icon-btn:hover {
       transform: translateY(-4px);
-    }
+    }.about-body-card {
+  background: linear-gradient(135deg, #ffffff 0%, #fffaf5 100%);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  padding: 32px;
+  margin-top: 20px;
+  box-shadow: 0 10px 30px rgba(43, 45, 47, 0.05);
+  position: relative;
+  overflow: hidden;
+}
 
-    /* About Content Card (h2, h3, ul > li) */
-    .about-body-card {
-      background: #ffffff;
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      padding: 24px 28px;
-      margin-top: 20px;
-      box-shadow: 0 4px 12px rgba(43, 45, 47, 0.04);
-    }
+/* Subtle top accent bar */
+.about-body-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--brand-orange), #ffb366);
+}
 
-    .about-body-card h2 {
-      margin: 0 0 10px 0;
-      font-size: 1.3rem;
-      font-weight: 700;
-      color: var(--brand-orange-dark);
-    }
+.about-grid-layout {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 36px;
+  align-items: center;
+}
 
-    .about-body-card h3 {
-      margin: 0 0 16px 0;
-      font-size: 1rem;
-      font-weight: 500;
-      line-height: 1.6;
-      color: var(--text-muted);
-    }
+/* Left Column: Narrative */
+.about-left-col {
+  padding-right: 24px;
+  border-right: 1px dashed var(--brand-orange-border);
+}
 
-    .about-highlights-list {
-      margin: 0;
-      padding-left: 20px;
-      color: var(--text-primary);
-      font-size: 0.95rem;
-      line-height: 1.8;
-    }
+.about-eyebrow {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: var(--brand-orange-dark);
+  background: var(--brand-orange-light);
+  padding: 4px 12px;
+  border-radius: 20px;
+  margin-bottom: 12px;
+  border: 1px solid var(--brand-orange-border);
+}
 
-    .about-highlights-list li::marker {
-      color: var(--brand-orange);
-      font-weight: bold;
-    }
+.about-left-col h2 {
+  margin: 0 0 14px 0;
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: var(--brand-charcoal);
+  line-height: 1.25;
+}
+
+.about-left-col h2 span {
+  color: var(--brand-orange);
+}
+
+.about-left-col p {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.75;
+  color: var(--text-muted);
+}
+
+/* Right Column: Expressive Bullet Cards */
+.about-highlights-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.about-highlights-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 12px 16px;
+  background: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  color: var(--text-primary);
+  font-size: 0.92rem;
+  font-weight: 500;
+  line-height: 1.45;
+  transition: all 0.25s ease;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+}
+
+.about-highlights-list li:hover {
+  transform: translateX(6px);
+  border-color: var(--brand-orange);
+  box-shadow: 0 6px 16px rgba(240, 125, 0, 0.12);
+}
+
+.highlight-icon {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--brand-orange-light);
+  color: var(--brand-orange);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .about-grid-layout {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .about-left-col {
+    padding-right: 0;
+    border-right: none;
+    border-bottom: 1px dashed var(--brand-orange-border);
+    padding-bottom: 20px;
+  }
+}
 
     /* Our Clients Section (6 Circular Logos in 3x2 Grid) */
     .clients-section {
@@ -340,20 +428,45 @@
         </div>
       </div>
 
-      <div class="about-body-card">
-        <h2>Workspace Solution Provider</h2>
-        <h3>
-          Modulariti specializes in premium corporate interiors, ergonomic furniture systems,
-          and workplace transformation solutions. Backed by global expertise through
-          our partnership with Kokuyo, we create spaces that balance functionality, aesthetics, sustainability, and employee well-being.
-        </h3>
-        <ul class="about-highlights-list">
-          <li>Authorized Kokuyo Channel Partner - global standards, local delivery</li>
-          <li>End-to-end execution from concept, design, and manufacturing to installation</li>
-          <li>Ergonomic furniture systems designed around people and performance</li>
-          <li>Pan India project execution across corporate offices and campuses</li>
-        </ul>
-      </div>
+         <div class="about-body-card">
+  <div class="about-grid-layout">
+    
+    <!-- Left Side: Paragraph -->
+    <div class="about-left-col">
+      <span class="about-eyebrow">Who We Are</span>
+      <h2>Workspace <span>Solution Provider</span></h2>
+      <p>
+        Modulariti specializes in premium corporate interiors, ergonomic furniture systems,
+        and workplace transformation solutions. Backed by global expertise through
+        our partnership with <strong>Kokuyo</strong>, we create spaces that balance functionality,
+        aesthetics, sustainability, and employee well-being.
+      </p>
+    </div>
+
+    <!-- Right Side: Expressive Bullet Points -->
+    <div class="about-right-col">
+      <ul class="about-highlights-list">
+        <li>
+          <span class="highlight-icon"><i class="fa-solid fa-handshake-angle"></i></span>
+          <span>Authorized Kokuyo Channel Partner — global standards, local delivery</span>
+        </li>
+        <li>
+          <span class="highlight-icon"><i class="fa-solid fa-compass-drafting"></i></span>
+          <span>End-to-end execution from concept, design, and manufacturing to installation</span>
+        </li>
+        <li>
+          <span class="highlight-icon"><i class="fa-solid fa-chair"></i></span>
+          <span>Ergonomic furniture systems designed around people and performance</span>
+        </li>
+        <li>
+          <span class="highlight-icon"><i class="fa-solid fa-map-location-dot"></i></span>
+          <span>Pan India project execution across corporate offices and campuses</span>
+        </li>
+      </ul>
+    </div>
+
+  </div>
+</div>
 
       <div class="clients-section">
         <h2>Our Clients</h2>
