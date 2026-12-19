@@ -958,8 +958,9 @@ window.handleGvizResponse = function(response) {
   }
 
   const datePriorityHeaders = [
-    'date',
     'call date',
+    'follow up date',
+    'date',
     'timestamp',
     'first date',
     'start date of leave',
@@ -982,9 +983,9 @@ window.handleGvizResponse = function(response) {
     filteredRows.sort((a, b) => {
       const dateA = parseGvizDate(a.c ? a.c[dateColIdx] : null);
       const dateB = parseGvizDate(b.c ? b.c[dateColIdx] : null);
-      const timeA = dateA && !isNaN(dateA.getTime()) ? dateA.getTime() : 0;
-      const timeB = dateB && !isNaN(dateB.getTime()) ? dateB.getTime() : 0;
-      return timeB - timeA;
+      const timeA = dateA && !isNaN(dateA.getTime()) ? dateA.getTime() : -Infinity;
+      const timeB = dateB && !isNaN(dateB.getTime()) ? dateB.getTime() : -Infinity;
+      return timeB - timeA; // Descending (Newest first)
     });
   }
 
@@ -1507,22 +1508,52 @@ function escapeHtml(str) {
 
 function parseGvizDate(cell) {
   if (!cell) return null;
-  
+
+
   if (typeof cell.v === 'string' && cell.v.startsWith('Date(')) {
     const parts = cell.v.match(/\d+/g);
     if (parts && parts.length >= 3) {
-      return new Date(parseInt(parts[0]), parseInt(parts[1]), parseInt(parts[2]));
+      return new Date(
+        parseInt(parts[0], 10),
+        parseInt(parts[1], 10),
+        parseInt(parts[2], 10),
+        parts[3] ? parseInt(parts[3], 10) : 0,
+        parts[4] ? parseInt(parts[4], 10) : 0,
+        parts[5] ? parseInt(parts[5], 10) : 0
+      );
     }
   }
-  
-  if (cell.v instanceof Date) return cell.v;
+
+  if (cell.v instanceof Date && !isNaN(cell.v.getTime())) return cell.v;
 
   const valStr = String(cell.f || cell.v || '').trim();
   if (!valStr) return null;
 
-  const ddmmyyyy = valStr.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+
+  const ddmmyyyy = valStr.match(/^(\d{1,2})[\/\-\.](\d{1,2})[\/\-\.](\d{2,4})(?:\s+(\d{1,2}):(\d{1,2})(?::(\d{1,2}))?)?/);
   if (ddmmyyyy) {
-    return new Date(parseInt(ddmmyyyy[3]), parseInt(ddmmyyyy[2]) - 1, parseInt(ddmmyyyy[1]));
+    let year = parseInt(ddmmyyyy[3], 10);
+    if (year < 100) year += 2000;
+    return new Date(
+      year,
+      parseInt(ddmmyyyy[2], 10) - 1,
+      parseInt(ddmmyyyy[1], 10),
+      ddmmyyyy[4] ? parseInt(ddmmyyyy[4], 10) : 0,
+      ddmmyyyy[5] ? parseInt(ddmmyyyy[5], 10) : 0,
+      ddmmyyyy[6] ? parseInt(ddmmyyyy[6], 10) : 0
+    );
+  }
+  
+  const yyyymmdd = valStr.match(/^(\d{4})[\/\-\.](\d{1,2})[\/\-\.](\d{1,2})(?:\s+(\d{1,2}):(\d{1,2})(?::(\d{1,2}))?)?/);
+  if (yyyymmdd) {
+    return new Date(
+      parseInt(yyyymmdd[1], 10),
+      parseInt(yyyymmdd[2], 10) - 1,
+      parseInt(yyyymmdd[3], 10),
+      yyyymmdd[4] ? parseInt(yyyymmdd[4], 10) : 0,
+      yyyymmdd[5] ? parseInt(yyyymmdd[5], 10) : 0,
+      yyyymmdd[6] ? parseInt(yyyymmdd[6], 10) : 0
+    );
   }
 
   const parsed = Date.parse(valStr);
