@@ -979,7 +979,7 @@
     const DASHBOARD_CARDS_CONFIG = [
       {
         id: "card-po-amount",
-        title: "Total PO",
+        title: "Purchase Order",
         sheetId: "1v4m2mSUhfrNqK1V0AIpr6PIfWk1E9xTUExOSBm5Me-0",
         sheetName: "Modulariti PO",
         columnName: "Sr. No.",
@@ -992,7 +992,7 @@
       },
       {
         id: "card-cold-calling-lw",
-        title: "Cold Calling (Last Week)",
+        title: "Prospective Calls (Last Week)",
         sheetId: "1A5K6GL8q7HuKtehvk-a_Ji3uOaEavjnRHZrRAh0qufQ",
         gid: "1185209512",
         columnName: "Call date",
@@ -1008,7 +1008,7 @@
       },
       {
         id: "card-followup-lw",
-        title: "Follow Up (Last Week)",
+        title: "Follow Ups (Last Week)",
         sheetId: "1A5K6GL8q7HuKtehvk-a_Ji3uOaEavjnRHZrRAh0qufQ",
         sheetName: "Client Follow Up",
         columnName: "Last 7 days Followup",
@@ -1024,7 +1024,7 @@
       },
       {
         id: "card-client-meet-lw",
-        title: "Client Meet (Last Week)",
+        title: "Client Engagement Tracker (Last Week)",
         sheetId: "1A5K6GL8q7HuKtehvk-a_Ji3uOaEavjnRHZrRAh0qufQ",
         sheetName: "Client Follow Up",
         columnName: "Category",
@@ -1040,7 +1040,7 @@
       },
       {
         id: "card-po-count",
-        title: "Total Client Meet",
+        title: "Client Engagement Tracker",
         sheetId: "1A5K6GL8q7HuKtehvk-a_Ji3uOaEavjnRHZrRAh0qufQ",
         sheetName: "Client Follow Up",
         columnName: "Category",
@@ -1053,7 +1053,7 @@
       },
       {
         id: "card-enquiry-count",
-        title: "Total Enquiry",
+        title: "Enquiry Management",
         sheetId: "1lvM9C2ujtwB0OVdUxIxZesYiKk_-FBCAalroeyf3pfY",
         sheetName: "Form Responses 3",
         columnName: "Doer Name",
@@ -1128,9 +1128,11 @@
       return escapeHtml(str);
     }
 
-    function renderInitialCards() {
+function renderInitialCards() {
       const grid = document.getElementById('dashboardCardsGrid');
-      grid.innerHTML = DASHBOARD_CARDS_CONFIG.map(card => `
+      
+      // 1. आधीची सर्व शीट कार्ड्स
+      const sheetCardsHtml = DASHBOARD_CARDS_CONFIG.map(card => `
         <div class="kpi-card" id="${card.id}" onclick="handleCardClick('${card.id}')">
           <div class="kpi-info">
             <h3>${card.title}</h3>
@@ -1142,6 +1144,22 @@
           </div>
         </div>
       `).join('');
+
+
+      const leadGenCardHtml = `
+        <div class="kpi-card" id="card-lead-generation" onclick="window.open('https://script.google.com/macros/s/AKfycbyPyWZRVRZ-6E6b3820RS2ylkge-FRUwVYRsQ_sfVXW5OnclYVGsj6UpGUZ5VriUbWpQg/exec', '_blank')">
+          <div class="kpi-info">
+            <h3>Lead Generation</h3>
+            <p class="kpi-value" style="font-size: 1.15rem; color: var(--brand-orange);">Click to open dashboard  <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.85rem;"></i></p>
+          </div>
+          <div class="kpi-icon icon-orange">
+            <i class="fa-solid fa-bullhorn"></i>
+          </div>
+        </div>
+        
+      `;
+
+      grid.innerHTML = sheetCardsHtml + leadGenCardHtml;
     }
 
     const sheetCache = {};
