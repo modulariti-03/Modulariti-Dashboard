@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MODULARITI</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="navbar.css">
+
+  <style>
+    /* बटणे नेहमी क्लिकेबल राहण्यासाठी */
+    .btn-open-system {
+      cursor: pointer !important;
+      position: relative !important;
+      z-index: 10 !important;
+      pointer-events: auto !important;
+    }
+
+    .sheet-table-wrapper {
+      width: 100%;
+      max-height: 55vh;
+      overflow: auto;
+      border: 1px solid #f1a502;
+      border-radius: 8px;
+      background: #ffffff;
+    }
+    .dynamic-sheet-table {
+      width: 100%;
+      table-layout: fixed;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      text-align: left;
+    }
+    .dynamic-sheet-table thead th {
+      position: sticky;
+      top: 0;
+      background-color: #f9f6f1;
+      color: #0f172a;
+      font-weight: 700;
+      padding: 12px 14px;
+      border-bottom: 2px solid #eec6a0;
+      word-wrap: break-word;
+      z-index: 10;
+    }
+    .dynamic-sheet-table tbody td {
+      padding: 12px 14px;
+      border-bottom: 1px solid #e2e8f0;
+      color: #334155;
+      vertical-align: top;
+      white-space: pre-line;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+    }
+    .dynamic-sheet-table tbody tr:hover {
+      background-color: #f8fafc;
+    }
+    .badge-filter-info {
+      background: #f7f3ec;
+      color: #ec8200;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    #sheetDataModal.modal-overlay {
+      display: none;
+      position: fixed !important;
+      top: 0 !important;
+      left: 0 !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      background-color: rgba(15, 23, 42, 0.65) !important;
+      backdrop-filter: blur(4px);
+      z-index: 99999 !important;
+      justify-content: center !important;
+      align-items: center !important;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+
+    #sheetDataModal .modal-card {
+      background: #ffffff;
+      border-radius: 12px;
+      width: 95%;
+      max-width: 1150px;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+      overflow: hidden;
+    }
+
+    #sheetDataModal .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 22px;
+      border-bottom: 1px solid #e2e8f0;
+      background: #f8fafc;
+    }
+
+    #sheetDataModal .modal-header h3 {
+      margin: 0;
+      font-size: 1.15rem;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    #sheetDataModal .btn-close-modal {
+      background: none;
+      border: none;
+      font-size: 1.6rem;
+      line-height: 1;
+      color: #f29304;
+      cursor: pointer;
+    }
+
+    #sheetDataModal .modal-nav-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 22px;
+      background: #ffffff;
+      border-bottom: 1px solid #eea736;
+    }
+
+    #sheetDataModal .modal-body {
+      padding: 16px 22px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .loading-spinner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+      gap: 12px;
+      color: #475569;
+    }
+  </style>
+</head>
+<body>
+
+  <script>
+    // Login check (टेस्टिंगसाठी तात्पुरते बंद केले आहे का ते तपासा)
+    if (sessionStorage.getItem('isLoggedIn') !== 'true') {
+      window.location.href = 'login.html';
+    }
+  </script>
+
+  <header class="topnav" id="topnav">
+    <div class="topnav-brand">
+      <img src="Modulariti_Logo.png" alt="MODULARITI Logo" class="topnav-logo" onerror="this.src='https://via.placeholder.com/180x50?text=MODULARITI'">
+    </div>
+
+    <button class="topnav-toggle" onclick="toggleNav()" aria-label="Menu">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <nav class="topnav-menu">
+      <a href="documents.html" class="topnav-link"><i class="fa-solid fa-file-contract"></i><span>ABOUT COMPANY</span></a>
+      <a href="index.html" class="topnav-link"><i class="fa-solid fa-house"></i><span>SALES OVERVIEW</span></a>
+      <a href="employee.html" class="topnav-link"><i class="fa-solid fa-users"></i><span>BDM</span></a>
+      <a href="systems.html" class="topnav-link"><i class="fa-solid fa-gears"></i><span>SYSTEMS</span></a>
+      <a href="CRM.html" class="topnav-link"><i class="fa-solid fa-handshake"></i><span>CRM</span></a>
+      <a href="MIS.html" class="topnav-link"><i class="fa-solid fa-chart-line"></i><span>MIS</span></a>
+      <a href="EA.html" class="topnav-link active"><i class="fa-solid fa-chart-line"></i><span>EA</span></a>
+    </nav>
+    <button class="topnav-logout" onclick="logout()">
+      <i class="fa-solid fa-right-from-bracket"></i><span>Sign Out</span>
+    </button>
+  </header>
+
+  <main class="main-content">
+    <header class="page-header flex-header">
+      <div>
+        <h1 style="font-size: 1.5rem; font-weight: 700;">Executive Assistant</h1>
+        <div class="header-divider"></div>
+      </div>
+    </header>
+
+    <div class="systems-grid" id="systemsGrid">
+      <div class="system-card">
+        <div class="system-card-header">
+          <div class="system-card-icon"><i class="fa-solid fa-share-nodes"></i></div>
+          <div class="system-card-info"><h3>MIS EXECUTIVE</h3></div>
+        </div>
+        <button type="button" class="btn-open-system" onclick="window.openSheetModal('misExecutive')">
+          <span>View Details</span> <i class="fa-solid fa-table"></i>
+        </button>
+      </div>
+
+    
+
+      <div class="system-card">
+        <div class="system-card-header">
+          <div class="system-card-icon"><i class="fa-solid fa-share-nodes"></i></div>
+          <div class="system-card-info"><h3>BDM</h3></div>
+        </div>
+        <button type="button" class="btn-open-system" onclick="window.openSheetModal('bdm')">
+          <span>View Details</span> <i class="fa-solid fa-table"></i>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <div class="modal-overlay" id="sheetDataModal" onclick="window.closeSheetModal(event)">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3 id="sheetModalTitle"><i class="fa-solid fa-table" style="color: #2563eb;"></i> Sheet Details</h3>
+        <button type="button" class="btn-close-modal" onclick="window.closeSheetModal()">&times;</button>
+      </div>
+
+      <div class="modal-nav-bar">
+        <span id="sheetFilterBadge" class="badge-filter-info">Showing: All Records</span>
+        <span id="sheetStatusText" style="font-size: 0.85rem; color: #000000; margin-left: auto;"></span>
+      </div>
+
+      <div class="modal-body" id="sheetTableContainer"></div>
+    </div>
+  </div>
+
+  <!-- मुख्य JavaScript अगोदर लोड करा -->
+  <script>
+    window.logout = function() {
+      sessionStorage.removeItem('isLoggedIn');
+      window.location.href = 'login.html';
+    };
+
+    window.toggleNav = function() {
+      document.getElementById('topnav').classList.toggle('open');
+    };
+
+    const SHEET_CONFIG = {
+      misExecutive: {
+        title: "MIS CRM EXECUTIVE",
+        sheetId: "1mrjfYpGMSMY-Em7Y4O4m9JZgfED0gdvbdPBD9qscgcM",
+        gid: "629291328",
+        selectedCols: [2,1,3,4,5,6,8],
+        dateColIndex: 1
+      },
+     
+      bdm: {
+        title: "BDM",
+        sheetId: "1Pn6UY6wt0Ermdk93TRcmTpaWe7NRsFCsURi_hBCfvdU",
+        gid: "1344169583",
+        selectedCols: [1,2,3,11,12,14],
+        dateColIndex: 1
+      }
+    };
+
+    window.openSheetModal = function(configKey) {
+      const config = SHEET_CONFIG[configKey];
+      if (!config) {
+        alert("Config not found for: " + configKey);
+        return;
+      }
+
+      const modal = document.getElementById("sheetDataModal");
+      const titleEl = document.getElementById("sheetModalTitle");
+      const badgeEl = document.getElementById("sheetFilterBadge");
+      const statusEl = document.getElementById("sheetStatusText");
+      const container = document.getElementById("sheetTableContainer");
+
+      titleEl.innerHTML = `<i class="fa-solid fa-table" style="color: #2563eb;"></i> ${config.title}`;
+      badgeEl.textContent = "Showing: All Records";
+      statusEl.textContent = "Fetching live data...";
+
+      container.innerHTML = `
+        <div class="loading-spinner">
+          <i class="fa-solid fa-circle-notch fa-spin" style="font-size: 2rem; color: #2563eb;"></i>
+          <span>Loading ${config.title}...</span>
+        </div>
+      `;
+
+      modal.style.setProperty("display", "flex", "important");
+
+      const callbackName = "gvizCallback_" + Date.now() + "_" + Math.floor(Math.random() * 1000);
+      
+      const timeoutId = setTimeout(() => {
+        if (window[callbackName]) {
+          delete window[callbackName];
+          container.innerHTML = `<p style="color: #dc2626; padding: 20px; text-align: center;">Request timed out. Please verify the Google Sheet is set to <b>"Anyone with the link - Viewer"</b>.</p>`;
+          statusEl.textContent = "Timed out";
+        }
+      }, 10000);
+
+      window[callbackName] = function(response) {
+        clearTimeout(timeoutId);
+        delete window[callbackName];
+        const scriptEl = document.getElementById(callbackName);
+        if (scriptEl) scriptEl.remove();
+
+        if (!response || response.status === "error") {
+          container.innerHTML = `<p style="color: #dc2626; padding: 20px; text-align: center;">Unable to load the data. Please check whether the Google Sheet has <b>"Anyone with the link - Viewer"</b> permission enabled.</p>`;
+          statusEl.textContent = "Error loading data";
+          return;
+        }
+
+        renderDynamicSheetTable(response.table, config);
+      };
+
+      const script = document.createElement("script");
+      script.id = callbackName;
+      script.src = `https://docs.google.com/spreadsheets/d/${config.sheetId}/gviz/tq?gid=${config.gid}&tqx=responseHandler:${callbackName}`;
+      script.onerror = function() {
+        clearTimeout(timeoutId);
+        delete window[callbackName];
+        container.innerHTML = `<p style="color: #dc2626; padding: 20px; text-align: center;">Network error or the Google Sheet is private. Please check the sheet's sharing permissions.</p>`;
+        statusEl.textContent = "Failed";
+      };
+      document.body.appendChild(script);
+    };
+
+    function renderDynamicSheetTable(tableData, config) {
+      const container = document.getElementById("sheetTableContainer");
+      const statusEl = document.getElementById("sheetStatusText");
+      const allCols = tableData.cols || [];
+      let rawRows = tableData.rows || [];
+
+      if (allCols.length === 0 || rawRows.length === 0) {
+        container.innerHTML = `<div style="padding: 30px; text-align: center; color: #64748b;">No data found in this Google Sheet tab (GID: ${config.gid}).</div>`;
+        statusEl.textContent = "0 records";
+        return;
+      }
+
+      const colIndices = (config.selectedCols && config.selectedCols.length > 0)
+        ? config.selectedCols.filter(idx => idx < allCols.length)
+        : allCols.map((_, idx) => idx);
+
+      let headers = colIndices.map(idx => (allCols[idx] && allCols[idx].label ? allCols[idx].label : "").trim());
+      let dataRows = rawRows;
+
+      if (headers.every(h => h === "") && rawRows.length > 0 && rawRows[0].c) {
+        headers = colIndices.map(idx => {
+          const cell = rawRows[0].c[idx];
+          return cell ? String(cell.f !== undefined ? cell.f : (cell.v || `Column ${idx + 1}`)).trim() : `Column ${idx + 1}`;
+        });
+        dataRows = rawRows.slice(1);
+      } else {
+        headers = headers.map((h, i) => h || `Column ${colIndices[i] + 1}`);
+      }
+
+      dataRows = dataRows.filter(r => r && r.c && r.c.some(cell => cell && cell.v !== null && cell.v !== ''));
+
+      statusEl.textContent = `${dataRows.length} records found`;
+
+      if (dataRows.length === 0) {
+        container.innerHTML = `<div style="padding: 30px; text-align: center; color: #64748b;">No records found.</div>`;
+        return;
+      }
+
+      let html = `
+        <div class="sheet-table-wrapper">
+          <table class="dynamic-sheet-table">
+            <thead>
+              <tr>${headers.map(h => `<th>${h}</th>`).join('')}</tr>
+            </thead>
+            <tbody>
+      `;
+
+      dataRows.forEach(r => {
+        html += `<tr>`;
+        colIndices.forEach(idx => {
+          const cell = r.c[idx];
+          const val = (cell && (cell.f !== undefined || cell.v !== null))
+            ? (cell.f !== undefined ? cell.f : cell.v)
+            : '';
+          html += `<td>${val}</td>`;
+        });
+        html += `</tr>`;
+      });
+
+      html += `</tbody></table></div>`;
+      container.innerHTML = html;
+    }
+
+    window.closeSheetModal = function(e) {
+      if (!e || e.target.id === "sheetDataModal" || e.target.classList.contains("btn-close-modal")) {
+        document.getElementById("sheetDataModal").style.setProperty("display", "none", "important");
+      }
+    };
+  </script>
+
+  <script src="script.js"></script>
+</body>
+</html>
