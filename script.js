@@ -89,7 +89,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 1. Direct URL Protection: system.html, crm.html, mis.html fakt admin sathi
   const currentPage = window.location.pathname.split('/').pop().toLowerCase();
-  const restrictedPages = ['system.html', 'crm.html', 'mis.html'];
+  const restrictedPages = ['system.html', 'crm.html', 'mis.html','ea.html'];
 
   if (restrictedPages.includes(currentPage) && !isAdmin) {
     window.location.replace('index.html'); // Tumchya main page che naav ithe dya
