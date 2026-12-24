@@ -1,3 +1,4 @@
+// ==================== EMPLOYEE DATABASE ====================
 const employeesData = [
   {
     id: 'lokesh-k',
@@ -8,7 +9,7 @@ const employeesData = [
     kpiCards: [
       {
         id: 'lokesh-followup-sum',
-        title: 'Follow Ups',
+        title: 'Total Follow Up',
         docId: '1A5K6GL8q7HuKtehvk-a_Ji3uOaEavjnRHZrRAh0qufQ',
         gid: '0',
         columnName: 'Follow Up',
@@ -50,22 +51,22 @@ const employeesData = [
     ],
     dashboards: [
       {
-        title: 'Checklist',
+        title: 'CHECKLIST',
         url: 'https://datastudio.google.com/reporting/70796c57-2040-4126-82bd-41cc0bca2ccd'
       },
       {
-        title: 'Client Engagement Tracker',
+        title: 'CLIENT ENGAGEMENT TRACKER',
         url: 'https://script.google.com/macros/s/AKfycbwn8ULUXZT6-rGIxGywiXDAKCemjqdmIdAt7oR6IiIskPRj9vvzpXtcnnDiXqWwGANPfA/exec'
       },
       {
-        title: 'Enquiry Management',
+        title: 'ENQUIRY MANAGEMENT',
         url: 'https://script.google.com/macros/s/AKfycbwdIQUXqNy94jHl4UHYBDdIMGiRFypaQUVM4ehcdlg9UN9wV310tw1OH7vk5bFF7c0h9A/exec'
       }
     ],
     sheets: [
       { name: 'Registered Lead', docId: '1lvM9C2ujtwB0OVdUxIxZesYiKk_-FBCAalroeyf3pfY', gid: '516693356', selectedColumns: ['Doer Name', 'Project Name','Client Name',  'Location', 'Quoted Amount','Stage'] },
-      { name: 'Daily Activity Report',formUrl:'https://script.google.com/macros/s/AKfycbyQmRzwOrAZdVK-_P6KqF7EOpE27ZF_uIhX_pu85_5Rd_x_v-v7nIPjQrM7kHzfZB2R/exec?email=bdm.modulariti@gmail.com', docId: '1Pn6UY6wt0Ermdk93TRcmTpaWe7NRsFCsURi_hBCfvdU', gid: '1399501440', selectedColumns: ['Date','Executive Name', 'In - Time','Experience Center Visit',  'Enquiry Generated', 'Client Visit','Site Visit','Out Time','Next Day','Next Day Schedule'] },
-      { name: 'Client Meeting Tracker',formUrl:'https://docs.google.com/forms/d/e/1FAIpQLSfckm345ytQotptRKNebaoWrk9D4qxTyfv1mCAEMepyo5zBSg/viewform', docId: '1O3U2i0kupIaLuAUCynX7j3VdPLFCt_xiifiTPUPbzLY', gid: '326542808', selectedColumns: ['Date', 'Category','Firm Name',  'Client Name', 'Location','Discussion Notes ','Stage'] },
+      { name: 'Daily Report',formUrl:'https://script.google.com/macros/s/AKfycbyQmRzwOrAZdVK-_P6KqF7EOpE27ZF_uIhX_pu85_5Rd_x_v-v7nIPjQrM7kHzfZB2R/exec', docId: '1Pn6UY6wt0Ermdk93TRcmTpaWe7NRsFCsURi_hBCfvdU', gid: '1399501440', selectedColumns: ['Date','Executive Name', 'In - Time','Experience Center Visit',  'Enquiry Generated', 'Client Visit','Site Visit','Out Time','Next Day','Next Day Schedule'] },
+      { name: 'Client Meeting Tracker',formUrl:'https://script.google.com/macros/s/AKfycbwn8ULUXZT6-rGIxGywiXDAKCemjqdmIdAt7oR6IiIskPRj9vvzpXtcnnDiXqWwGANPfA/exec', docId: '1O3U2i0kupIaLuAUCynX7j3VdPLFCt_xiifiTPUPbzLY', gid: '326542808', selectedColumns: ['Date', 'Category','Firm Name',  'Client Name', 'Location','Discussion Notes ','Stage'] },
       { name: 'Travel & Expense Claims', formUrl:'https://docs.google.com/forms/d/e/1FAIpQLSceNmdF0mXkPjid9HOpIg81yq4PdDVNNA7reXcd0dmd18dIPw/viewform', docId: '18gjIt7CvJ4F075Dn1xRDl1Wo5NTSQwDKUM1EIOMz1xo', gid: '1028818296', selectedColumns: ['Date','Name', 'From', 'To', 'Km', 'Upload'] },
       { name: 'Leave Application', formUrl:'https://docs.google.com/forms/d/e/1FAIpQLScVKjl4j1wPbzV4QFAK9TlP8xpOkrHYxej75WTdFzt-lkV4Dg/viewform', docId: '1mrjfYpGMSMY-Em7Y4O4m9JZgfED0gdvbdPBD9qscgcM', gid: '148992', selectedColumns: ['Employee Name', 'Leave Type', 'Reason/Purpose', 'Half Day', 'Start Date of Leave','End Date of Leave'] }
     ]
@@ -76,25 +77,43 @@ let activeEmployee = null;
 let currentActiveSheet = null;
 let currentDelegationSheet = null;
 
-// ==================== MAIN PAGE INITIALIZATION ====================
+
+const ADMIN_ONLY_PAGES = ['systems.html', 'crm.html', 'mis.html','ea.html'];
+
+function getCurrentRole() {
+  return (sessionStorage.getItem('loggedInUserRole') || '').toLowerCase().trim();
+}
+
+function applyRoleAccess() {
+  const isAdmin = getCurrentRole() === 'admin';
+  if (!isAdmin) {
+    document.querySelectorAll('.topnav-link').forEach(link => {
+      const href = (link.getAttribute('href') || '').toLowerCase();
+      if (ADMIN_ONLY_PAGES.includes(href)) {
+        link.remove();
+      }
+    });
+  }
+}
+
+function enforcePageAccess() {
+  const isAdmin = getCurrentRole() === 'admin';
+  const currentPage = window.location.pathname.split('/').pop().toLowerCase();
+  if (!isAdmin && ADMIN_ONLY_PAGES.includes(currentPage)) {
+    window.location.replace('employee.html');
+  }
+}
+
+enforcePageAccess();
+
 document.addEventListener('DOMContentLoaded', () => {
-  const isLoggedIn = sessionStorage.getItem('isLoggedIn');
-  if (isLoggedIn !== 'true') {
+  if (sessionStorage.getItem('isLoggedIn') !== 'true') {
     window.location.replace('login.html');
     return;
   }
 
-  const role = (sessionStorage.getItem('loggedInUserRole') || '').toLowerCase().trim();
+  const role = getCurrentRole();
   const isAdmin = role === 'admin';
-
-  // 1. Direct URL Protection: system.html, crm.html, mis.html fakt admin sathi
-  const currentPage = window.location.pathname.split('/').pop().toLowerCase();
-  const restrictedPages = ['system.html', 'crm.html', 'mis.html','ea.html'];
-
-  if (restrictedPages.includes(currentPage) && !isAdmin) {
-    window.location.replace('index.html'); // Tumchya main page che naav ithe dya
-    return;
-  }
 
   const userName = sessionStorage.getItem('loggedInUserName') || 'User';
   const userNameElem = document.getElementById('logged-in-user-name');
@@ -102,26 +121,10 @@ document.addEventListener('DOMContentLoaded', () => {
     userNameElem.innerText = userName;
   }
 
-  // 2. Navigation Links Hide/Show: system.html, crm.html, mis.html fakt admin la disnar
-  const navBtns = document.querySelectorAll('.nav-btn');
-  navBtns.forEach(btn => {
-    const href = (btn.getAttribute('href') || '').toLowerCase();
-    const target = (btn.getAttribute('data-target') || '').toLowerCase();
-
-    const isAdminOnlyItem =
-      restrictedPages.some(page => href.includes(page)) ||
-      target === 'system-view' ||
-      target === 'crm-view' ||
-      target === 'mis-view';
-
-    if (isAdminOnlyItem) {
-      btn.style.display = isAdmin ? 'flex' : 'none';
-    }
-  });
+  applyRoleAccess();
 
   const accessIds = JSON.parse(sessionStorage.getItem('accessIds') || '[]');
   let displayData = employeesData;
-
   if (role && !isAdmin) {
     displayData = employeesData.filter(emp => accessIds.includes(emp.id));
   }
@@ -142,8 +145,7 @@ document.addEventListener('DOMContentLoaded', () => {
     totalEmpElem.innerText = displayData.length;
   }
 
-  const pcTable = document.getElementById('data-table');
-  if (pcTable) {
+  if (document.getElementById('data-table')) {
     loadSheetDataPC('airlife');
   }
 });
@@ -1509,7 +1511,7 @@ function escapeHtml(str) {
 function parseGvizDate(cell) {
   if (!cell) return null;
 
-
+  // 1. Google Sheets gviz Date(YYYY, M, D, ...) format
   if (typeof cell.v === 'string' && cell.v.startsWith('Date(')) {
     const parts = cell.v.match(/\d+/g);
     if (parts && parts.length >= 3) {
@@ -1529,7 +1531,7 @@ function parseGvizDate(cell) {
   const valStr = String(cell.f || cell.v || '').trim();
   if (!valStr) return null;
 
-
+  // 2. DD/MM/YYYY or DD-MM-YYYY or DD.MM.YYYY (with optional time)
   const ddmmyyyy = valStr.match(/^(\d{1,2})[\/\-\.](\d{1,2})[\/\-\.](\d{2,4})(?:\s+(\d{1,2}):(\d{1,2})(?::(\d{1,2}))?)?/);
   if (ddmmyyyy) {
     let year = parseInt(ddmmyyyy[3], 10);
@@ -1543,7 +1545,8 @@ function parseGvizDate(cell) {
       ddmmyyyy[6] ? parseInt(ddmmyyyy[6], 10) : 0
     );
   }
-  
+
+  // 3. YYYY-MM-DD (with optional time)
   const yyyymmdd = valStr.match(/^(\d{4})[\/\-\.](\d{1,2})[\/\-\.](\d{1,2})(?:\s+(\d{1,2}):(\d{1,2})(?::(\d{1,2}))?)?/);
   if (yyyymmdd) {
     return new Date(
@@ -1574,6 +1577,10 @@ function logout() {
   sessionStorage.removeItem('isLoggedIn');
   window.location.href = 'login.html';
 }
+
+ function toggleNav() {
+    document.getElementById('topnav').classList.toggle('open');
+  }
 
 document.addEventListener('DOMContentLoaded', () => {
   const dateElem = document.getElementById('current-date-display');
