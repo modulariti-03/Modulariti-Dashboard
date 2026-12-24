@@ -61,6 +61,10 @@ const employeesData = [
       {
         title: 'ENQUIRY MANAGEMENT',
         url: 'https://script.google.com/macros/s/AKfycbwdIQUXqNy94jHl4UHYBDdIMGiRFypaQUVM4ehcdlg9UN9wV310tw1OH7vk5bFF7c0h9A/exec?page=edit'
+      },
+       {
+        title: 'LEAD MANAGER',
+        url: 'https://script.google.com/macros/s/AKfycbyPyWZRVRZ-6E6b3820RS2ylkge-FRUwVYRsQ_sfVXW5OnclYVGsj6UpGUZ5VriUbWpQg/exec'
       }
     ],
     sheets: [
