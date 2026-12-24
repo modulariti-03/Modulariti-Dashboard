@@ -78,18 +78,31 @@ let currentActiveSheet = null;
 let currentDelegationSheet = null;
 
 
-const ADMIN_ONLY_PAGES = ['systems.html', 'crm.html', 'mis.html','ea.html'];
+const ADMIN_ONLY_PAGES = ['systems.html', 'crm.html', 'mis.html', 'ea.html'];
 
 function getCurrentRole() {
   return (sessionStorage.getItem('loggedInUserRole') || '').toLowerCase().trim();
 }
 
+function isRestrictedPage(pathOrHref) {
+  if (!pathOrHref) return false;
+  const clean = pathOrHref.toLowerCase().split('?')[0].split('#')[0];
+  return ADMIN_ONLY_PAGES.some(page => {
+    const pageWithoutExt = page.replace('.html', '');
+    return (
+      clean.includes(page) ||
+      clean.endsWith('/' + pageWithoutExt) ||
+      clean === pageWithoutExt
+    );
+  });
+}
+
 function applyRoleAccess() {
   const isAdmin = getCurrentRole() === 'admin';
   if (!isAdmin) {
-    document.querySelectorAll('.topnav-link').forEach(link => {
-      const href = (link.getAttribute('href') || '').toLowerCase();
-      if (ADMIN_ONLY_PAGES.includes(href)) {
+    document.querySelectorAll('.topnav-link, .nav-btn').forEach(link => {
+      const href = link.getAttribute('href') || '';
+      if (isRestrictedPage(href)) {
         link.remove();
       }
     });
@@ -99,7 +112,7 @@ function applyRoleAccess() {
 function enforcePageAccess() {
   const isAdmin = getCurrentRole() === 'admin';
   const currentPage = window.location.pathname.split('/').pop().toLowerCase();
-  if (!isAdmin && ADMIN_ONLY_PAGES.includes(currentPage)) {
+  if (!isAdmin && isRestrictedPage(currentPage)) {
     window.location.replace('employee.html');
   }
 }
@@ -155,12 +168,17 @@ function setupNavigation() {
   const views = document.querySelectorAll('.content-view');
   const role = (sessionStorage.getItem('loggedInUserRole') || '').toLowerCase().trim();
   const isAdmin = role === 'admin';
-  const restrictedPages = ['system.html', 'crm.html', 'mis.html'];
+  // const restrictedPages = ['system.html', 'crm.html', 'mis.html'];
 
   navBtns.forEach(btn => {
     btn.onclick = (e) => {
       const href = (btn.getAttribute('href') || '').toLowerCase();
       const targetView = btn.getAttribute('data-target');
+
+      if (!isAdmin && isRestrictedPage(href)) {
+  e.preventDefault();
+  return false;
+}
 
       // Click var suddha non-admin la block kara
       if (!isAdmin && restrictedPages.some(page => href.includes(page))) {
