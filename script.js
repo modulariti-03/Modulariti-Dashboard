@@ -56,25 +56,23 @@ const employeesData = [
       },
       {
         title: 'CLIENT ENGAGEMENT TRACKER',
-        url: 'https://script.google.com/macros/s/AKfycbwn8ULUXZT6-rGIxGywiXDAKCemjqdmIdAt7oR6IiIskPRj9vvzpXtcnnDiXqWwGANPfA/exec?page=edit'
+        url: 'https://script.google.com/macros/s/AKfycbwn8ULUXZT6-rGIxGywiXDAKCemjqdmIdAt7oR6IiIskPRj9vvzpXtcnnDiXqWwGANPfA/exec'
       },
       {
         title: 'ENQUIRY MANAGEMENT',
-        url: 'https://script.google.com/macros/s/AKfycbwdIQUXqNy94jHl4UHYBDdIMGiRFypaQUVM4ehcdlg9UN9wV310tw1OH7vk5bFF7c0h9A/exec?page=edit'
+        url: 'https://script.google.com/macros/s/AKfycbwdIQUXqNy94jHl4UHYBDdIMGiRFypaQUVM4ehcdlg9UN9wV310tw1OH7vk5bFF7c0h9A/exec'
       },
-       {
+      {
         title: 'LEAD MANAGER',
         url: 'https://script.google.com/macros/s/AKfycbyPyWZRVRZ-6E6b3820RS2ylkge-FRUwVYRsQ_sfVXW5OnclYVGsj6UpGUZ5VriUbWpQg/exec'
       }
     ],
     sheets: [
       { name: 'Registered Lead', docId: '1lvM9C2ujtwB0OVdUxIxZesYiKk_-FBCAalroeyf3pfY', gid: '516693356', selectedColumns: ['Doer Name', 'Project Name','Client Name',  'Location', 'Quoted Amount','Stage'] },
-      { name: 'Daily Report',formUrl:'https://script.google.com/macros/s/AKfycbyQmRzwOrAZdVK-_P6KqF7EOpE27ZF_uIhX_pu85_5Rd_x_v-v7nIPjQrM7kHzfZB2R/exec?email=bdm.modulariti@gmail.com', docId: '1Pn6UY6wt0Ermdk93TRcmTpaWe7NRsFCsURi_hBCfvdU', gid: '1344169583', selectedColumns: ['Date','Executive Name', 'In - Time','Experience Center Visit',  'Enquiry Generated', 'Client Visit','Site Visit','Describe Day Activities','Out Time','Next Day','Next Day Schedule'] },
-      { name: 'Client Meeting Tracker',formUrl:'https://script.google.com/macros/s/AKfycbwn8ULUXZT6-rGIxGywiXDAKCemjqdmIdAt7oR6IiIskPRj9vvzpXtcnnDiXqWwGANPfA/exec?page=edit', docId: '1O3U2i0kupIaLuAUCynX7j3VdPLFCt_xiifiTPUPbzLY', gid: '326542808', selectedColumns: ['Date', 'Category','Firm Name',  'Client Name', 'Location','Discussion Notes ','Stage'] },
+      { name: 'Daily Report',formUrl:'https://script.google.com/macros/s/AKfycbyQmRzwOrAZdVK-_P6KqF7EOpE27ZF_uIhX_pu85_5Rd_x_v-v7nIPjQrM7kHzfZB2R/exec', docId: '1Pn6UY6wt0Ermdk93TRcmTpaWe7NRsFCsURi_hBCfvdU', gid: '1399501440', selectedColumns: ['Date','Executive Name', 'In - Time','Experience Center Visit',  'Enquiry Generated', 'Client Visit','Site Visit','Out Time','Next Day','Next Day Schedule'] },
+      { name: 'Client Meeting Tracker',formUrl:'https://script.google.com/macros/s/AKfycbwn8ULUXZT6-rGIxGywiXDAKCemjqdmIdAt7oR6IiIskPRj9vvzpXtcnnDiXqWwGANPfA/exec', docId: '1O3U2i0kupIaLuAUCynX7j3VdPLFCt_xiifiTPUPbzLY', gid: '326542808', selectedColumns: ['Date', 'Category','Firm Name',  'Client Name', 'Location','Discussion Notes ','Stage'] },
       { name: 'Travel & Expense Claims', formUrl:'https://docs.google.com/forms/d/e/1FAIpQLSceNmdF0mXkPjid9HOpIg81yq4PdDVNNA7reXcd0dmd18dIPw/viewform', docId: '18gjIt7CvJ4F075Dn1xRDl1Wo5NTSQwDKUM1EIOMz1xo', gid: '1028818296', selectedColumns: ['Date','Name', 'From', 'To', 'Km', 'Upload'] },
-      { name: 'Leave Application', formUrl:'https://docs.google.com/forms/d/e/1FAIpQLScVKjl4j1wPbzV4QFAK9TlP8xpOkrHYxej75WTdFzt-lkV4Dg/viewform', docId: '1mrjfYpGMSMY-Em7Y4O4m9JZgfED0gdvbdPBD9qscgcM', gid: '148992', selectedColumns: ['Employee Name', 'Leave Type', 'Reason/Purpose', 'Half Day', 'Start Date of Leave','End Date of Leave'] },
-      { name: 'Old Daily Report',formUrl:'https://script.google.com/macros/s/AKfycbyQmRzwOrAZdVK-_P6KqF7EOpE27ZF_uIhX_pu85_5Rd_x_v-v7nIPjQrM7kHzfZB2R/exec?email=bdm.modulariti@gmail.com', docId: '1Pn6UY6wt0Ermdk93TRcmTpaWe7NRsFCsURi_hBCfvdU', gid: '1399501440', selectedColumns: ['Date','Executive Name', 'In - Time','Experience Center Visit',  'Enquiry Generated', 'Client Visit','Site Visit','Out Time','Next Day','Next Day Schedule'] },
-
+      { name: 'Leave Application', formUrl:'https://docs.google.com/forms/d/e/1FAIpQLScVKjl4j1wPbzV4QFAK9TlP8xpOkrHYxej75WTdFzt-lkV4Dg/viewform', docId: '1mrjfYpGMSMY-Em7Y4O4m9JZgfED0gdvbdPBD9qscgcM', gid: '148992', selectedColumns: ['Employee Name', 'Leave Type', 'Reason/Purpose', 'Half Day', 'Start Date of Leave','End Date of Leave'] }
     ]
   },
 ];
@@ -975,6 +973,7 @@ window.handleGvizResponse = function(response) {
   if (filteredRows.length === 0) {
     if (toolbar) toolbar.style.display = 'none';
     renderExpenseFilterControls(false);
+    renderStageFilterDropdown(false, [], []);
     container.innerHTML = `
       <div style="text-align:center; padding: 35px; color:#64748b;">
         <i class="fa-solid fa-folder-open" style="font-size: 2.5rem; margin-bottom: 12px; color: #cbd5e1;"></i>
@@ -1032,13 +1031,16 @@ window.handleGvizResponse = function(response) {
     if (totalCountBox) totalCountBox.style.display = '';
     if (countValElem) countValElem.innerText = filteredRows.length;
 
-    if (sheetNameLower.includes('petrol expenses')) {
-      const amountColIdx = allHeaders.findIndex(h => h.toLowerCase().trim() === 'amount');
+    if (sheetNameLower.includes('petrol expenses') || isRegisteredLeadSheet(currentActiveSheet)) {
+      const amountColIdx = allHeaders.findIndex(h => {
+        const hl = h.toLowerCase().trim();
+        return hl === 'amount' || hl === 'quoted amount';
+      });
       if (amountColIdx !== -1) {
         const totalAmount = filteredRows.reduce((sum, r) => {
           const cell = r.c ? r.c[amountColIdx] : null;
           if (!cell || cell.v === null || cell.v === undefined) return sum;
-          const numVal = parseFloat(String(cell.v).replace(/[^0-9.-]+/g, ''));
+          const numVal = parseFloat(String(cell.f || cell.v).replace(/[^0-9.-]+/g, ''));
           return sum + (isNaN(numVal) ? 0 : numVal);
         }, 0);
 
@@ -1076,6 +1078,7 @@ window.handleGvizResponse = function(response) {
   renderModalTable(displayHeaders, filteredRows, targetIndices, container);
 
   renderExpenseFilterControls(isExpenseOrPetrolSheet(currentActiveSheet));
+  renderStageFilterDropdown(isRegisteredLeadSheet(currentActiveSheet), filteredRows, allHeaders);
 };
 
 function loadSheetDataJSONP(sheet) {
@@ -1095,6 +1098,8 @@ function loadSheetDataJSONP(sheet) {
   if (toolbar) toolbar.style.display = 'none';
   if (tableSearchInput) tableSearchInput.value = '';
   renderExpenseFilterControls(false);
+  renderStageFilterDropdown(false, [], []);
+
   
   if (modal) modal.classList.add('show');
 
@@ -1180,6 +1185,49 @@ function isExpenseOrPetrolSheet(sheet) {
   );
 }
 
+function isRegisteredLeadSheet(sheet) {
+  if (!sheet || !sheet.name) return false;
+  return sheet.name.toLowerCase().includes('registered lead');
+}
+
+function renderStageFilterDropdown(show, rows, allHeaders) {
+  const toolbar = document.getElementById('modal-toolbar');
+  if (!toolbar) return;
+
+  const existing = document.getElementById('stage-filter-bar');
+  if (existing) existing.remove();
+
+  if (!show) return;
+
+  const stageIdx = allHeaders.findIndex(h => h.toLowerCase().trim() === 'stage');
+  if (stageIdx === -1) return;
+
+  // Unique Stages kaadha
+  const uniqueStages = [...new Set(
+    rows
+      .map(r => {
+        const cell = r.c ? r.c[stageIdx] : null;
+        return cell ? String(cell.f || cell.v || '').trim() : '';
+      })
+      .filter(val => val !== '')
+  )].sort();
+
+  const bar = document.createElement('div');
+  bar.id = 'stage-filter-bar';
+  bar.style.cssText = 'display: flex; align-items: center; gap: 8px; margin-left: auto; flex-wrap: wrap;';
+  bar.innerHTML = `
+    <label for="filter-stage-select" style="font-size: 0.85rem; font-weight: 600; color: #334155;">Stage:</label>
+    <select id="filter-stage-select" style="padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.85rem; background: #fff; color: #1e293b; cursor: pointer;">
+      <option value="">All Stages</option>
+      ${uniqueStages.map(stage => `<option value="${escapeHtml(stage)}">${escapeHtml(stage)}</option>`).join('')}
+    </select>
+  `;
+
+  toolbar.appendChild(bar);
+
+  document.getElementById('filter-stage-select').addEventListener('change', applyAllModalFilters);
+}
+
 function renderExpenseFilterControls(show) {
   const toolbar = document.getElementById('modal-toolbar');
   if (!toolbar) return;
@@ -1234,16 +1282,19 @@ function applyAllModalFilters() {
   const searchInput = document.getElementById('table-search-input');
   const startInput = document.getElementById('filter-start-date');
   const endInput = document.getElementById('filter-end-date');
+  const stageSelect = document.getElementById('filter-stage-select');
 
   const textFilter = searchInput ? searchInput.value.toLowerCase().trim() : '';
   const startDateVal = startInput && startInput.value ? new Date(startInput.value + 'T00:00:00') : null;
   const endDateVal = endInput && endInput.value ? new Date(endInput.value + 'T23:59:59') : null;
+  const stageFilter = stageSelect ? stageSelect.value.toLowerCase().trim() : '';
 
-  const isFilterActive = Boolean(textFilter || startDateVal || endDateVal);
+  const isFilterActive = Boolean(textFilter || startDateVal || endDateVal || stageFilter);
 
   const headers = Array.from(table.querySelectorAll('thead th')).map(th => th.textContent.toLowerCase().trim());
   const dateIdx = headers.indexOf('date');
-  const amountIdx = headers.indexOf('amount');
+  const stageIdx = headers.indexOf('stage');
+  const amountIdx = headers.findIndex(h => h === 'amount' || h === 'quoted amount');
 
   const rows = table.querySelectorAll('tbody tr');
   let visibleCount = 0;
@@ -1252,6 +1303,12 @@ function applyAllModalFilters() {
   rows.forEach(row => {
     const rowText = row.textContent.toLowerCase();
     const matchesText = !textFilter || rowText.includes(textFilter);
+
+    let matchesStage = true;
+    if (stageFilter && stageIdx !== -1) {
+      const stageText = (row.children[stageIdx]?.textContent || '').toLowerCase().trim();
+      matchesStage = stageText === stageFilter;
+    }
 
     let matchesDate = true;
     if ((startDateVal || endDateVal) && dateIdx !== -1) {
@@ -1266,7 +1323,7 @@ function applyAllModalFilters() {
       }
     }
 
-    const isVisible = matchesText && matchesDate;
+    const isVisible = matchesText && matchesStage && matchesDate;
     row.style.display = isVisible ? '' : 'none';
 
     if (isVisible) {
@@ -1308,6 +1365,7 @@ function applyAllModalFilters() {
   } else {
     if (countValElem) countValElem.innerText = visibleCount;
     if (amountValElem && amountIdx !== -1) {
+      if (totalAmountBox) totalAmountBox.style.display = 'inline-block';
       amountValElem.innerText = visibleAmount.toLocaleString('en-IN', {
         minimumFractionDigits: 2,
         maximumFractionDigits: 2
