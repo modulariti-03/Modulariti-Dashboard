@@ -17,137 +17,6 @@
   <style>
     .sheet-table-wrapper {
       width: 100%;
-      max-height: 520px;
-      overflow: auto;
-      border: 1px solid #e2e8f0;
-      border-radius: 8px;
-      background: #ffffff;
-    }
-    .dynamic-sheet-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.88rem;
-      text-align: left;
-    }
-    .dynamic-sheet-table thead th {
-      position: sticky;
-      top: 0;
-      background-color: #f8fafc;
-      color: #0f172a;
-      font-weight: 700;
-      padding: 12px 14px;
-      border-bottom: 2px solid #cbd5e1;
-      white-space: nowrap;
-      z-index: 10;
-    }
-    .dynamic-sheet-table tbody td {
-      padding: 10px 14px;
-      border-bottom: 1px solid #e2e8f0;
-      color: #334155;
-      vertical-align: top;
-    }
-    .dynamic-sheet-table tbody tr:hover {
-      background-color: #f1f5f9;
-    }
-    .badge-filter-info {
-      background: #f3b56a;
-      color: #f79927;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 600;
-    }
-    .modal-table-search {
-      padding: 6px 12px;
-      border: 1px solid #f6ab34;
-      border-radius: 6px;
-      font-size: 0.85rem;
-      width: 220px;
-    }
-
-    #sheetDataModal.modal-overlay {
-      display: none;
-      position: fixed !important;
-      top: 0 !important;
-      left: 0 !important;
-      width: 100vw !important;
-      height: 100vh !important;
-      background-color: rgba(15, 23, 42, 0.65) !important;
-      backdrop-filter: blur(4px);
-      z-index: 99999 !important;
-      justify-content: center !important;
-      align-items: center !important;
-      padding: 20px;
-      box-sizing: border-box;
-    }
-
-    #sheetDataModal .modal-card {
-      background: #ffffff;
-      border-radius: 12px;
-      width: 95%;
-      max-width: 1150px;
-      max-height: 88vh;
-      display: flex;
-      flex-direction: column;
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
-      overflow: hidden;
-      animation: popIn 0.2s ease-out;
-    }
-
-    @keyframes popIn {
-      from { transform: scale(0.95); opacity: 0; }
-      to { transform: scale(1); opacity: 1; }
-    }
-
-    #sheetDataModal .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 16px 22px;
-      border-bottom: 1px solid #e2e8f0;
-      background: #f8fafc;
-    }
-
-    #sheetDataModal .modal-header h3 {
-      margin: 0;
-      font-size: 1.15rem;
-      color: #0f172a;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    #sheetDataModal .btn-close-modal {
-      background: none;
-      border: none;
-      font-size: 1.6rem;
-      line-height: 1;
-      color: #f29304;
-      cursor: pointer;
-    }
-
-    #sheetDataModal .btn-close-modal:hover {
-      color: #ef4444;
-    }
-
-    #sheetDataModal .modal-nav-bar {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      padding: 12px 22px;
-      background: #ffffff;
-      border-bottom: 1px solid #eea736;
-    }
-
-    #sheetDataModal .modal-body {
-      padding: 16px 22px;
-      overflow-y: auto;
-      flex: 1;
-    }
-
-    .sheet-table-wrapper {
-      width: 100%;
       max-height: 55vh;
       overflow: auto;
       border: 1px solid #f1a502;
@@ -201,6 +70,95 @@
       font-size: 0.85rem;
       width: 240px;
     }
+
+    #misModal.modal-overlay,
+    #sheetDataModal.modal-overlay {
+      display: none;
+      position: fixed !important;
+      top: 0 !important;
+      left: 0 !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      background-color: rgba(15, 23, 42, 0.65) !important;
+      backdrop-filter: blur(4px);
+      z-index: 99999 !important;
+      justify-content: center !important;
+      align-items: center !important;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+
+    #misModal .modal-card,
+    #sheetDataModal .modal-card {
+      background: #ffffff;
+      border-radius: 12px;
+      width: 95%;
+      max-width: 1150px;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+      overflow: hidden;
+      animation: popIn 0.2s ease-out;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.95); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    #misModal .modal-header,
+    #sheetDataModal .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 22px;
+      border-bottom: 1px solid #e2e8f0;
+      background: #f8fafc;
+    }
+
+    #misModal .modal-header h3,
+    #sheetDataModal .modal-header h3 {
+      margin: 0;
+      font-size: 1.15rem;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    #misModal .btn-close-modal,
+    #sheetDataModal .btn-close-modal {
+      background: none;
+      border: none;
+      font-size: 1.6rem;
+      line-height: 1;
+      color: #f29304;
+      cursor: pointer;
+    }
+
+    #misModal .btn-close-modal:hover,
+    #sheetDataModal .btn-close-modal:hover {
+      color: #ef4444;
+    }
+
+    #misModal .modal-nav-bar,
+    #sheetDataModal .modal-nav-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 12px 22px;
+      background: #ffffff;
+      border-bottom: 1px solid #eea736;
+    }
+
+    #misModal .modal-body,
+    #sheetDataModal .modal-body {
+      padding: 16px 22px;
+      overflow-y: auto;
+      flex: 1;
+    }
   </style>
 </head>
 <body>
@@ -211,14 +169,14 @@
     }
   </script>
 
- <header class="topnav" id="topnav">
+  <header class="topnav" id="topnav">
     <div class="topnav-brand">
       <img src="Modulariti_Logo.png" alt="MODULARITI Logo" class="topnav-logo" onerror="this.src='https://via.placeholder.com/180x50?text=MODULARITI'">
     </div>
 
-<button class="topnav-toggle" onclick="toggleNav()" aria-label="Menu">
-  <i class="fa-solid fa-bars"></i>
-</button>
+    <button class="topnav-toggle" onclick="toggleNav()" aria-label="Menu">
+      <i class="fa-solid fa-bars"></i>
+    </button>
 
     <nav class="topnav-menu">
       <a href="documents.html" class="topnav-link"><i class="fa-solid fa-file-contract"></i><span>ABOUT COMPANY</span></a>
@@ -227,8 +185,7 @@
       <a href="systems.html" class="topnav-link active"><i class="fa-solid fa-gears"></i><span>SYSTEMS</span></a>
       <a href="CRM.html" class="topnav-link"><i class="fa-solid fa-handshake"></i><span>CRM</span></a>
       <a href="MIS.html" class="topnav-link"><i class="fa-solid fa-chart-line"></i><span>MIS</span></a>
-            <a href="EA.html" class="topnav-link"><i class="fa-solid fa-chart-line"></i><span>EA</span></a>
-
+      <a href="EA.html" class="topnav-link"><i class="fa-solid fa-chart-line"></i><span>EA</span></a>
     </nav>
     <button class="topnav-logout" onclick="logout()">
       <i class="fa-solid fa-right-from-bracket"></i><span>Sign Out</span>
@@ -253,7 +210,7 @@
       <!-- <div class="system-card">
         <div class="system-card-header">
           <div class="system-card-icon"><i class="fa-solid fa-list-check"></i></div>
-          <div class="system-card-info"><h3>MODULARITI DASHBOARD</h3></div>
+          <div class="system-card-info"><h3>DASHBOARD</h3></div>
         </div>
         <a href="https://datastudio.google.com/reporting/50231c2f-17be-4e26-bb98-9955a2913570/page/p_txtuq4la7d/edit" target="_blank" class="btn-open-system">
           <span>Open Dashboard</span> <i class="fa-solid fa-arrow-up-right-from-square"></i>
@@ -305,7 +262,7 @@
     </div>
   </main>
 
-  <!-- MIS Modal (Existing) -->
+  <!-- MIS Modal -->
   <div class="modal-overlay" id="misModal" onclick="closeMisModal(event)">
     <div class="modal-card" onclick="event.stopPropagation()">
       <div class="modal-header">
@@ -323,6 +280,7 @@
     </div>
   </div>
 
+  <!-- Sheet Data Modal -->
   <div class="modal-overlay" id="sheetDataModal" onclick="closeSheetModal(event)">
     <div class="modal-card" onclick="event.stopPropagation()">
       <div class="modal-header">
@@ -341,7 +299,10 @@
   </div>
 
   <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
+    const yearEl = document.getElementById('year');
+    if (yearEl) {
+      yearEl.textContent = new Date().getFullYear();
+    }
 
     function logout() {
       sessionStorage.removeItem('isLoggedIn');
@@ -593,13 +554,6 @@
 
       statusText.textContent = "Loading data...";
       container.innerHTML = `
-        <div class="loading-spinner">
-          <i class="fa-solid fa-circle-notch fa-spin" style="font-size: 2rem; color: var(--primary-accent);"></i>
-          <span>Loading scoring table for ${memberName}...</span>
-        </div>
-      `;
-
-      container.innerHTML = `
         <iframe
           src="https://docs.google.com/spreadsheets/d/${SPREADSHEET_ID}/htmlembed?gid=${gid}&single=true&widget=false&headers=false&chrome=false"
           style="width: 100%; height: 100%; border: none; min-height: 520px;">
@@ -627,9 +581,9 @@
       }
     }
 
-     function toggleNav() {
-    document.getElementById('topnav').classList.toggle('open');
-  }
+    function toggleNav() {
+      document.getElementById('topnav').classList.toggle('open');
+    }
   </script>
     
 </body>
