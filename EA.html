@@ -10,7 +10,6 @@
   <link rel="stylesheet" href="navbar.css">
 
   <style>
-    /* बटणे नेहमी क्लिकेबल राहण्यासाठी */
     .btn-open-system {
       cursor: pointer !important;
       position: relative !important;
@@ -198,8 +197,6 @@
         </button>
       </div>
 
-    
-
       <div class="system-card">
         <div class="system-card-header">
           <div class="system-card-icon"><i class="fa-solid fa-share-nodes"></i></div>
@@ -220,7 +217,7 @@
       </div>
 
       <div class="modal-nav-bar">
-        <span id="sheetFilterBadge" class="badge-filter-info">Showing: All Records</span>
+        <span id="sheetFilterBadge" class="badge-filter-info">Showing: All Records (Newest First)</span>
         <span id="sheetStatusText" style="font-size: 0.85rem; color: #000000; margin-left: auto;"></span>
       </div>
 
@@ -228,7 +225,7 @@
     </div>
   </div>
 
-  <!-- मुख्य JavaScript अगोदर लोड करा -->
+  <!-- मुख्य JavaScript -->
   <script>
     window.logout = function() {
       sessionStorage.removeItem('isLoggedIn');
@@ -244,15 +241,14 @@
         title: "MIS CRM EXECUTIVE",
         sheetId: "1mrjfYpGMSMY-Em7Y4O4m9JZgfED0gdvbdPBD9qscgcM",
         gid: "629291328",
-        selectedCols: [2,1,3,4,5,6,8],
-        dateColIndex: 1
+        selectedCols: [2, 1, 3, 4, 5, 6, 8],
+        dateColIndex: 1 // जर चुकून दुसरा कॉलम असेल तर कोड आपोआप 'Date' / 'Timestamp' शोधेल
       },
-     
       bdm: {
         title: "BDM",
         sheetId: "1Pn6UY6wt0Ermdk93TRcmTpaWe7NRsFCsURi_hBCfvdU",
         gid: "1344169583",
-        selectedCols: [1,2,3,11,12,14],
+        selectedCols: [1, 2, 3, 11, 12, 14],
         dateColIndex: 1
       }
     };
@@ -271,7 +267,7 @@
       const container = document.getElementById("sheetTableContainer");
 
       titleEl.innerHTML = `<i class="fa-solid fa-table" style="color: #2563eb;"></i> ${config.title}`;
-      badgeEl.textContent = "Showing: All Records";
+      badgeEl.textContent = "Showing: All Records (Newest First)";
       statusEl.textContent = "Fetching live data...";
 
       container.innerHTML = `
@@ -320,6 +316,65 @@
       document.body.appendChild(script);
     };
 
+    function parseSheetDate(cell) {
+      if (!cell) return -Infinity;
+
+      // 1. Google Visualization 'Date(YYYY,MM,DD...)' format (month is 0-indexed)
+      if (typeof cell.v === "string" && cell.v.startsWith("Date(")) {
+        const parts = cell.v.match(/\d+/g);
+        if (parts && parts.length >= 3) {
+          const year = parseInt(parts[0], 10);
+          const month = parseInt(parts[1], 10);
+          const day = parseInt(parts[2], 10);
+          const hours = parts[3] ? parseInt(parts[3], 10) : 0;
+          const mins = parts[4] ? parseInt(parts[4], 10) : 0;
+          const secs = parts[5] ? parseInt(parts[5], 10) : 0;
+          return new Date(year, month, day, hours, mins, secs).getTime();
+        }
+      }
+
+      // 2. Fallback to formatted string or raw value
+      const rawStr = (cell.f !== undefined && cell.f !== null) ? cell.f : cell.v;
+      if (rawStr === null || rawStr === undefined || rawStr === '') return -Infinity;
+      const str = String(rawStr).trim();
+
+      // DD/MM/YYYY or DD-MM-YYYY (optional HH:mm:ss)
+      const dmyMatch = str.match(/^(\d{1,2})[\/\-\.](\d{1,2})[\/\-\.](\d{2,4})(?:\s+(\d{1,2}):(\d{1,2})(?::(\d{1,2}))?)?/);
+      if (dmyMatch) {
+        let day = parseInt(dmyMatch[1], 10);
+        let month = parseInt(dmyMatch[2], 10) - 1;
+        let year = parseInt(dmyMatch[3], 10);
+        if (year < 100) year += 2000;
+        const hours = dmyMatch[4] ? parseInt(dmyMatch[4], 10) : 0;
+        const mins = dmyMatch[5] ? parseInt(dmyMatch[5], 10) : 0;
+        const secs = dmyMatch[6] ? parseInt(dmyMatch[6], 10) : 0;
+
+        // जर दुसरी संख्या 12 पेक्षा मोठी असेल तर ती MM/DD/YYYY मानून swap करणे
+        if (month >= 12 && day <= 12) {
+          const temp = day;
+          day = month + 1;
+          month = temp - 1;
+        }
+        return new Date(year, month, day, hours, mins, secs).getTime();
+      }
+
+      // YYYY-MM-DD or YYYY/MM/DD
+      const ymdMatch = str.match(/^(\d{4})[\/\-\.](\d{1,2})[\/\-\.](\d{1,2})(?:\s+(\d{1,2}):(\d{1,2})(?::(\d{1,2}))?)?/);
+      if (ymdMatch) {
+        const year = parseInt(ymdMatch[1], 10);
+        const month = parseInt(ymdMatch[2], 10) - 1;
+        const day = parseInt(ymdMatch[3], 10);
+        const hours = ymdMatch[4] ? parseInt(ymdMatch[4], 10) : 0;
+        const mins = ymdMatch[5] ? parseInt(ymdMatch[5], 10) : 0;
+        const secs = ymdMatch[6] ? parseInt(ymdMatch[6], 10) : 0;
+        return new Date(year, month, day, hours, mins, secs).getTime();
+      }
+
+      // Standard JS Date.parse (handles "29 Dec 2026", "Dec 29, 2026", ISO, etc.)
+      const parsed = Date.parse(str);
+      return isNaN(parsed) ? -Infinity : parsed;
+    }
+
     function renderDynamicSheetTable(tableData, config) {
       const container = document.getElementById("sheetTableContainer");
       const statusEl = document.getElementById("sheetStatusText");
@@ -337,6 +392,7 @@
         : allCols.map((_, idx) => idx);
 
       let headers = colIndices.map(idx => (allCols[idx] && allCols[idx].label ? allCols[idx].label : "").trim());
+      let allHeaders = allCols.map((c, idx) => (c && c.label ? c.label : "").trim());
       let dataRows = rawRows;
 
       if (headers.every(h => h === "") && rawRows.length > 0 && rawRows[0].c) {
@@ -344,12 +400,38 @@
           const cell = rawRows[0].c[idx];
           return cell ? String(cell.f !== undefined ? cell.f : (cell.v || `Column ${idx + 1}`)).trim() : `Column ${idx + 1}`;
         });
+        allHeaders = allCols.map((_, idx) => {
+          const cell = rawRows[0].c[idx];
+          return cell ? String(cell.f !== undefined ? cell.f : (cell.v || "")).trim() : "";
+        });
         dataRows = rawRows.slice(1);
       } else {
         headers = headers.map((h, i) => h || `Column ${colIndices[i] + 1}`);
       }
 
       dataRows = dataRows.filter(r => r && r.c && r.c.some(cell => cell && cell.v !== null && cell.v !== ''));
+
+      // योग्‍य Date Column शोधणे (आधी config.dateColIndex तपासतो, नंतर header नावाने 'date' किंवा 'timestamp' शोधतो)
+      let sortColIdx = config.dateColIndex;
+      const sampleRow = dataRows.find(r => r.c && r.c[sortColIdx] && parseSheetDate(r.c[sortColIdx]) !== -Infinity);
+
+      if (!sampleRow) {
+        const autoIdx = allHeaders.findIndex(h => /date|timestamp|created/i.test(h));
+        if (autoIdx !== -1) {
+          sortColIdx = autoIdx;
+        }
+      }
+
+      // Debug साठी console मध्ये माहिती (F12 प्रेस करून पाहू शकता)
+      console.log(`[${config.title}] Sorting by column index: ${sortColIdx} ("${allHeaders[sortColIdx] || 'Unknown'}")`);
+
+      if (sortColIdx !== undefined && sortColIdx >= 0) {
+        dataRows.sort((a, b) => {
+          const dateA = parseSheetDate(a.c[sortColIdx]);
+          const dateB = parseSheetDate(b.c[sortColIdx]);
+          return dateB - dateA; // Descending (नवीन तारीख सर्वात वर)
+        });
+      }
 
       statusEl.textContent = `${dataRows.length} records found`;
 
