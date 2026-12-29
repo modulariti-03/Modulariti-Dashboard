@@ -189,7 +189,7 @@
       <a href="systems.html" class="topnav-link"><i class="fa-solid fa-gears"></i><span>SYSTEMS</span></a>
       <a href="CRM.html" class="topnav-link active"><i class="fa-solid fa-handshake"></i><span>CRM</span></a>
       <a href="MIS.html" class="topnav-link"><i class="fa-solid fa-chart-line"></i><span>MIS</span></a>
-            <a href="EA.html" class="topnav-link"><i class="fa-solid fa-chart-line"></i><span>EA</span></a>
+      <a href="EA.html" class="topnav-link"><i class="fa-solid fa-chart-line"></i><span>EA</span></a>
 
     </nav>
     <button class="topnav-logout" onclick="logout()">
@@ -203,16 +203,16 @@
         <h1 style="font-size: 1.5rem; font-weight: 700;">Systems Dashboards</h1>
         <div class="header-divider"></div>
       </div>
-      <div class="search-box">
+      <!-- <div class="search-box">
         <i class="fa-solid fa-magnifying-glass"></i>
         <input type="text" id="systemSearchInput" onkeyup="filterSystems()" placeholder="Search dashboard...">
-      </div>
+      </div> -->
     </header>
 
     <div class="systems-grid" id="systemsGrid">
 
-      <!-- Daily Report Card (Harshada Shirsale) -->
-      <!-- <div class="system-card">
+      <!-- Daily Report Card -->
+      <div class="system-card">
         <div class="system-card-header">
           <div class="system-card-icon"><i class="fa-solid fa-clipboard-list"></i></div>
           <div class="system-card-info"><h3>DAILY REPORT - CRM</h3></div>
@@ -220,7 +220,7 @@
         <button type="button" class="btn-open-system" onclick="openSheetModal('dailyReport')">
           <span>View Details</span> <i class="fa-solid fa-table"></i>
         </button>
-      </div> -->
+      </div>
 
       <div class="system-card">
         <div class="system-card-header">
@@ -318,8 +318,8 @@
     const SHEET_CONFIG = {
       dailyReport: {
         title: "Daily Report - CRM",
-        sheetId: "1Rr7qofjizKYkGuq-IGY2F5g9ymkP-KbhNtltRyhpm44",
-        gid: "755021398",
+        sheetId: "1mrjfYpGMSMY-Em7Y4O4m9JZgfED0gdvbdPBD9qscgcM",
+        gid: "629291328",
         selectedCols: [1, 4, 5, 8],
         customHeaders: [
           "Name",
