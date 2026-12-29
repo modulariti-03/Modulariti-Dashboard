@@ -168,7 +168,7 @@
       <a href="systems.html" class="topnav-link"><i class="fa-solid fa-gears"></i><span>SYSTEMS</span></a>
       <a href="CRM.html" class="topnav-link "><i class="fa-solid fa-handshake"></i><span>CRM</span></a>
       <a href="MIS.html" class="topnav-link active"><i class="fa-solid fa-chart-line"></i><span>MIS</span></a>
-            <a href="EA.html" class="topnav-link"><i class="fa-solid fa-chart-line"></i><span>EA</span></a>
+      <a href="EA.html" class="topnav-link"><i class="fa-solid fa-chart-line"></i><span>EA</span></a>
 
     </nav>
     <button class="topnav-logout" onclick="logout()">
@@ -182,26 +182,22 @@
         <h1 style="font-size: 1.5rem; font-weight: 700;">Systems Dashboards</h1>
         <div class="header-divider"></div>
       </div>
-      <div class="search-box">
-        <i class="fa-solid fa-magnifying-glass"></i>
-        <input type="text" id="systemSearchInput" onkeyup="filterSystems()" placeholder="Search dashboard...">
-      </div>
+     
     </header>
 
     <div class="systems-grid" id="systemsGrid">
 
-      <!-- Daily Report Card -->
-      <!-- <div class="system-card">
+
+      <div class="system-card">
         <div class="system-card-header">
           <div class="system-card-icon"><i class="fa-solid fa-clipboard-list"></i></div>
-          <div class="system-card-info"><h3>DAILY REPORT - MIS</h3></div>
+          <div class="system-card-info"><h3>DAILY REPORT - CRM</h3></div>
         </div>
         <button type="button" class="btn-open-system" onclick="openSheetModal('dailyReport')">
           <span>View Details</span> <i class="fa-solid fa-table"></i>
         </button>
-      </div> -->
+      </div>
 
-      <!-- Social Media Card -->
       <div class="system-card">
         <div class="system-card-header">
           <div class="system-card-icon"><i class="fa-solid fa-share-nodes"></i></div>
@@ -215,7 +211,7 @@
     </div>
   </main>
 
-  <!-- MIS Modal (Existing) -->
+
   <div class="modal-overlay" id="misModal" onclick="closeMisModal(event)">
     <div class="modal-card" onclick="event.stopPropagation()">
       <div class="modal-header">
@@ -233,7 +229,6 @@
     </div>
   </div>
 
-  <!-- Dynamic Sheet Modal -->
   <div class="modal-overlay" id="sheetDataModal" onclick="closeSheetModal(event)">
     <div class="modal-card" onclick="event.stopPropagation()">
       <div class="modal-header">
@@ -266,10 +261,10 @@
     }
 
     const SHEET_CONFIG = {
-      dailyReport: {
-        title: "Daily Report - MIS",
-        sheetId: "1Rr7qofjizKYkGuq-IGY2F5g9ymkP-KbhNtltRyhpm44",
-        gid: "755021398",
+           dailyReport: {
+        title: "Daily Report - CRM",
+        sheetId: "1mrjfYpGMSMY-Em7Y4O4m9JZgfED0gdvbdPBD9qscgcM",
+        gid: "629291328",
         selectedCols: [1, 4, 5, 8],
         customHeaders: [
           "Name",
@@ -278,12 +273,14 @@
           "Today's Work Planned"
         ],
         yesterdayOnly: true,
+        hideSearch: true,
+        equalColWidth: true,
         dateColIndex: 2,
         nameColIndex: 1,
         targetName: "anuradha bansode"
       },
       socialMedia: {
-        title: "Social Media Details",
+        title: "Social Media",
         sheetId: "1b6E2Tf75zHoO33poVsq3etWw9WylGAE02qAhLWPGG1w",
         gid: "1375044853",
         selectedCols: [0, 1, 2],
