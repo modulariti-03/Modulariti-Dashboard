@@ -1,1673 +1,2808 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MODULARITI</title>
-  <link rel="stylesheet" href="styles.css">
-  <link rel="icon" type="image/png" href="favicon/favicon-96x96.png" sizes="96x96" />
-  <link rel="icon" type="image/svg+xml" href="favicon/favicon.svg" />
-  <link rel="shortcut icon" href="favicon/favicon.ico" />
-  <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png" />
-  <link rel="manifest" href="favicon/site.webmanifest" />
-  <!-- FontAwesome Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="navbar.css">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MODULARITI</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      rel="icon"
+      type="image/png"
+      href="favicon/favicon-96x96.png"
+      sizes="96x96"
+    />
+    <link rel="icon" type="image/svg+xml" href="favicon/favicon.svg" />
+    <link rel="shortcut icon" href="favicon/favicon.ico" />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="favicon/apple-touch-icon.png"
+    />
+    <link rel="manifest" href="favicon/site.webmanifest" />
+    <!-- FontAwesome Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="navbar.css" />
 
-  <style>
-    body {
-      margin: 0;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background-color: #f8fafc;
-      color: #1e293b;
-    }
+    <style>
+      body {
+        margin: 0;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f8fafc;
+        color: #1e293b;
+      }
 
-    /* =========================================
+      /* =========================================
        MODULARITI Brand Theme
        Palette: Brand Orange (#F07D00), Logo Grey (#A6A8AB), Charcoal (#2B2D2F)
        ========================================= */
-    :root {
-      --brand-orange: #F07D00;
-      --brand-orange-dark: #D46D00;
-      --brand-orange-light: #FFF4E8;
-      --brand-orange-border: #FFD8B0;
-      
-      --brand-grey: #A6A8AB;
-      --brand-grey-light: #E2E4E7;
-      --brand-charcoal: #2B2D2F;
-      --brand-slate: #4A4D52;
-      
-      --bg-main: #F7F8F9;
-      --bg-card: #FFFFFF;
-      --text-primary: #222426;
-      --text-muted: #6C7075;
-      --border-subtle: #E5E7EB;
-    }
-
-    /* Home Title + Today Date Badge */
-    .home-title-row {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .home-date-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background-color: var(--brand-orange-light);
-      color: var(--brand-orange-dark);
-      border: 1px solid var(--brand-orange-border);
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-    }
-
-    .controls-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 24px;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    #sync-status {
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-size: 0.82rem;
-      font-weight: 500;
-      background-color: #FFFFFF;
-      border: 1px solid var(--border-subtle);
-      color: var(--brand-slate);
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    #sync-status i {
-      color: var(--brand-orange);
-    }
-
-    .btn-refresh {
-      background-color: var(--brand-orange);
-      color: #FFFFFF;
-      border: none;
-      padding: 9px 18px;
-      border-radius: 8px;
-      font-size: 0.86rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      box-shadow: 0 2px 6px rgba(240, 125, 0, 0.25);
-      transition: background-color 0.2s, transform 0.15s;
-    }
-
-    .btn-refresh:hover {
-      background-color: var(--brand-orange-dark);
-      transform: translateY(-1px);
-    }
-
-    .btn-refresh:active {
-      transform: translateY(0);
-    }
-
-    /* =========================================
-       Schedule Notification Banner
-       ========================================= */
-    .schedule-notification {
-      margin-top: 16px;
-      background: linear-gradient(135deg, #FFF4E8 0%, #FFFFFF 100%);
-      border: 1px solid var(--brand-orange-border);
-      border-left: 5px solid var(--brand-orange);
-      border-radius: 10px;
-      padding: 14px 18px;
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 14px;
-      box-shadow: 0 4px 12px rgba(240, 125, 0, 0.08);
-      animation: fadeIn 0.3s ease;
-    }
-
-    .notif-left {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      flex: 1;
-    }
-
-    .notif-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 9px;
-      background-color: var(--brand-orange);
-      color: #FFFFFF;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.05rem;
-      flex-shrink: 0;
-      margin-top: 2px;
-    }
-
-    .notif-content {
-      flex: 1;
-    }
-
-    .notif-content h4 {
-      margin: 0 0 6px 0;
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--brand-charcoal);
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .notif-date-badge {
-      background-color: var(--brand-charcoal);
-      color: #FFFFFF;
-      font-size: 0.72rem;
-      font-weight: 600;
-      padding: 2px 9px;
-      border-radius: 999px;
-      text-transform: none;
-      letter-spacing: 0;
-    }
-
-    .notif-text {
-      margin: 0;
-      font-size: 0.92rem;
-      font-weight: 500;
-      color: var(--text-primary);
-      line-height: 1.5;
-      white-space: pre-line;
-    }
-
-    .notif-item-list {
-      margin: 4px 0 0 0;
-      padding-left: 18px;
-      font-size: 0.9rem;
-      color: var(--text-primary);
-      line-height: 1.6;
-    }
-
-    .manual-sched-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: #FFFFFF;
-      border: 1px solid var(--brand-orange-border);
-      padding: 6px 10px;
-      border-radius: 6px;
-      margin-top: 6px;
-      font-size: 0.88rem;
-    }
-
-    .manual-sched-text {
-      flex: 1;
-      white-space: pre-line;
-      word-break: break-word;
-    }
-
-    .manual-sched-actions {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      flex-shrink: 0;
-    }
-
-    .btn-edit-sched {
-      background: transparent;
-      border: none;
-      color: var(--brand-orange-dark);
-      cursor: pointer;
-      font-size: 0.82rem;
-      padding: 4px 6px;
-      border-radius: 4px;
-      transition: background 0.15s;
-    }
-
-    .btn-edit-sched:hover {
-      background-color: var(--brand-orange-light);
-    }
-
-    .btn-delete-sched {
-      background: transparent;
-      border: none;
-      color: #dc2626;
-      cursor: pointer;
-      font-size: 0.82rem;
-      padding: 4px 6px;
-      border-radius: 4px;
-      transition: background 0.15s;
-    }
-
-    .btn-delete-sched:hover {
-      background-color: #fee2e2;
-    }
-
-    .btn-add-schedule {
-      background-color: var(--brand-charcoal);
-      color: #FFFFFF;
-      border: none;
-      padding: 7px 14px;
-      border-radius: 7px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      white-space: nowrap;
-      transition: background-color 0.2s;
-      flex-shrink: 0;
-    }
-
-    .btn-add-schedule:hover {
-      background-color: var(--brand-orange);
-    }
-
-    /* =========================================
-       Add / Edit Schedule Modal & Card Popup Modal
-       ========================================= */
-    .modal-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.55);
-      z-index: 9999;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-
-    .modal-box {
-      background: #FFFFFF;
-      width: 100%;
-      max-width: 440px;
-      border-radius: 12px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
-      overflow: hidden;
-      animation: fadeIn 0.2s ease;
-    }
-
-    .modal-box.details-modal-box {
-      max-width: 1020px;
-      max-height: 88vh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .modal-header {
-      background-color: var(--brand-charcoal);
-      color: #FFFFFF;
-      padding: 14px 18px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .modal-header h3 {
-      margin: 0;
-      font-size: 1rem;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .modal-body {
-      padding: 18px;
-    }
-
-    .modal-body label {
-      display: block;
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: var(--brand-charcoal);
-      margin-bottom: 6px;
-    }
-
-    .modal-body textarea {
-      width: 100%;
-      box-sizing: border-box;
-      min-height: 95px;
-      padding: 10px 12px;
-      border: 1px solid var(--border-subtle);
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 0.9rem;
-      resize: vertical;
-      outline: none;
-    }
-
-    .modal-body textarea:focus {
-      border-color: var(--brand-orange);
-    }
-
-    .modal-footer {
-      padding: 12px 18px;
-      background-color: #F9FAFB;
-      border-top: 1px solid var(--border-subtle);
-      display: flex;
-      justify-content: flex-end;
-      gap: 10px;
-    }
-
-    .btn-cancel {
-      background: #E5E7EB;
-      color: #374151;
-      border: none;
-      padding: 8px 14px;
-      border-radius: 6px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .btn-save-sched {
-      background: var(--brand-orange);
-      color: #FFFFFF;
-      border: none;
-      padding: 8px 16px;
-      border-radius: 6px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .btn-save-sched:hover {
-      background: var(--brand-orange-dark);
-    }
-
-    /* Cards Grid */
-    .dashboard-cards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
-      gap: 14px;
-      margin-top: 18px;
-    }
-
-    .kpi-card {
-      background: var(--bg-card);
-      border-radius: 10px;
-      padding: 15px 16px;
-      box-shadow: 0 4px 12px rgba(47, 45, 43, 0.05);
-      border: 1px solid var(--border-subtle);
-      border-top: 3px solid var(--brand-grey);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      cursor: pointer;
-      user-select: none;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
-    }
-
-    .kpi-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 8px 18px rgba(252, 86, 9, 0.09);
-      border-top-color: var(--brand-orange);
-    }
-
-    .kpi-card.active-card {
-      border-color: var(--brand-orange);
-      border-top: 4px solid var(--brand-orange);
-      background-color: var(--brand-orange-light);
-      box-shadow: 0 8px 20px rgba(240, 125, 0, 0.16);
-      transform: translateY(-2px);
-    }
-
-    .kpi-info h3 {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      margin: 0 0 6px 0;
-    }
-
-    .kpi-info .kpi-value {
-      font-size: 1.45rem;
-      font-weight: 700;
-      color: var(--brand-charcoal);
-      margin: 0;
-      line-height: 1.2;
-    }
-
-    .kpi-info .kpi-subtext {
-      font-size: 0.7rem;
-      color: var(--brand-orange);
-      font-weight: 600;
-      margin-top: 5px;
-      display: block;
-    }
-
-    .kpi-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.1rem;
-      flex-shrink: 0;
-    }
-
-    .icon-orange,
-    .icon-amber,
-    .icon-blue,
-    .icon-emerald,
-    .icon-indigo,
-    .icon-purple,
-    .icon-cyan {
-      background-color: var(--brand-orange-light);
-      color: var(--brand-orange);
-      border: 1px solid var(--brand-orange-border);
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .details-title-wrap {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .details-title-wrap h3 {
-      margin: 0;
-      font-size: 1.05rem;
-      font-weight: 600;
-    }
-
-    .record-badge {
-      background-color: var(--brand-orange);
-      color: #FFFFFF;
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 999px;
-    }
-
-    .details-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .table-search-input {
-      padding: 7px 12px;
-      border-radius: 6px;
-      border: 1px solid #4A4D52;
-      background-color: #383B3E;
-      color: #FFFFFF;
-      font-size: 0.82rem;
-      outline: none;
-      width: 220px;
-    }
-
-    .table-search-input::placeholder {
-      color: #A6A8AB;
-    }
-
-    .table-search-input:focus {
-      border-color: var(--brand-orange);
-    }
-
-    .btn-close-table {
-      background: rgba(255, 255, 255, 0.12);
-      color: #FFFFFF;
-      border: none;
-      width: 30px;
-      height: 30px;
-      border-radius: 6px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: background 0.2s;
-    }
-
-    .btn-close-table:hover {
-      background: #DC2626;
-    }
-
-    .table-responsive {
-      width: 100%;
-      max-height: 68vh;
-      overflow-x: auto;
-      overflow-y: auto;
-    }
-
-    .data-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.84rem;
-      text-align: left;
-    }
-
-    .data-table thead th {
-      position: sticky;
-      top: 0;
-      background-color: #F3F4F6;
-      color: var(--brand-charcoal);
-      font-weight: 700;
-      padding: 12px 14px;
-      border-bottom: 2px solid var(--brand-orange);
-      white-space: nowrap;
-      z-index: 2;
-    }
-
-    .data-table tbody td {
-      padding: 11px 14px;
-      border-bottom: 1px solid var(--border-subtle);
-      color: var(--text-primary);
-      vertical-align: middle;
-    }
-
-    .data-table tbody tr:hover {
-      background-color: var(--brand-orange-light);
-    }
-
-    .attachment-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 11px;
-      background-color: var(--brand-orange-light);
-      color: var(--brand-orange-dark);
-      border: 1px solid var(--brand-orange-border);
-      border-radius: 6px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      text-decoration: none;
-      white-space: nowrap;
-      transition: all 0.18s ease;
-    }
-
-    .attachment-link:hover {
-      background-color: var(--brand-orange);
-      color: #FFFFFF;
-      border-color: var(--brand-orange);
-    }
-
-    .empty-table-msg {
-      padding: 32px;
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 0.9rem;
-    }
-
-    @media (max-width: 768px) {
-      .search-box,
-      .table-search-input {
+      :root {
+        --brand-orange: #f07d00;
+        --brand-orange-dark: #d46d00;
+        --brand-orange-light: #fff4e8;
+        --brand-orange-border: #ffd8b0;
+
+        --brand-grey: #a6a8ab;
+        --brand-grey-light: #e2e4e7;
+        --brand-charcoal: #2b2d2f;
+        --brand-slate: #4a4d52;
+
+        --accent-green: #16a34a;
+        --accent-green-soft: #f0fdf4;
+        --bg-main: #f7f8f9;
+        --bg-card: #ffffff;
+        --text-primary: #222426;
+        --text-muted: #6c7075;
+        --border-subtle: #e5e7eb;
+      }
+
+      .home-title-row {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .home-date-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background-color: var(--brand-orange-light);
+        color: var(--brand-orange-dark);
+        border: 1px solid var(--brand-orange-border);
+        padding: 4px 12px;
+        border-radius: 999px;
+        font-size: 0.85rem;
+        font-weight: 600;
+      }
+
+      .controls-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 24px;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      #sync-status {
+        padding: 8px 14px;
+        border-radius: 8px;
+        font-size: 0.82rem;
+        font-weight: 500;
+        background-color: #ffffff;
+        border: 1px solid var(--border-subtle);
+        color: var(--brand-slate);
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      #sync-status i {
+        color: var(--brand-orange);
+      }
+
+      .btn-refresh {
+        background-color: var(--brand-orange);
+        color: #ffffff;
+        border: none;
+        padding: 9px 18px;
+        border-radius: 8px;
+        font-size: 0.86rem;
+        font-weight: 600;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        box-shadow: 0 2px 6px rgba(240, 125, 0, 0.25);
+        transition:
+          background-color 0.2s,
+          transform 0.15s;
+      }
+      .btn-refresh:hover {
+        background-color: var(--brand-orange-dark);
+        transform: translateY(-1px);
+      }
+
+      /* Schedule Notification Banner */
+      .schedule-notification {
+        margin-top: 16px;
+        background: linear-gradient(135deg, #fff4e8 0%, #ffffff 100%);
+        border: 1px solid var(--brand-orange-border);
+        border-left: 5px solid var(--brand-orange);
+        border-radius: 10px;
+        padding: 14px 18px;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 14px;
+        box-shadow: 0 4px 12px rgba(240, 125, 0, 0.08);
+      }
+
+      .notif-left {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        flex: 1;
+      }
+      .notif-icon {
+        width: 38px;
+        height: 38px;
+        border-radius: 9px;
+        background-color: var(--brand-orange);
+        color: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.05rem;
+        flex-shrink: 0;
+        margin-top: 2px;
+      }
+      .notif-content {
+        flex: 1;
+      }
+      .notif-content h4 {
+        margin: 0 0 6px 0;
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: var(--brand-charcoal);
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .notif-date-badge {
+        background-color: var(--brand-charcoal);
+        color: #ffffff;
+        font-size: 0.72rem;
+        font-weight: 600;
+        padding: 2px 9px;
+        border-radius: 999px;
+        text-transform: none;
+      }
+      .notif-text {
+        margin: 0;
+        font-size: 0.92rem;
+        font-weight: 500;
+        color: var(--text-primary);
+        line-height: 1.5;
+        white-space: pre-line;
+      }
+      .notif-item-list {
+        margin: 4px 0 0 0;
+        padding-left: 18px;
+        font-size: 0.9rem;
+        line-height: 1.6;
+      }
+
+      .manual-sched-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        background: #ffffff;
+        border: 1px solid var(--brand-orange-border);
+        padding: 6px 10px;
+        border-radius: 6px;
+        margin-top: 6px;
+        font-size: 0.88rem;
+      }
+      .manual-sched-text {
+        flex: 1;
+        white-space: pre-line;
+        word-break: break-word;
+      }
+      .manual-sched-actions {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        flex-shrink: 0;
+      }
+      .btn-edit-sched,
+      .btn-delete-sched {
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        font-size: 0.82rem;
+        padding: 4px 6px;
+        border-radius: 4px;
+      }
+      .btn-edit-sched {
+        color: var(--brand-orange-dark);
+      }
+      .btn-edit-sched:hover {
+        background-color: var(--brand-orange-light);
+      }
+      .btn-delete-sched {
+        color: #dc2626;
+      }
+      .btn-delete-sched:hover {
+        background-color: #fee2e2;
+      }
+
+      .btn-add-schedule {
+        background-color: var(--brand-charcoal);
+        color: #ffffff;
+        border: none;
+        padding: 7px 14px;
+        border-radius: 7px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .btn-add-schedule:hover {
+        background-color: var(--brand-orange);
+      }
+
+      /* Modals */
+      .modal-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.55);
+        z-index: 9999;
+        align-items: center;
+        justify-content: center;
+        padding: 12px;
+      }
+      .modal-box {
+        background: #ffffff;
+        width: 100%;
+        max-width: 440px;
+        border-radius: 12px;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+        overflow: hidden;
+        animation: fadeIn 0.2s ease;
+      }
+      .modal-box.details-modal-box {
+        max-width: 1120px;
+        width: 96%;
+        height: 86vh;
+        max-height: 86vh;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+      /* Larger FMS Popup View */
+      .modal-box.fms-modal-box {
+        max-width: 96vw;
+        width: 96vw;
+        height: 92vh;
+        max-height: 92vh;
+      }
+      .modal-header {
+        background-color: var(--brand-charcoal);
+        color: #ffffff;
+        padding: 14px 18px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        flex-shrink: 0;
+      }
+      .modal-header h3 {
+        margin: 0;
+        font-size: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .modal-body {
+        padding: 18px;
+      }
+      .modal-body label {
+        display: block;
+        font-size: 0.84rem;
+        font-weight: 600;
+        color: var(--brand-charcoal);
+        margin-bottom: 6px;
+      }
+      .modal-body textarea {
+        width: 100%;
+        box-sizing: border-box;
+        min-height: 95px;
+        padding: 10px 12px;
+        border: 1px solid var(--border-subtle);
+        border-radius: 8px;
+        font-family: inherit;
+        font-size: 0.9rem;
+        resize: vertical;
+        outline: none;
+      }
+      .modal-body textarea:focus {
+        border-color: var(--brand-orange);
+      }
+      .modal-footer {
+        padding: 12px 18px;
+        background-color: #f9fafb;
+        border-top: 1px solid var(--border-subtle);
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+      }
+      .btn-cancel {
+        background: #e5e7eb;
+        color: #374151;
+        border: none;
+        padding: 8px 14px;
+        border-radius: 6px;
+        font-size: 0.84rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .btn-save-sched {
+        background: var(--brand-orange);
+        color: #ffffff;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 6px;
+        font-size: 0.84rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      /* FMS 3-Button Tab Bar (Inside Modal) */
+      .fms-tab-bar {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 18px;
+        background-color: #f8fafc;
+        border-bottom: 1px solid var(--border-subtle);
+        flex-wrap: wrap;
+        flex-shrink: 0;
+      }
+      .fms-tab-btn {
+        flex: 1;
+        min-width: 180px;
+        padding: 11px 16px;
+        border: 1.5px solid var(--border-subtle);
+        border-radius: 8px;
+        background: #ffffff;
+        color: var(--brand-charcoal);
+        font-size: 0.9rem;
+        font-weight: 600;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        transition: all 0.2s ease;
+      }
+      .fms-tab-btn:hover {
+        border-color: var(--brand-orange);
+        background-color: var(--brand-orange-light);
+        color: var(--brand-orange-dark);
+      }
+      .fms-tab-btn.active {
+        background-color: var(--brand-orange);
+        border-color: var(--brand-orange);
+        color: #ffffff;
+        box-shadow: 0 4px 12px rgba(240, 125, 0, 0.25);
+      }
+      .fms-tab-count {
+        font-size: 0.75rem;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: rgba(0, 0, 0, 0.08);
+        font-weight: 700;
+      }
+      .fms-tab-btn.active .fms-tab-count {
+        background: rgba(255, 255, 255, 0.25);
+        color: #ffffff;
+      }
+
+      /* KPI Cards Grid */
+      .dashboard-cards-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+        gap: 14px;
+        margin-top: 18px;
+      }
+      .kpi-card {
+        background: var(--bg-card);
+        border-radius: 10px;
+        padding: 15px 16px;
+        box-shadow: 0 4px 12px rgba(47, 45, 43, 0.05);
+        border: 1px solid var(--border-subtle);
+        border-top: 3px solid var(--brand-grey);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 8px;
+        cursor: pointer;
+        user-select: none;
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease,
+          border-color 0.2s ease;
+      }
+      .kpi-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 18px rgba(240, 125, 0, 0.12);
+        border-top-color: var(--brand-orange);
+      }
+      .kpi-card.active-card {
+        border-color: var(--brand-orange);
+        border-top: 4px solid var(--brand-orange);
+        background-color: var(--brand-orange-light);
+      }
+      .kpi-top-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
         width: 100%;
       }
-    }
-  </style>
-</head>
-<body>
-  <script>
-    if (sessionStorage.getItem('isLoggedIn') !== 'true') {
-      window.location.href = 'login.html';
-    }
-  </script>
+      .kpi-info h3 {
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+        margin: 0 0 6px 0;
+      }
+      .kpi-info .kpi-value {
+        font-size: 1.45rem;
+        font-weight: 700;
+        color: var(--brand-charcoal);
+        margin: 0;
+        line-height: 1.2;
+      }
+      .kpi-info .kpi-subtext {
+        font-size: 0.7rem;
+        color: var(--brand-orange);
+        font-weight: 600;
+        margin-top: 5px;
+        display: block;
+      }
+      .kpi-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.1rem;
+        flex-shrink: 0;
+        background-color: var(--brand-orange-light);
+        color: var(--brand-orange);
+        border: 1px solid var(--brand-orange-border);
+      }
 
-  <header class="topnav" id="topnav">
-    
-    <div class="topnav-brand">
-      <img src="Modulariti_Logo.png" alt="MODULARITI Logo" class="topnav-logo" onerror="this.src='https://via.placeholder.com/180x50?text=MODULARITI'">
-    </div>
+      /* Live FMS Monitoring Split Layout & Smooth Scrolling */
+      .fms-live-split {
+        display: grid;
+        grid-template-columns: 320px 1fr;
+        flex: 1;
+        min-height: 0;
+        overflow: hidden;
+      }
+      .fms-record-sidebar {
+        background: #f8fafc;
+        border-right: 1px solid var(--border-subtle);
+        overflow-y: auto;
+        overflow-x: hidden;
+        height: 100%;
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        scroll-behavior: smooth;
+      }
+      .fms-record-card {
+        background: #ffffff;
+        border: 1px solid var(--border-subtle);
+        border-radius: 10px;
+        padding: 12px;
+        cursor: pointer;
+        transition: all 0.18s ease;
+      }
+      .fms-record-card:hover {
+        border-color: var(--brand-orange-border);
+        background: var(--brand-orange-light);
+      }
+      .fms-record-card.selected {
+        border-color: var(--brand-orange);
+        border-left: 4px solid var(--brand-orange);
+        background: var(--brand-orange-light);
+        box-shadow: 0 4px 12px rgba(240, 125, 0, 0.12);
+      }
+      .fms-rec-title {
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: var(--brand-charcoal);
+        margin-bottom: 3px;
+      }
+      .fms-rec-meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 0.72rem;
+        color: var(--text-muted);
+        margin-bottom: 8px;
+      }
+      .fms-id-pill {
+        background: #f1f5f9;
+        border: 1px solid #cbd5e1;
+        color: #334155;
+        padding: 1px 6px;
+        border-radius: 5px;
+        font-weight: 600;
+        font-family: monospace;
+      }
+      .fms-mini-bar {
+        display: flex;
+        gap: 3px;
+      }
+      .fms-mini-dot {
+        height: 5px;
+        flex: 1;
+        border-radius: 999px;
+        background: #e2e8f0;
+      }
+      .fms-mini-dot.done {
+        background: var(--accent-green);
+      }
+      .fms-mini-dot.active {
+        background: var(--brand-orange);
+      }
 
-    <button class="topnav-toggle" onclick="toggleNav()" aria-label="Menu">
-  <i class="fa-solid fa-bars"></i>
-</button>
+      .fms-timeline-pane {
+        padding: 20px 26px;
+        overflow-y: auto;
+        overflow-x: hidden;
+        height: 100%;
+        background: #ffffff;
+        scroll-behavior: smooth;
+      }
+      .fms-pane-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding-bottom: 14px;
+        margin-bottom: 18px;
+        border-bottom: 1px solid var(--border-subtle);
+      }
+      .fms-pane-header h4 {
+        margin: 0;
+        font-size: 1.05rem;
+        color: var(--brand-charcoal);
+      }
+      .fms-progress-pill {
+        background: var(--accent-green-soft);
+        color: var(--accent-green);
+        border: 1px solid rgba(22, 163, 74, 0.25);
+        padding: 4px 12px;
+        border-radius: 999px;
+        font-size: 0.76rem;
+        font-weight: 700;
+      }
 
-    <nav class="topnav-menu">
-      <a href="documents.html" class="topnav-link"><i class="fa-solid fa-file-contract"></i><span>ABOUT COMPANY</span></a>
-      <a href="index.html" class="topnav-link active"><i class="fa-solid fa-house"></i><span>SALES OVERVIEW</span></a>
-      <a href="employee.html" class="topnav-link"><i class="fa-solid fa-users"></i><span>BDM</span></a>
-      <a href="systems.html" class="topnav-link"><i class="fa-solid fa-gears"></i><span>SYSTEMS</span></a>
-      <a href="CRM.html" class="topnav-link"><i class="fa-solid fa-handshake"></i><span>CRM</span></a>
-      <a href="MIS.html" class="topnav-link"><i class="fa-solid fa-chart-line"></i><span>MIS</span></a>
-            <a href="EA.html" class="topnav-link"><i class="fa-solid fa-chart-line"></i><span>EA</span></a>
+      /* Custom Styled Scrollbars */
+      .fms-record-sidebar::-webkit-scrollbar,
+      .fms-timeline-pane::-webkit-scrollbar,
+      .table-responsive::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      .fms-record-sidebar::-webkit-scrollbar-track,
+      .fms-timeline-pane::-webkit-scrollbar-track,
+      .table-responsive::-webkit-scrollbar-track {
+        background: #f1f5f9;
+        border-radius: 10px;
+      }
+      .fms-record-sidebar::-webkit-scrollbar-thumb,
+      .fms-timeline-pane::-webkit-scrollbar-thumb,
+      .table-responsive::-webkit-scrollbar-thumb {
+        background: #cbd5e1;
+        border-radius: 10px;
+      }
+      .fms-record-sidebar::-webkit-scrollbar-thumb:hover,
+      .fms-timeline-pane::-webkit-scrollbar-thumb:hover,
+      .table-responsive::-webkit-scrollbar-thumb:hover {
+        background: var(--brand-orange);
+      }
 
-      
-    </nav>
-    <button class="topnav-logout" onclick="logout()">
-      <i class="fa-solid fa-right-from-bracket"></i><span>Sign Out</span>
-    </button>
-  </header>
+      /* Timeline Steps */
+      .fms-timeline {
+        display: flex;
+        flex-direction: column;
+        position: relative;
+        padding-left: 36px;
+      }
+      .fms-timeline::before {
+        content: "";
+        position: absolute;
+        left: 12px;
+        top: 6px;
+        bottom: 6px;
+        width: 2px;
+        background: #cbd5e1;
+      }
+      .fms-timeline-item {
+        position: relative;
+        padding-bottom: 16px;
+      }
+      .fms-timeline-item:last-child {
+        padding-bottom: 0;
+      }
+      .fms-dot {
+        position: absolute;
+        left: -36px;
+        top: 4px;
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        border: 2px solid #cbd5e1;
+        background: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        font-weight: 700;
+        z-index: 1;
+        color: #64748b;
+      }
+      .fms-dot.done {
+        background: var(--accent-green);
+        border-color: var(--accent-green);
+        color: #ffffff;
+      }
+      .fms-dot.active {
+        background: var(--brand-orange);
+        border-color: var(--brand-orange);
+        color: #ffffff;
+        animation: pulse-ring 2s infinite;
+      }
+      @keyframes pulse-ring {
+        0%,
+        100% {
+          box-shadow: 0 0 0 0 rgba(240, 125, 0, 0.35);
+        }
+        50% {
+          box-shadow: 0 0 0 7px rgba(240, 125, 0, 0);
+        }
+      }
+      .fms-content {
+        background: #ffffff;
+        border: 1px solid var(--border-subtle);
+        border-radius: 10px;
+        padding: 12px 16px;
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      }
+      .fms-content.done-step {
+        border-color: rgba(22, 163, 74, 0.3);
+        border-left: 4px solid var(--accent-green);
+      }
+      .fms-content.active-step {
+        border-color: var(--brand-orange);
+        border-left: 4px solid var(--brand-orange);
+        background: #fffaf5;
+      }
+      .fms-step-num-lbl {
+        font-size: 0.7rem;
+        color: var(--text-muted);
+        font-family: monospace;
+        margin-bottom: 2px;
+      }
+      .fms-step-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .fms-step-name {
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: var(--brand-charcoal);
+      }
+      .fms-step-badge {
+        font-size: 0.7rem;
+        padding: 2px 9px;
+        border-radius: 999px;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+      .badge-done {
+        background: var(--accent-green-soft);
+        color: var(--accent-green);
+      }
+      .badge-active {
+        background: var(--brand-orange-light);
+        color: var(--brand-orange-dark);
+      }
+      .badge-pending {
+        background: #f1f5f9;
+        color: #64748b;
+      }
 
-  <main class="main-content">
-    <header class="page-header flex-header">
-      <div>
-        <div class="home-title-row">
-          <h1 style="font-size: 1.5rem; font-weight: 700; margin: 0;">Home</h1>
-        </div>
-        <div class="header-divider"></div>
-        <h2 style="font-size: 1.5rem; font-weight: 700; font-family: 'Times New Roman', Times, serif; margin-top: 10px;">Sales Overview</h2>
+      .fms-step-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        gap: 8px;
+        margin-top: 10px;
+      }
+      .fms-field-box {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 6px;
+        padding: 6px 9px;
+        font-size: 0.78rem;
+      }
+      .fms-field-label {
+        font-size: 0.65rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        color: var(--text-muted);
+        margin-bottom: 2px;
+        display: block;
+      }
+      .fms-field-value {
+        font-weight: 600;
+        color: var(--brand-charcoal);
+        word-break: break-word;
+      }
+      .fms-field-box.delay {
+        background: #fef2f2;
+        border-color: #fecaca;
+      }
+      .fms-field-box.delay .fms-field-value {
+        color: #dc2626;
+      }
+      .fms-field-box.doer {
+        background: #eff6ff;
+        border-color: #bfdbfe;
+      }
+      .fms-field-box.doer .fms-field-value {
+        color: #1d4ed8;
+      }
+      .fms-field-box.remarks {
+        grid-column: 1 / -1;
+        background: #fffbeb;
+        border-color: #fde68a;
+      }
+      .fms-field-box.remarks .fms-field-value {
+        color: #b45309;
+        font-weight: 500;
+      }
+      .fms-upload-wrap {
+        margin-top: 8px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      /* Standard Table CSS */
+      .details-title-wrap {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .details-title-wrap h3 {
+        margin: 0;
+        font-size: 1.05rem;
+        font-weight: 600;
+      }
+      .record-badge {
+        background-color: var(--brand-orange);
+        color: #ffffff;
+        font-size: 0.75rem;
+        font-weight: 700;
+        padding: 3px 10px;
+        border-radius: 999px;
+      }
+      .details-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .table-search-input {
+        padding: 7px 12px;
+        border-radius: 6px;
+        border: 1px solid #4a4d52;
+        background-color: #383b3e;
+        color: #ffffff;
+        font-size: 0.82rem;
+        outline: none;
+        width: 250px;
+      }
+      .table-search-input::placeholder {
+        color: #a6a8ab;
+      }
+      .btn-close-table {
+        background: rgba(255, 255, 255, 0.12);
+        color: #ffffff;
+        border: none;
+        width: 30px;
+        height: 30px;
+        border-radius: 6px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .btn-close-table:hover {
+        background: #dc2626;
+      }
+      .table-responsive {
+        width: 100%;
+        flex: 1;
+        overflow: auto;
+      }
+      .data-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.84rem;
+        text-align: left;
+      }
+      .data-table thead th {
+        position: sticky;
+        top: 0;
+        background-color: #f3f4f6;
+        color: var(--brand-charcoal);
+        font-weight: 700;
+        padding: 12px 14px;
+        border-bottom: 2px solid var(--brand-orange);
+        white-space: nowrap;
+        z-index: 2;
+      }
+      .data-table tbody td {
+        padding: 11px 14px;
+        border-bottom: 1px solid var(--border-subtle);
+        vertical-align: middle;
+      }
+      .data-table tbody tr:hover {
+        background-color: var(--brand-orange-light);
+      }
+      .attachment-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 11px;
+        background-color: var(--brand-orange-light);
+        color: var(--brand-orange-dark);
+        border: 1px solid var(--brand-orange-border);
+        border-radius: 6px;
+        font-size: 0.78rem;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      .attachment-link:hover {
+        background-color: var(--brand-orange);
+        color: #ffffff;
+      }
+      .empty-table-msg {
+        padding: 32px;
+        text-align: center;
+        color: var(--text-muted);
+        font-size: 0.9rem;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(6px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @media (max-width: 820px) {
+        .fms-live-split {
+          grid-template-columns: 1fr;
+          grid-template-rows: 220px 1fr;
+        }
+        .fms-record-sidebar {
+          border-right: none;
+          border-bottom: 2px solid var(--border-subtle);
+        }
+        .table-search-input {
+          width: 100%;
+        }
+        .fms-tab-btn {
+          min-width: 140px;
+          font-size: 0.82rem;
+          padding: 9px 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <script>
+      if (sessionStorage.getItem("isLoggedIn") !== "true") {
+        window.location.href = "login.html";
+      }
+    </script>
+
+    <header class="topnav" id="topnav">
+      <div class="topnav-brand">
+        <img
+          src="Modulariti_Logo.png"
+          alt="MODULARITI Logo"
+          class="topnav-logo"
+          onerror="
+            this.src = 'https://via.placeholder.com/180x50?text=MODULARITI'
+          "
+        />
       </div>
-      <div class="search-box">
-        <i class="fa-solid fa-magnifying-glass"></i>
-        <input type="text" id="systemSearchInput" onkeyup="filterDashboardCards()" placeholder="Search dashboard...">
-        <span class="home-date-pill" id="homeDateWithDay"> Loading date...</span>
-      </div>
+      <button class="topnav-toggle" onclick="toggleNav()" aria-label="Menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <nav class="topnav-menu">
+        <a href="documents.html" class="topnav-link"
+          ><i class="fa-solid fa-file-contract"></i
+          ><span>ABOUT COMPANY</span></a
+        >
+        <a href="index.html" class="topnav-link active"
+          ><i class="fa-solid fa-house"></i><span>SALES OVERVIEW</span></a
+        >
+        <a href="employee.html" class="topnav-link"
+          ><i class="fa-solid fa-users"></i><span>BDM</span></a
+        >
+        <a href="systems.html" class="topnav-link"
+          ><i class="fa-solid fa-gears"></i><span>SYSTEMS</span></a
+        >
+        <a href="CRM.html" class="topnav-link"
+          ><i class="fa-solid fa-handshake"></i><span>CRM</span></a
+        >
+        <a href="MIS.html" class="topnav-link"
+          ><i class="fa-solid fa-chart-line"></i><span>MIS</span></a
+        >
+        <a href="EA.html" class="topnav-link"
+          ><i class="fa-solid fa-chart-line"></i><span>EA</span></a
+        >
+      </nav>
+      <button class="topnav-logout" onclick="logout()">
+        <i class="fa-solid fa-right-from-bracket"></i><span>Sign Out</span>
+      </button>
     </header>
 
-    <div class="controls-bar">
-      <div id="sync-status">
-        <i class="fa-solid fa-circle-info"></i>
-        <span id="sync-status-text">Initializing dashboard...</span>
+    <main class="main-content">
+      <header class="page-header flex-header">
+        <div>
+          <div class="home-title-row">
+            <h1 style="font-size: 1.5rem; font-weight: 700; margin: 0">Home</h1>
+          </div>
+          <div class="header-divider"></div>
+          <h2
+            style="
+              font-size: 1.5rem;
+              font-weight: 700;
+              font-family: &quot;Times New Roman&quot;, Times, serif;
+              margin-top: 10px;
+            "
+          >
+            Sales Overview
+          </h2>
+        </div>
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input
+            type="text"
+            id="systemSearchInput"
+            onkeyup="filterDashboardCards()"
+            placeholder="Search dashboard..."
+          />
+          <span class="home-date-pill" id="homeDateWithDay">
+            Loading date...</span
+          >
+        </div>
+      </header>
+
+      <div class="controls-bar">
+        <div id="sync-status">
+          <i class="fa-solid fa-circle-info"></i>
+          <span id="sync-status-text">Initializing dashboard...</span>
+        </div>
+        <button class="btn-refresh" onclick="loadAllSheetsData()">
+          <i class="fa-solid fa-rotate"></i> Refresh Data
+        </button>
       </div>
-      <button class="btn-refresh" onclick="loadAllSheetsData()">
-        <i class="fa-solid fa-rotate"></i> Refresh Data
-      </button>
+
+      <section class="schedule-notification" id="scheduleNotification">
+        <div class="notif-left">
+          <div class="notif-icon"><i class="fa-solid fa-bell"></i></div>
+          <div class="notif-content">
+            <h4>
+              Lokesh's Today's Schedule
+              <span class="notif-date-badge" id="notifDateBadge"
+                >Loading...</span
+              >
+            </h4>
+            <div class="notif-text" id="notifScheduleBody">
+              Fetching schedule from sheet...
+            </div>
+          </div>
+        </div>
+        <button class="btn-add-schedule" onclick="openAddScheduleModal()">
+          <i class="fa-solid fa-plus"></i> Add Schedule
+        </button>
+      </section>
+
+      <!-- Cards Grid -->
+      <section class="dashboard-cards-grid" id="dashboardCardsGrid"></section>
+    </main>
+
+    <!-- Standard Table Popup Modal -->
+    <div class="modal-overlay" id="cardDetailsPopupModal">
+      <div class="modal-box details-modal-box">
+        <div class="modal-header">
+          <div class="details-title-wrap">
+            <i
+              id="cardModalIcon"
+              class="fa-solid fa-table-list"
+              style="color: var(--brand-orange)"
+            ></i>
+            <h3 id="cardModalTitle">Card Details</h3>
+            <span class="record-badge" id="cardModalRecordCount"
+              >0 Records</span
+            >
+          </div>
+          <div class="details-actions">
+            <input
+              type="text"
+              id="cardModalSearchInput"
+              class="table-search-input"
+              onkeyup="filterCardModalTable()"
+              placeholder="Search in table..."
+            />
+            <button
+              class="btn-close-table"
+              onclick="closeCardDetailsModal()"
+              title="Close Popup"
+            >
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table class="data-table" id="cardModalDataTable">
+            <thead id="cardModalTableHead"></thead>
+            <tbody id="cardModalTableBody"></tbody>
+          </table>
+        </div>
+      </div>
     </div>
 
-    <!-- Today's Schedule Notification Banner (Above Cards) -->
-    <section class="schedule-notification" id="scheduleNotification">
-      <div class="notif-left">
-        <div class="notif-icon">
-          <i class="fa-solid fa-bell"></i>
+    <!-- Live FMS Monitoring Timeline Modal (Unified with 3 Buttons & Larger View) -->
+    <div class="modal-overlay" id="fmsLiveModal">
+      <div class="modal-box details-modal-box fms-modal-box">
+        <div class="modal-header">
+          <div class="details-title-wrap">
+            <i
+              id="fmsModalIcon"
+              class="fa-solid fa-diagram-project"
+              style="color: var(--brand-orange)"
+            ></i>
+            <h3 id="fmsModalTitle">FMS</h3>
+            <span class="record-badge" id="fmsModalCount">0 Records</span>
+          </div>
+          <div class="details-actions">
+            <input
+              type="text"
+              id="fmsModalSearch"
+              class="table-search-input"
+              onkeyup="filterFmsSidebar()"
+              placeholder="Search project / company / order ID..."
+            />
+            <button
+              class="btn-close-table"
+              onclick="closeFmsLiveModal()"
+              title="Close Popup"
+            >
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
         </div>
-        <div class="notif-content">
-          <h4>
-            Today's Schedule
-            <span class="notif-date-badge" id="notifDateBadge">Loading...</span>
-          </h4>
-          <div class="notif-text" id="notifScheduleBody">Fetching schedule from sheet...</div>
+
+        <!-- 3 Main FMS Buttons -->
+        <div class="fms-tab-bar" id="fmsTabBar">
+          <button
+            class="fms-tab-btn active"
+            id="tab-card-fms-lead-to-enquiry"
+            onclick="switchFmsTab('card-fms-lead-to-enquiry')"
+          >
+            <i class="fa-solid fa-filter"></i>
+            <span>Lead to Enquiry</span>
+            <span class="fms-tab-count" id="count-card-fms-lead-to-enquiry"
+              >0</span
+            >
+          </button>
+          <button
+            class="fms-tab-btn"
+            id="tab-card-fms-enquiry-to-sale"
+            onclick="switchFmsTab('card-fms-enquiry-to-sale')"
+          >
+            <i class="fa-solid fa-hand-holding-dollar"></i>
+            <span>Enquiry to Sale</span>
+            <span class="fms-tab-count" id="count-card-fms-enquiry-to-sale"
+              >0</span
+            >
+          </button>
+          <button
+            class="fms-tab-btn"
+            id="tab-card-fms-order-to-collection"
+            onclick="switchFmsTab('card-fms-order-to-collection')"
+          >
+            <i class="fa-solid fa-boxes-packing"></i>
+            <span>Order to Collection</span>
+            <span class="fms-tab-count" id="count-card-fms-order-to-collection"
+              >0</span
+            >
+          </button>
+        </div>
+
+        <div class="fms-live-split">
+          <div class="fms-record-sidebar" id="fmsRecordSidebar"></div>
+          <div class="fms-timeline-pane" id="fmsTimelinePane"></div>
         </div>
       </div>
-      <button class="btn-add-schedule" onclick="openAddScheduleModal()">
-        <i class="fa-solid fa-plus"></i> Add Schedule
-      </button>
-    </section>
+    </div>
 
-    <!-- Cards Grid -->
-    <section class="dashboard-cards-grid" id="dashboardCardsGrid"></section>
-  </main>
-
-  <!-- Universal Card Details Popup Modal (For All Cards) -->
-  <div class="modal-overlay" id="cardDetailsPopupModal">
-    <div class="modal-box details-modal-box">
-      <div class="modal-header">
-        <div class="details-title-wrap">
-          <i id="cardModalIcon" class="fa-solid fa-table-list" style="color: var(--brand-orange);"></i>
-          <h3 id="cardModalTitle">Card Details</h3>
-          <span class="record-badge" id="cardModalRecordCount">0 Records</span>
-        </div>
-        <div class="details-actions">
-          <input type="text" id="cardModalSearchInput" class="table-search-input" onkeyup="filterCardModalTable()" placeholder="Search in table...">
-          <button class="btn-close-table" onclick="closeCardDetailsModal()" title="Close Popup">
+    <!-- Schedule Add/Edit Modal -->
+    <div class="modal-overlay" id="addScheduleModal">
+      <div class="modal-box">
+        <div class="modal-header">
+          <h3 id="modalTitleText">
+            <i
+              class="fa-solid fa-calendar-plus"
+              style="color: var(--brand-orange)"
+            ></i>
+            Add Today's Schedule
+          </h3>
+          <button
+            class="btn-close-table"
+            onclick="closeAddScheduleModal()"
+            title="Close"
+          >
             <i class="fa-solid fa-xmark"></i>
           </button>
         </div>
-      </div>
-      <div class="table-responsive">
-        <table class="data-table" id="cardModalDataTable">
-          <thead id="cardModalTableHead"></thead>
-          <tbody id="cardModalTableBody"></tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-
-  <!-- Add / Edit Today's Schedule Modal -->
-  <div class="modal-overlay" id="addScheduleModal">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h3 id="modalTitleText"><i class="fa-solid fa-calendar-plus" style="color: var(--brand-orange);"></i> Add Today's Schedule</h3>
-        <button class="btn-close-table" onclick="closeAddScheduleModal()" title="Close">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
-      </div>
-      <div class="modal-body">
-        <label for="manualScheduleInput" id="modalDateLabel">Schedule for Today:</label>
-        <textarea id="manualScheduleInput" placeholder="Enter today's Schedule"></textarea>
-      </div>
-      <div class="modal-footer">
-        <button class="btn-cancel" onclick="closeAddScheduleModal()">Cancel</button>
-        <button class="btn-save-sched" id="modalSaveBtn" onclick="saveManualSchedule()">Save Schedule</button>
+        <div class="modal-body">
+          <label for="manualScheduleInput" id="modalDateLabel"
+            >Schedule for Today:</label
+          >
+          <textarea
+            id="manualScheduleInput"
+            placeholder="Enter today's Schedule"
+          ></textarea>
+        </div>
+        <div class="modal-footer">
+          <button class="btn-cancel" onclick="closeAddScheduleModal()">
+            Cancel
+          </button>
+          <button
+            class="btn-save-sched"
+            id="modalSaveBtn"
+            onclick="saveManualSchedule()"
+          >
+            Save Schedule
+          </button>
+        </div>
       </div>
     </div>
-  </div>
 
-  <script>
-    // Schedule Notification Config (gid=592168534)
-    const SCHEDULE_CONFIG = {
-      sheetId: "1A5K6GL8q7HuKtehvk-a_Ji3uOaEavjnRHZrRAh0qufQ",
-      gid: "592168534",
-      targetColumn: "Next Day Schedule"
-    };
-
-    const LOCAL_SCHED_STORAGE_KEY = "modulariti_todays_manual_schedule";
-    let fetchedSheetSchedules = [];
-    let sheetScheduleError = null;
-    let isSheetScheduleLoaded = false;
-    let editingScheduleId = null;
-
-    function normalizeHeader(str) {
-      return String(str || "").replace(/\s+/g, " ").trim().toLowerCase();
-    }
-
-    function getTodayDateKey() {
-      const today = new Date();
-      return `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
-    }
-
-    // मागील आठवडा (सोमवार ते शनिवार) काढण्याचे फंक्शन
-    function getLastWeekMonToSatRange() {
-      const today = new Date();
-      today.setHours(0, 0, 0, 0);
-
-      const dayOfWeek = today.getDay(); // 0 = Sun, 1 = Mon, ..., 6 = Sat
-      const diffToCurrentMonday = dayOfWeek === 0 ? 6 : dayOfWeek - 1;
-
-      const currentMonday = new Date(today);
-      currentMonday.setDate(today.getDate() - diffToCurrentMonday);
-
-      const lastMonday = new Date(currentMonday);
-      lastMonday.setDate(currentMonday.getDate() - 7);
-      lastMonday.setHours(0, 0, 0, 0);
-
-      const lastSaturday = new Date(lastMonday);
-      lastSaturday.setDate(lastMonday.getDate() + 5);
-      lastSaturday.setHours(23, 59, 59, 999);
-
-      const fmt = (d) => `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}`;
-
-      return {
-        start: lastMonday,
-        end: lastSaturday,
-        label: `${fmt(lastMonday)} – ${fmt(lastSaturday)}`
+    <script>
+      const SCHEDULE_CONFIG = {
+        sheetId: "1A5K6GL8q7HuKtehvk-a_Ji3uOaEavjnRHZrRAh0qufQ",
+        gid: "592168534",
+        targetColumn: "Next Day Schedule",
       };
-    }
 
-    // भारतीय DD/MM/YYYY फॉरमॅट अचूक ओळखणारे फंक्शन
-    function parseCellToDateObj(cell) {
-      if (!cell) return null;
+      const LOCAL_SCHED_STORAGE_KEY = "modulariti_todays_manual_schedule";
+      let fetchedSheetSchedules = [];
+      let sheetScheduleError = null;
+      let isSheetScheduleLoaded = false;
+      let editingScheduleId = null;
 
-      // 1. आधी सेलमध्ये दिसणारा टेक्स्ट (f) तपासा (उदा. "23/04/2026" किंवा "04/05/2026")
-      const formattedText = cell.f ? String(cell.f).trim() : "";
-      const rawText = cell.v !== null && cell.v !== undefined ? String(cell.v).trim() : "";
-      const textToCheck = formattedText || rawText;
+      function normalizeHeader(str) {
+        return String(str || "")
+          .replace(/\s+/g, " ")
+          .trim()
+          .toLowerCase();
+      }
 
-      if (textToCheck) {
-        const datePart = textToCheck.split(/\s+/)[0];
+      function getTodayDateKey() {
+        const today = new Date();
+        return `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
+      }
 
-        // DD/MM/YYYY किंवा DD-MM-YYYY (भारतीय फॉरमॅट: पहिला दिवस, दुसरा महिना)
-        const dmyMatch = datePart.match(/^(\d{1,2})[\/\-\.](\d{1,2})[\/\-\.](\d{2,4})$/);
-        if (dmyMatch) {
-          const day = parseInt(dmyMatch[1], 10);
-          const month = parseInt(dmyMatch[2], 10);
-          let year = parseInt(dmyMatch[3], 10);
-          if (year < 100) year += 2000;
+      function getLastWeekMonToSatRange() {
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        const dayOfWeek = today.getDay();
+        const diffToCurrentMonday = dayOfWeek === 0 ? 6 : dayOfWeek - 1;
+        const currentMonday = new Date(today);
+        currentMonday.setDate(today.getDate() - diffToCurrentMonday);
+        const lastMonday = new Date(currentMonday);
+        lastMonday.setDate(currentMonday.getDate() - 7);
+        lastMonday.setHours(0, 0, 0, 0);
+        const lastSaturday = new Date(lastMonday);
+        lastSaturday.setDate(lastMonday.getDate() + 5);
+        lastSaturday.setHours(23, 59, 59, 999);
+        const fmt = (d) =>
+          `${String(d.getDate()).padStart(2, "0")}/${String(d.getMonth() + 1).padStart(2, "0")}`;
+        return {
+          start: lastMonday,
+          end: lastSaturday,
+          label: `${fmt(lastMonday)} – ${fmt(lastSaturday)}`,
+        };
+      }
 
-          if (month >= 1 && month <= 12 && day >= 1 && day <= 31) {
-            const d = new Date(year, month - 1, day);
+      function parseCellToDateObj(cell) {
+        if (!cell) return null;
+        const formattedText = cell.f ? String(cell.f).trim() : "";
+        const rawText =
+          cell.v !== null && cell.v !== undefined ? String(cell.v).trim() : "";
+        const textToCheck = formattedText || rawText;
+        if (textToCheck) {
+          const datePart = textToCheck.split(/\s+/)[0];
+          const dmyMatch = datePart.match(
+            /^(\d{1,2})[\/\-\.](\d{1,2})[\/\-\.](\d{2,4})$/,
+          );
+          if (dmyMatch) {
+            const day = parseInt(dmyMatch[1], 10);
+            const month = parseInt(dmyMatch[2], 10);
+            let year = parseInt(dmyMatch[3], 10);
+            if (year < 100) year += 2000;
+            if (month >= 1 && month <= 12 && day >= 1 && day <= 31) {
+              const d = new Date(year, month - 1, day);
+              d.setHours(12, 0, 0, 0);
+              return d;
+            }
+          }
+          const ymdMatch = datePart.match(
+            /^(\d{4})[\/\-\.](\d{1,2})[\/\-\.](\d{1,2})$/,
+          );
+          if (ymdMatch) {
+            const d = new Date(
+              parseInt(ymdMatch[1], 10),
+              parseInt(ymdMatch[2], 10) - 1,
+              parseInt(ymdMatch[3], 10),
+            );
             d.setHours(12, 0, 0, 0);
             return d;
           }
         }
-
-        // YYYY-MM-DD format
-        const ymdMatch = datePart.match(/^(\d{4})[\/\-\.](\d{1,2})[\/\-\.](\d{1,2})$/);
-        if (ymdMatch) {
-          const d = new Date(
-            parseInt(ymdMatch[1], 10),
-            parseInt(ymdMatch[2], 10) - 1,
-            parseInt(ymdMatch[3], 10)
+        if (typeof cell.v === "string") {
+          const gvizMatch = cell.v.match(
+            /Date\((\d{4}),\s*(\d{1,2}),\s*(\d{1,2})/,
           );
-          d.setHours(12, 0, 0, 0);
-          return d;
+          if (gvizMatch) {
+            const d = new Date(
+              parseInt(gvizMatch[1], 10),
+              parseInt(gvizMatch[2], 10),
+              parseInt(gvizMatch[3], 10),
+            );
+            d.setHours(12, 0, 0, 0);
+            return d;
+          }
         }
+        if (textToCheck && !textToCheck.startsWith("Date(")) {
+          const parsed = new Date(textToCheck);
+          if (!isNaN(parsed.getTime())) {
+            parsed.setHours(12, 0, 0, 0);
+            return parsed;
+          }
+        }
+        return null;
       }
 
-      // 2. Google Visualization Date(YYYY, M, D) ऑब्जेक्ट
-      if (typeof cell.v === "string") {
-        const gvizMatch = cell.v.match(/Date\((\d{4}),\s*(\d{1,2}),\s*(\d{1,2})/);
-        if (gvizMatch) {
-          const d = new Date(
-            parseInt(gvizMatch[1], 10),
-            parseInt(gvizMatch[2], 10),
-            parseInt(gvizMatch[3], 10)
-          );
-          d.setHours(12, 0, 0, 0);
-          return d;
-        }
+      function renderHomeDateWithDay() {
+        const today = new Date();
+        const formatted = today.toLocaleDateString("en-IN", {
+          weekday: "long",
+          day: "numeric",
+          month: "short",
+          year: "numeric",
+        });
+        const el = document.getElementById("homeDateWithDay");
+        if (el) el.innerHTML = ` ${formatted}`;
+        const modalLabel = document.getElementById("modalDateLabel");
+        if (modalLabel) modalLabel.textContent = `Schedule for ${formatted}:`;
       }
 
-      // 3. इतर टेक्स्ट तारखा (उदा. 23-Apr-2026)
-      if (textToCheck && !textToCheck.startsWith("Date(")) {
-        const parsed = new Date(textToCheck);
-        if (!isNaN(parsed.getTime())) {
-          parsed.setHours(12, 0, 0, 0);
-          return parsed;
-        }
-      }
-
-      return null;
-    }
-
-    function renderHomeDateWithDay() {
-      const today = new Date();
-      const formatted = today.toLocaleDateString('en-IN', {
-        weekday: 'long',
-        day: 'numeric',
-        month: 'short',
-        year: 'numeric'
-      });
-      const el = document.getElementById('homeDateWithDay');
-      if (el) el.innerHTML = ` ${formatted}`;
-      const modalLabel = document.getElementById('modalDateLabel');
-      if (modalLabel) modalLabel.textContent = `Schedule for ${formatted}:`;
-    }
-
-    function getTodayManualSchedules() {
-      const todayKey = getTodayDateKey();
-      try {
-        const raw = localStorage.getItem(LOCAL_SCHED_STORAGE_KEY);
-        if (!raw) return [];
-        const parsed = JSON.parse(raw);
-        if (parsed.date !== todayKey || !Array.isArray(parsed.items)) {
-          localStorage.removeItem(LOCAL_SCHED_STORAGE_KEY);
+      function getTodayManualSchedules() {
+        const todayKey = getTodayDateKey();
+        try {
+          const raw = localStorage.getItem(LOCAL_SCHED_STORAGE_KEY);
+          if (!raw) return [];
+          const parsed = JSON.parse(raw);
+          if (parsed.date !== todayKey || !Array.isArray(parsed.items)) {
+            localStorage.removeItem(LOCAL_SCHED_STORAGE_KEY);
+            return [];
+          }
+          return parsed.items;
+        } catch (e) {
           return [];
         }
-        return parsed.items;
-      } catch (e) {
-        return [];
       }
-    }
 
-    function setTodayManualSchedules(items) {
-      const todayKey = getTodayDateKey();
-      if (!items || items.length === 0) {
-        localStorage.removeItem(LOCAL_SCHED_STORAGE_KEY);
-        return;
+      function setTodayManualSchedules(items) {
+        const todayKey = getTodayDateKey();
+        if (!items || items.length === 0) {
+          localStorage.removeItem(LOCAL_SCHED_STORAGE_KEY);
+          return;
+        }
+        localStorage.setItem(
+          LOCAL_SCHED_STORAGE_KEY,
+          JSON.stringify({ date: todayKey, items: items }),
+        );
       }
-      localStorage.setItem(LOCAL_SCHED_STORAGE_KEY, JSON.stringify({
-        date: todayKey,
-        items: items
-      }));
-    }
 
-    function openAddScheduleModal() {
-      editingScheduleId = null;
-      const modal = document.getElementById('addScheduleModal');
-      const input = document.getElementById('manualScheduleInput');
-      document.getElementById('modalTitleText').innerHTML = `<i class="fa-solid fa-calendar-plus" style="color: var(--brand-orange);"></i> Add Today's Schedule`;
-      document.getElementById('modalSaveBtn').textContent = "Save Schedule";
-      input.value = "";
-      modal.style.display = "flex";
-      setTimeout(() => input.focus(), 50);
-    }
-
-    function openEditScheduleModal(id) {
-      const items = getTodayManualSchedules();
-      const target = items.find(item => item.id === id);
-      if (!target) return;
-
-      editingScheduleId = id;
-      const modal = document.getElementById('addScheduleModal');
-      const input = document.getElementById('manualScheduleInput');
-      document.getElementById('modalTitleText').innerHTML = `<i class="fa-solid fa-pen-to-square" style="color: var(--brand-orange);"></i> Edit Today's Schedule`;
-      document.getElementById('modalSaveBtn').textContent = "Update Schedule";
-      input.value = target.text;
-      modal.style.display = "flex";
-      setTimeout(() => {
-        input.focus();
-        input.setSelectionRange(input.value.length, input.value.length);
-      }, 50);
-    }
-
-    function closeAddScheduleModal() {
-      editingScheduleId = null;
-      document.getElementById('addScheduleModal').style.display = "none";
-    }
-
-    function saveManualSchedule() {
-      const input = document.getElementById('manualScheduleInput');
-      const text = input.value.trim();
-      if (!text) {
-        alert("Krupaya schedule liha.");
-        return;
+      function openAddScheduleModal() {
+        editingScheduleId = null;
+        const modal = document.getElementById("addScheduleModal");
+        const input = document.getElementById("manualScheduleInput");
+        document.getElementById("modalTitleText").innerHTML =
+          `<i class="fa-solid fa-calendar-plus" style="color: var(--brand-orange);"></i> Add Today's Schedule`;
+        document.getElementById("modalSaveBtn").textContent = "Save Schedule";
+        input.value = "";
+        modal.style.display = "flex";
+        setTimeout(() => input.focus(), 50);
       }
-      const currentItems = getTodayManualSchedules();
-      if (editingScheduleId) {
-        const idx = currentItems.findIndex(item => item.id === editingScheduleId);
-        if (idx !== -1) currentItems[idx].text = text;
-      } else {
-        currentItems.push({ id: Date.now().toString(), text: text });
+
+      function openEditScheduleModal(id) {
+        const target = getTodayManualSchedules().find((item) => item.id === id);
+        if (!target) return;
+        editingScheduleId = id;
+        const modal = document.getElementById("addScheduleModal");
+        const input = document.getElementById("manualScheduleInput");
+        document.getElementById("modalTitleText").innerHTML =
+          `<i class="fa-solid fa-pen-to-square" style="color: var(--brand-orange);"></i> Edit Today's Schedule`;
+        document.getElementById("modalSaveBtn").textContent = "Update Schedule";
+        input.value = target.text;
+        modal.style.display = "flex";
+        setTimeout(() => input.focus(), 50);
       }
-      setTodayManualSchedules(currentItems);
-      closeAddScheduleModal();
-      renderCombinedSchedules();
-    }
 
-    function deleteManualSchedule(id) {
-      const updated = getTodayManualSchedules().filter(item => item.id !== id);
-      setTodayManualSchedules(updated);
-      renderCombinedSchedules();
-    }
+      function closeAddScheduleModal() {
+        editingScheduleId = null;
+        document.getElementById("addScheduleModal").style.display = "none";
+      }
 
-    window.addEventListener('click', (e) => {
-      if (e.target === document.getElementById('addScheduleModal')) closeAddScheduleModal();
-      if (e.target === document.getElementById('cardDetailsPopupModal')) closeCardDetailsModal();
-    });
-
-    window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
+      function saveManualSchedule() {
+        const input = document.getElementById("manualScheduleInput");
+        const text = input.value.trim();
+        if (!text) {
+          alert("Krupaya schedule liha.");
+          return;
+        }
+        const currentItems = getTodayManualSchedules();
+        if (editingScheduleId) {
+          const idx = currentItems.findIndex(
+            (item) => item.id === editingScheduleId,
+          );
+          if (idx !== -1) currentItems[idx].text = text;
+        } else {
+          currentItems.push({ id: Date.now().toString(), text: text });
+        }
+        setTodayManualSchedules(currentItems);
         closeAddScheduleModal();
-        closeCardDetailsModal();
+        renderCombinedSchedules();
       }
-    });
 
-    const lastWeekInfo = getLastWeekMonToSatRange();
-
-    const DASHBOARD_CARDS_CONFIG = [
-      {
-        id: "card-po-amount",
-        title: "Purchase Order",
-        sheetId: "1v4m2mSUhfrNqK1V0AIpr6PIfWk1E9xTUExOSBm5Me-0",
-        sheetName: "Modulariti PO",
-        columnName: "Sr. No.",
-        calculationType: "count",
-        isCurrency: false,
-        subtextPrefix: "Click to view POs",
-        icon: "fa-solid fa-file-invoice",
-        colorClass: "icon-emerald",
-        displayColumns: ["Sr. No.", "Company Name", "PO no.", "PO date", "Total PO Amount", "PO Attachment", "Balance Amount"]
-      },
-      // {
-      //   id: "card-cold-calling-lw",
-      //   title: "Prospective Calls (Last Week)",
-      //   sheetId: "1A5K6GL8q7HuKtehvk-a_Ji3uOaEavjnRHZrRAh0qufQ",
-      //   gid: "1185209512",
-      //   columnName: "Call date",
-      //   dateFilterColumn: "Call date",
-      //   exactMatchOnly: true,
-      //   filterMode: "lastWeekMonSat",
-      //   calculationType: "count",
-      //   isCurrency: false,
-      //   subtextPrefix: lastWeekInfo.label,
-      //   icon: "fa-solid fa-phone-volume",
-      //   colorClass: "icon-orange",
-      //   displayColumns: ["Call date", "Company Name", "Client Name", "Contact No", "Status", "Remark"]
-      // },
-      // {
-      //   id: "card-followup-lw",
-      //   title: "Follow Ups (Last Week)",
-      //   sheetId: "1A5K6GL8q7HuKtehvk-a_Ji3uOaEavjnRHZrRAh0qufQ",
-      //   sheetName: "Client Follow Up",
-      //   columnName: "Last 7 days Followup",
-      //   dateFilterColumn: "Latest Follow Up",
-      //   exactMatchOnly: true,
-      //   filterMode: "lastWeekMonSat",
-      //   calculationType: "sum",
-      //   isCurrency: false,
-      //   subtextPrefix: lastWeekInfo.label,
-      //   icon: "fa-solid fa-repeat",
-      //   colorClass: "icon-amber",
-      //   displayColumns: ["Date", "Category", "Firm Name", "Client Name", "Last 7 days Followup", "Discussion Note"]
-      // },
-      // {
-      //   id: "card-client-meet-lw",
-      //   title: "Client Engagement Tracker (Last Week)",
-      //   sheetId: "1A5K6GL8q7HuKtehvk-a_Ji3uOaEavjnRHZrRAh0qufQ",
-      //   sheetName: "Client Follow Up",
-      //   columnName: "Category",
-      //   dateFilterColumn: "Date",
-      //   exactMatchOnly: true,
-      //   filterMode: "lastWeekMonSat",
-      //   calculationType: "count",
-      //   isCurrency: false,
-      //   subtextPrefix: lastWeekInfo.label,
-      //   icon: "fa-solid fa-handshake",
-      //   colorClass: "icon-indigo",
-      //   displayColumns: ["Date", "Category", "Firm Name", "Client Name", "Client Contact No.", "Client Email", "Discussion Note"]
-      // },
-      {
-        id: "card-po-count",
-        title: "Client Tracker",
-        sheetId: "1A5K6GL8q7HuKtehvk-a_Ji3uOaEavjnRHZrRAh0qufQ",
-        sheetName: "Client Follow Up",
-        columnName: "Category",
-        calculationType: "count",
-        isCurrency: false,
-        subtextPrefix: "Click to view Clients",
-        icon: "fa-solid fa-users",
-        colorClass: "icon-blue",
-        displayColumns: ["Date", "Category", "Firm Name", "Client Name", "Client Contact No.", "Discussion Note", "Lead Type"]
-      },
-      {
-        id: "card-enquiry-count",
-        title: "Enquiry Management",
-        sheetId: "1lvM9C2ujtwB0OVdUxIxZesYiKk_-FBCAalroeyf3pfY",
-        sheetName: "Form Responses 3",
-        columnName: "Doer Name",
-        calculationType: "count",
-        isCurrency: false,
-        subtextPrefix: "Click to view Enquiries",
-        icon: "fa-solid fa-clipboard-question",
-        colorClass: "icon-blue",
-        displayColumns: ["S. N.","Enquiry Date", "Project Name", "Doer Name", "Client Name", "Quoted Amount", "Stage", "Remark", "Attachment PDF"]
-      },
-      {
-        id: "card-Experience-center-count",
-        title: "Experience Center Visits",
-        sheetId: "1A5K6GL8q7HuKtehvk-a_Ji3uOaEavjnRHZrRAh0qufQ",
-        sheetName: "Introduction",
-        columnName: "Kokuyo Visit",
-        calculationType: "count",
-        condition: "Done",
-        isCurrency: false,
-        subtextPrefix: "Click to view Visits",
-        icon: "fa-solid fa-building-user",
-        colorClass: "icon-blue",
-        displayColumns: ["Company name", "Name", "Phone","Category", "Kokuyo Visit"]
-      },
-      {
-        id: "card-calling-count",
-        title: "Total Vendor PO",
-        sheetId: "1ZQDiJCug3yv5sc0qFIcfa7fLo_RpsiV73nyUOFeG_OY",
-        sheetName: "Vendors",
-        columnName: "PO No. Vendor",
-        calculationType: "count",
-        isCurrency: false,
-        subtextPrefix: "Click to view Vendor POs",
-        icon: "fa-solid fa-truck-field",
-        colorClass: "icon-blue",
-        displayColumns: ["PO No. Vendor", "Vendor Name", "Company Name", "PO no.", "PO date", "Total PO Amount", "PO Attachment"]
+      function deleteManualSchedule(id) {
+        setTodayManualSchedules(
+          getTodayManualSchedules().filter((item) => item.id !== id),
+        );
+        renderCombinedSchedules();
       }
-    ];
 
-    const cardRecordsStore = {};
-    let activeCardId = null;
+      window.addEventListener("click", (e) => {
+        if (e.target === document.getElementById("addScheduleModal"))
+          closeAddScheduleModal();
+        if (e.target === document.getElementById("cardDetailsPopupModal"))
+          closeCardDetailsModal();
+        if (e.target === document.getElementById("fmsLiveModal"))
+          closeFmsLiveModal();
+      });
 
-    function formatINR(amount) {
-      return new Intl.NumberFormat('en-IN', {
-        style: 'currency',
-        currency: 'INR',
-        maximumFractionDigits: 0
-      }).format(amount);
-    }
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closeAddScheduleModal();
+          closeCardDetailsModal();
+          closeFmsLiveModal();
+        }
+      });
 
-    function escapeHtml(text) {
-      if (text === null || text === undefined) return "-";
-      return String(text)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
+      const lastWeekInfo = getLastWeekMonToSatRange();
 
-    function formatCellContent(value) {
-      if (value === null || value === undefined || String(value).trim() === "" || String(value).trim() === "-") {
-        return "-";
+      const DASHBOARD_CARDS_CONFIG = [
+        {
+          id: "card-po-amount",
+          title: "Purchase Order",
+          sheetId: "1v4m2mSUhfrNqK1V0AIpr6PIfWk1E9xTUExOSBm5Me-0",
+          sheetName: "Modulariti PO",
+          columnName: "Sr. No.",
+          calculationType: "count",
+          isCurrency: false,
+          subtextPrefix: "Click to view POs",
+          icon: "fa-solid fa-file-invoice",
+          displayColumns: [
+            "Sr. No.",
+            "Company Name",
+            "PO no.",
+            "PO date",
+            "Total PO Amount",
+            "PO Attachment",
+            "Balance Amount",
+          ],
+        },
+        {
+          id: "card-calling-count",
+          title: "Total Vendor PO",
+          sheetId: "1ZQDiJCug3yv5sc0qFIcfa7fLo_RpsiV73nyUOFeG_OY",
+          sheetName: "Vendors",
+          columnName: "PO No. Vendor",
+          calculationType: "count",
+          isCurrency: false,
+          subtextPrefix: "Click to view Vendor POs",
+          icon: "fa-solid fa-truck-field",
+          displayColumns: [
+            "PO No. Vendor",
+            "Vendor Name",
+            "Company Name",
+            "PO no.",
+            "PO date",
+            "Total PO Amount",
+            "PO Attachment",
+          ],
+        },
+        {
+          id: "card-po-count",
+          title: "Client Tracker",
+          sheetId: "1A5K6GL8q7HuKtehvk-a_Ji3uOaEavjnRHZrRAh0qufQ",
+          sheetName: "Client Follow Up",
+          columnName: "Category",
+          calculationType: "count",
+          isCurrency: false,
+          subtextPrefix: "Click to view Clients",
+          icon: "fa-solid fa-users",
+          displayColumns: [
+            "Date",
+            "Category",
+            "Firm Name",
+            "Client Name",
+            "Client Contact No.",
+            "Discussion Note",
+            "Lead Type",
+          ],
+        },
+        {
+          id: "card-enquiry-count",
+          title: "Enquiry Management",
+          sheetId: "1lvM9C2ujtwB0OVdUxIxZesYiKk_-FBCAalroeyf3pfY",
+          sheetName: "Form Responses 3",
+          columnName: "Doer Name",
+          calculationType: "count",
+          isCurrency: false,
+          subtextPrefix: "Click to view Enquiries",
+          icon: "fa-solid fa-clipboard-question",
+          displayColumns: [
+            "S. N.",
+            "Enquiry Date",
+            "Project Name",
+            "Doer Name",
+            "Client Name",
+            "Quoted Amount",
+            "Stage",
+            "Remark",
+            "Attachment PDF",
+          ],
+        },
+        {
+          id: "card-Experience-center-count",
+          title: "Experience Center Visits",
+          sheetId: "1A5K6GL8q7HuKtehvk-a_Ji3uOaEavjnRHZrRAh0qufQ",
+          sheetName: "Introduction",
+          columnName: "Kokuyo Visit",
+          calculationType: "count",
+          condition: "Done",
+          isCurrency: false,
+          subtextPrefix: "Click to view Visits",
+          icon: "fa-solid fa-building-user",
+          displayColumns: [
+            "Company name",
+            "Name",
+            "Phone",
+            "Category",
+            "Kokuyo Visit",
+          ],
+        },
+        {
+          id: "card-fms-lead-to-enquiry",
+          isFmsTimeline: true,
+          title: "Lead to Enquiry",
+          sheetId: "1bcPFk5ijDRmS3jb8SHsU_GZSlfTcOjuPO4uQt2AliSM",
+          gid: "0",
+          columnName: "Company Name",
+          calculationType: "count",
+          subtextPrefix: "Live Timeline Monitoring",
+          icon: "fa-solid fa-filter",
+          fmsSteps: [
+            "Lead Qualification",
+            "Record Lead Details",
+            "Send Mail (Profile and Website)",
+            "Schedule Site Visit / Meeting",
+            "Send Kokuyo Invitation Mail",
+            "Client Meeting",
+            "Client Requirement",
+            "Kokuyo Visit",
+            "Received Enquiry / BOQ",
+          ],
+        },
+        {
+          id: "card-fms-enquiry-to-sale",
+          isFmsTimeline: true,
+          title: "Enquiry to Sale",
+          sheetId: "1bcPFk5ijDRmS3jb8SHsU_GZSlfTcOjuPO4uQt2AliSM",
+          gid: "492985197",
+          columnName: "Company Name",
+          calculationType: "count",
+          subtextPrefix: "Live Timeline Monitoring",
+          icon: "fa-solid fa-hand-holding-dollar",
+          fmsSteps: [
+            "Meeting with Client",
+            "Layout Details / Measurement",
+            "Requirement Analysis",
+            "Sent Mail to Kokuyo",
+            "Quotation / Estimate From Kokuyo",
+            "Submit Quotation to Client",
+            "Client Approval ?",
+            "Negotiation",
+            "Revise Quotation",
+            "Revise Quotation Mail",
+            "Client approval on Revised Quotation					",
+          ],
+        },
+        {
+          id: "card-fms-order-to-collection",
+          isFmsTimeline: true,
+          title: "Order to Collection",
+          sheetId: "1bcPFk5ijDRmS3jb8SHsU_GZSlfTcOjuPO4uQt2AliSM",
+          gid: "1050288307",
+          columnName: "Company Name",
+          calculationType: "count",
+          subtextPrefix: "Live Timeline Monitoring",
+          icon: "fa-solid fa-boxes-packing",
+          fmsSteps: [
+            "Proforma Invoice & Advance Payment",
+            "Color Selection",
+            "Sign Off Drawing from",
+            "Sign Off Drawing from Client / Approval",
+            "Order Login to Supplier with PO",
+            "Proforma for Part payment",
+            "Part Payment Collection",
+            "Send Delivery Challan",
+            "Dispatch from Factory",
+            "Deliver & Unloading",
+            "Installation",
+            "Collect Delivery Challan",
+            "Handover",
+            "Completion Certificate / Appreciation / Testimonial",
+            "Final Bill",
+          ],
+        },
+      ];
+
+      const cardRecordsStore = {};
+      const fmsRecordsStore = {};
+      let activeCardId = null;
+      let activeFmsCardId = "card-fms-lead-to-enquiry";
+      let activeFmsRecordIdx = 0;
+
+      function formatINR(amount) {
+        return new Intl.NumberFormat("en-IN", {
+          style: "currency",
+          currency: "INR",
+          maximumFractionDigits: 0,
+        }).format(amount);
       }
-      const str = String(value).trim();
-      const urlMatch = str.match(/(https?:\/\/[^\s]+)/i);
-      if (urlMatch) {
-        const cleanUrl = escapeHtml(urlMatch[1]);
-        return `<a href="${cleanUrl}" target="_blank" rel="noopener noreferrer" class="attachment-link">
-                  <i class="fa-solid fa-paperclip"></i> Open Attachment
-                </a>`;
-      }
-      return escapeHtml(str);
-    }
 
-function renderInitialCards() {
-      const grid = document.getElementById('dashboardCardsGrid');
-      
-      // 1. आधीची सर्व शीट कार्ड्स
-      const sheetCardsHtml = DASHBOARD_CARDS_CONFIG.map(card => `
-        <div class="kpi-card" id="${card.id}" onclick="handleCardClick('${card.id}')">
-          <div class="kpi-info">
-            <h3>${card.title}</h3>
-            <p class="kpi-value" id="${card.id}-value">Loading...</p>
-            <span class="kpi-subtext" id="${card.id}-subtext">${card.subtextPrefix || ""}</span>
+      function escapeHtml(text) {
+        if (text === null || text === undefined) return "-";
+        return String(text)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function formatCellContent(value) {
+        if (
+          value === null ||
+          value === undefined ||
+          String(value).trim() === "" ||
+          String(value).trim() === "-"
+        )
+          return "-";
+        const str = String(value).trim();
+        const urlMatch = str.match(/(https?:\/\/[^\s]+)/i);
+        if (urlMatch) {
+          return `<a href="${escapeHtml(urlMatch[1])}" target="_blank" rel="noopener noreferrer" class="attachment-link"><i class="fa-solid fa-paperclip"></i> Open Attachment</a>`;
+        }
+        return escapeHtml(str);
+      }
+
+      function renderInitialCards() {
+        const grid = document.getElementById("dashboardCardsGrid");
+
+        const standardCardsHtml = DASHBOARD_CARDS_CONFIG.filter(
+          (card) => !card.isFmsTimeline,
+        )
+          .map(
+            (card) => `
+          <div class="kpi-card" id="${card.id}" onclick="handleCardClick('${card.id}')">
+            <div class="kpi-top-row">
+              <div class="kpi-info">
+                <h3>${card.title}</h3>
+                <p class="kpi-value" id="${card.id}-value">Loading...</p>
+                <span class="kpi-subtext" id="${card.id}-subtext">${card.subtextPrefix || ""}</span>
+              </div>
+              <div class="kpi-icon"><i class="${card.icon}"></i></div>
+            </div>
           </div>
-          <div class="kpi-icon ${card.colorClass}">
-            <i class="${card.icon}"></i>
+        `,
+          )
+          .join("");
+
+        const mainFmsCardHtml = `
+        <div class="kpi-card" id="card-fms-main" onclick="openFmsLiveModal('card-fms-lead-to-enquiry')">
+          <div class="kpi-top-row">
+            <div class="kpi-info">
+              <h3>FMS</h3>
+              <p class="kpi-value" id="card-fms-main-value">Loading...</p>
+              <span class="kpi-subtext" id="card-fms-main-subtext">Lead, Enquiry & Order Live View</span>
+            </div>
+            <div class="kpi-icon"><i class="fa-solid fa-diagram-project"></i></div>
           </div>
         </div>
-      `).join('');
+      `;
 
-
-      const leadGenCardHtml = `
+        const leadGenCardHtml = `
         <div class="kpi-card" id="card-lead-generation" onclick="window.open('https://script.google.com/macros/s/AKfycbyPyWZRVRZ-6E6b3820RS2ylkge-FRUwVYRsQ_sfVXW5OnclYVGsj6UpGUZ5VriUbWpQg/exec', '_blank')">
-          <div class="kpi-info">
-            <h3>Lead Manager</h3>
-            <p class="kpi-value" style="font-size: 1.15rem; color: var(--brand-orange);">Click to open dashboard  <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.85rem;"></i></p>
+          <div class="kpi-top-row">
+            <div class="kpi-info">
+              <h3>Lead Manager</h3>
+              <p class="kpi-value" style="font-size: 1.05rem; color: var(--brand-orange);">Open Dashboard <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.85rem;"></i></p>
+            </div>
+            <div class="kpi-icon"><i class="fa-solid fa-bullhorn"></i></div>
           </div>
-          
         </div>
-        <div class="kpi-card" id="card-lead-generation" onclick="window.open('https://script.google.com/a/macros/avaniyshinterior.com/s/AKfycbz9PrJqbma6zfLo-jMNSX45zE6gvoZFKX2PvEBSOq1vjweswsJ8QXtmjW9qBV9toImgeg/exec', '_blank')">
+        <div class="kpi-card" id="card-aispl-master" onclick="window.open('https://script.google.com/a/macros/avaniyshinterior.com/s/AKfycbz9PrJqbma6zfLo-jMNSX45zE6gvoZFKX2PvEBSOq1vjweswsJ8QXtmjW9qBV9toImgeg/exec', '_blank')">
           <div class="kpi-top-row">
             <div class="kpi-info">
               <h3>AISPL MASTER</h3>
               <p class="kpi-value" style="font-size: 1.05rem; color: var(--brand-orange);">Open Dashboard <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.85rem;"></i></p>
             </div>
+            <div class="kpi-icon"><i class="fa-solid fa-bullhorn"></i></div>
           </div>
         </div>
-        
       `;
+        grid.innerHTML = standardCardsHtml + mainFmsCardHtml + leadGenCardHtml;
+      }
 
-      grid.innerHTML = sheetCardsHtml + leadGenCardHtml;
-    }
-
-    const sheetCache = {};
-    let jsonpCounter = 0;
-
-    function getSheetData(sheetId, sheetName, gid = null) {
-      return new Promise((resolve, reject) => {
-        const idMatch = sheetId.match(/\/d\/([a-zA-Z0-9-_]+)/);
-        const cleanSheetId = idMatch ? idMatch[1] : sheetId.trim();
-
-        const targetKey = gid !== null && gid !== undefined ? `gid_${gid}` : `sheet_${sheetName}`;
-        const cacheKey = `${cleanSheetId}__${targetKey}`;
-        if (sheetCache[cacheKey]) {
-          return resolve(sheetCache[cacheKey]);
+      function updateMainFmsCardSummary() {
+        const fmsIds = [
+          "card-fms-lead-to-enquiry",
+          "card-fms-enquiry-to-sale",
+          "card-fms-order-to-collection",
+        ];
+        let total = 0;
+        fmsIds.forEach((id) => {
+          const cnt = fmsRecordsStore[id]
+            ? fmsRecordsStore[id].records.length
+            : 0;
+          total += cnt;
+          const badge = document.getElementById(`count-${id}`);
+          if (badge) badge.textContent = cnt.toLocaleString("en-IN");
+        });
+        const valEl = document.getElementById("card-fms-main-value");
+        const subEl = document.getElementById("card-fms-main-subtext");
+        if (valEl) valEl.textContent = total.toLocaleString("en-IN");
+        if (subEl) {
+          subEl.style.color = "#F07D00";
+          subEl.textContent = "Click to open 3 FMS stages";
         }
+      }
 
-        const callbackName = `gvizCallback_${++jsonpCounter}_${Date.now()}`;
-        const script = document.createElement('script');
+      const sheetCache = {};
+      let jsonpCounter = 0;
 
-        const cleanup = () => {
-          delete window[callbackName];
-          if (script.parentNode) script.parentNode.removeChild(script);
-        };
+      function getSheetData(
+        sheetId,
+        sheetName,
+        gid = null,
+        forceRawHeaders = false,
+      ) {
+        return new Promise((resolve, reject) => {
+          const idMatch = sheetId.match(/\/d\/([a-zA-Z0-9-_]+)/);
+          const cleanSheetId = idMatch ? idMatch[1] : sheetId.trim();
+          const targetKey =
+            gid !== null && gid !== undefined
+              ? `gid_${gid}`
+              : `sheet_${sheetName}`;
+          const cacheKey = `${cleanSheetId}__${targetKey}__raw_${forceRawHeaders ? 1 : 0}`;
+          if (sheetCache[cacheKey]) return resolve(sheetCache[cacheKey]);
 
-        window[callbackName] = function(parsedData) {
-          cleanup();
-          if (!parsedData || parsedData.status === "error") {
-            const errMsg = parsedData?.errors?.[0]?.detailed_message || "Sheet Tab Name kinva GID chukicha aahe";
-            return reject(new Error(errMsg));
-          }
-          sheetCache[cacheKey] = parsedData;
-          resolve(parsedData);
-        };
-
-        script.onerror = () => {
-          cleanup();
-          reject(new Error("Please check Sheet Id or internet..."));
-        };
-
-        const tqxParam = encodeURIComponent(`out:json;responseHandler:${callbackName}`);
-        const targetParam = gid !== null && gid !== undefined
-          ? `gid=${encodeURIComponent(gid)}`
-          : `sheet=${encodeURIComponent(sheetName.trim())}`;
-
-        // टीप: Table1 (Google Sheet Table) सह योग्य काम करण्यासाठी &headers=0 काढले आहे
-        script.src = `https://docs.google.com/spreadsheets/d/${cleanSheetId}/gviz/tq?tqx=${tqxParam}&${targetParam}`;
-        document.body.appendChild(script);
-      });
-    }
-
-    function parseCellDateKey(cell) {
-      const dateObj = parseCellToDateObj(cell);
-      if (!dateObj) return null;
-      return `${dateObj.getFullYear()}-${String(dateObj.getMonth() + 1).padStart(2, '0')}-${String(dateObj.getDate()).padStart(2, '0')}`;
-    }
-
-    function formatDisplayDate(dateObj) {
-      return dateObj.toLocaleDateString('en-IN', {
-        weekday: 'short',
-        day: 'numeric',
-        month: 'short',
-        year: 'numeric'
-      });
-    }
-
-    // सोमवार असल्यास रविवार वगळून शनिवारची तारीख देणारे फंक्शन
-    function getPreviousWorkingDay(baseDate = new Date()) {
-      const prevDate = new Date(baseDate);
-      // आज सोमवार (1) असेल तर 2 दिवस मागे (शनिवार), अन्यथा 1 दिवस मागे
-      const daysBack = baseDate.getDay() === 1 ? 2 : 1;
-      prevDate.setDate(baseDate.getDate() - daysBack);
-      return prevDate;
-    }
-
-    function renderCombinedSchedules() {
-      const bodyEl = document.getElementById('notifScheduleBody');
-      const manualItems = getTodayManualSchedules();
-      const today = new Date();
-      const targetPrevDay = getPreviousWorkingDay(today);
-
-      let htmlParts = [];
-
-      if (manualItems.length > 0) {
-        manualItems.forEach(item => {
-          htmlParts.push(`
-            <div class="manual-sched-item">
-              <span class="manual-sched-text">${escapeHtml(item.text)}</span>
-              <span class="manual-sched-actions">
-                <button class="btn-edit-sched" onclick="openEditScheduleModal('${item.id}')" title="Edit">
-                  <i class="fa-solid fa-pen-to-square"></i>
-                </button>
-                <button class="btn-delete-sched" onclick="deleteManualSchedule('${item.id}')" title="Remove">
-                  <i class="fa-solid fa-trash-can"></i>
-                </button>
-              </span>
-            </div>
-          `);
+          const callbackName = `gvizCallback_${++jsonpCounter}_${Date.now()}`;
+          const script = document.createElement("script");
+          const cleanup = () => {
+            delete window[callbackName];
+            if (script.parentNode) script.parentNode.removeChild(script);
+          };
+          window[callbackName] = function (parsedData) {
+            cleanup();
+            if (!parsedData || parsedData.status === "error")
+              return reject(
+                new Error(
+                  parsedData?.errors?.[0]?.detailed_message || "Sheet error",
+                ),
+              );
+            sheetCache[cacheKey] = parsedData;
+            resolve(parsedData);
+          };
+          script.onerror = () => {
+            cleanup();
+            reject(new Error("Please check Sheet Id or internet..."));
+          };
+          const tqxParam = encodeURIComponent(
+            `out:json;responseHandler:${callbackName}`,
+          );
+          const targetParam =
+            gid !== null && gid !== undefined
+              ? `gid=${encodeURIComponent(gid)}`
+              : `sheet=${encodeURIComponent(sheetName.trim())}`;
+          const extraParam = forceRawHeaders ? `&headers=0` : "";
+          script.src = `https://docs.google.com/spreadsheets/d/${cleanSheetId}/gviz/tq?tqx=${tqxParam}&${targetParam}${extraParam}`;
+          document.body.appendChild(script);
         });
       }
 
-      if (!isSheetScheduleLoaded) {
-        if (manualItems.length === 0) {
-          bodyEl.textContent = "Fetching schedule from sheet...";
+      function parseCellDateKey(cell) {
+        const d = parseCellToDateObj(cell);
+        if (!d) return null;
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+      }
+
+      function formatDisplayDate(d) {
+        return d.toLocaleDateString("en-IN", {
+          weekday: "short",
+          day: "numeric",
+          month: "short",
+          year: "numeric",
+        });
+      }
+      function getPreviousWorkingDay(baseDate = new Date()) {
+        const prevDate = new Date(baseDate);
+        prevDate.setDate(
+          baseDate.getDate() - (baseDate.getDay() === 1 ? 2 : 1),
+        );
+        return prevDate;
+      }
+
+      function renderCombinedSchedules() {
+        const bodyEl = document.getElementById("notifScheduleBody");
+        const manualItems = getTodayManualSchedules();
+        const targetPrevDay = getPreviousWorkingDay(new Date());
+        let htmlParts = [];
+        if (manualItems.length > 0) {
+          manualItems.forEach((item) => {
+            htmlParts.push(
+              `<div class="manual-sched-item"><span class="manual-sched-text">${escapeHtml(item.text)}</span><span class="manual-sched-actions"><button class="btn-edit-sched" onclick="openEditScheduleModal('${item.id}')"><i class="fa-solid fa-pen-to-square"></i></button><button class="btn-delete-sched" onclick="deleteManualSchedule('${item.id}')"><i class="fa-solid fa-trash-can"></i></button></span></div>`,
+            );
+          });
+        }
+        if (!isSheetScheduleLoaded) {
+          if (manualItems.length === 0) {
+            bodyEl.textContent = "Fetching schedule from sheet...";
+            return;
+          }
+        } else if (sheetScheduleError) {
+          htmlParts.push(
+            `<div style="color:#dc2626; font-size:0.84rem; margin-top:4px;">Sheet error: ${escapeHtml(sheetScheduleError)}</div>`,
+          );
+        } else if (fetchedSheetSchedules.length > 0) {
+          htmlParts.push(
+            fetchedSheetSchedules.length === 1 && manualItems.length === 0
+              ? `<div>${escapeHtml(fetchedSheetSchedules[0])}</div>`
+              : `<ul class="notif-item-list">${fetchedSheetSchedules.map((i) => `<li>${escapeHtml(i)}</li>`).join("")}</ul>`,
+          );
+        } else if (manualItems.length === 0) {
+          bodyEl.textContent = `${formatDisplayDate(targetPrevDay)} No Next Day Schedule entries were found in this report..`;
           return;
         }
-      } else if (sheetScheduleError) {
-        htmlParts.push(`<div style="color:#dc2626; font-size:0.84rem; margin-top:4px;">Sheet error: ${escapeHtml(sheetScheduleError)}</div>`);
-      } else if (fetchedSheetSchedules.length > 0) {
-        if (fetchedSheetSchedules.length === 1 && manualItems.length === 0) {
-          htmlParts.push(`<div>${escapeHtml(fetchedSheetSchedules[0])}</div>`);
-        } else {
-          htmlParts.push(`<ul class="notif-item-list">${fetchedSheetSchedules.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul>`);
-        }
-      } else if (manualItems.length === 0) {
-        bodyEl.textContent = `${formatDisplayDate(targetPrevDay)} No Next Day Schedule entries were found in this report..`;
-        return;
+        bodyEl.innerHTML = htmlParts.join("");
       }
 
-      bodyEl.innerHTML = htmlParts.join('');
-    }
-
-    async function loadScheduleNotification() {
-      const notifBanner = document.getElementById('scheduleNotification');
-      const dateBadge = document.getElementById('notifDateBadge');
-
-      notifBanner.style.display = "flex";
-      isSheetScheduleLoaded = false;
-      sheetScheduleError = null;
-      fetchedSheetSchedules = [];
-
-      const today = new Date();
-      const targetPrevDay = getPreviousWorkingDay(today);
-
-      const targetDateKey = `${targetPrevDay.getFullYear()}-${String(targetPrevDay.getMonth() + 1).padStart(2, '0')}-${String(targetPrevDay.getDate()).padStart(2, '0')}`;
-      dateBadge.textContent = formatDisplayDate(today);
-
-      renderCombinedSchedules();
-
-      try {
-        const data = await getSheetData(SCHEDULE_CONFIG.sheetId, "", SCHEDULE_CONFIG.gid);
-        const rows = data.table.rows || [];
-        const cols = data.table.cols || [];
-        const targetColLower = normalizeHeader(SCHEDULE_CONFIG.targetColumn);
-
-        let headerRowIndex = -1;
-        let scheduleColIdx = -1;
-        let dateColIdx = -1;
-
-        // 1. आधी cols.label मध्ये तपासा (Table1 असल्यास इथेच हेडर्स असतात)
-        if (cols.length > 0) {
-          const colLabels = cols.map(c => normalizeHeader(c && c.label));
-          const sIdx = colLabels.findIndex(h => h === targetColLower || h.includes(targetColLower));
-          if (sIdx !== -1) {
-            headerRowIndex = -1;
-            scheduleColIdx = sIdx;
-            dateColIdx = colLabels.findIndex(h => h === "date" || h.includes("date") || h.includes("timestamp"));
-            if (dateColIdx === -1) dateColIdx = 0;
-          }
-        }
-
-        // 2. न सापडल्यास rows मध्ये शोधा
-        if (scheduleColIdx === -1) {
-          for (let r = 0; r < Math.min(20, rows.length); r++) {
-            if (!rows[r] || !rows[r].c) continue;
-            const headers = rows[r].c.map(c => (c && c.v !== null ? normalizeHeader(c.v) : ""));
-
-            const sIdx = headers.findIndex(h => h === targetColLower || h.includes(targetColLower));
-            if (sIdx !== -1) {
-              headerRowIndex = r;
-              scheduleColIdx = sIdx;
-              dateColIdx = headers.findIndex(h => h === "date" || h.includes("date") || h.includes("timestamp"));
-              if (dateColIdx === -1) dateColIdx = 0;
-              break;
-            }
-          }
-        }
-
-        if (scheduleColIdx === -1) {
-          sheetScheduleError = `"${SCHEDULE_CONFIG.targetColumn}" required column was not found in the Google Sheet.`;
-          isSheetScheduleLoaded = true;
-          renderCombinedSchedules();
-          return;
-        }
-
-        const matchedSchedules = [];
-
-        for (let r = headerRowIndex + 1; r < rows.length; r++) {
-          if (!rows[r] || !rows[r].c) continue;
-
-          const dateCell = rows[r].c[dateColIdx];
-          const rowDateKey = parseCellDateKey(dateCell);
-
-          if (rowDateKey === targetDateKey) {
-            const schedCell = rows[r].c[scheduleColIdx];
-            const schedText = schedCell ? (schedCell.f || schedCell.v || "").toString().trim() : "";
-            if (schedText && schedText !== "-") {
-              matchedSchedules.push(schedText);
-            }
-          }
-        }
-
-        fetchedSheetSchedules = matchedSchedules;
-        isSheetScheduleLoaded = true;
+      async function loadScheduleNotification() {
+        const dateBadge = document.getElementById("notifDateBadge");
+        isSheetScheduleLoaded = false;
+        sheetScheduleError = null;
+        fetchedSheetSchedules = [];
+        const today = new Date();
+        const targetPrevDay = getPreviousWorkingDay(today);
+        const targetDateKey = `${targetPrevDay.getFullYear()}-${String(targetPrevDay.getMonth() + 1).padStart(2, "0")}-${String(targetPrevDay.getDate()).padStart(2, "0")}`;
+        dateBadge.textContent = formatDisplayDate(today);
         renderCombinedSchedules();
-
-      } catch (err) {
-        console.error("Schedule Notification Error:", err);
-        sheetScheduleError = err.message;
-        isSheetScheduleLoaded = true;
-        renderCombinedSchedules();
-      }
-    }
-
-    function findColumnIndex(normalizedHeaders, primaryName, exactOnly = false) {
-      const target = normalizeHeader(primaryName);
-      if (!target) return -1;
-
-      const exactIdx = normalizedHeaders.findIndex(h => h === target);
-      if (exactIdx !== -1) return exactIdx;
-
-      if (!exactOnly) {
-        const partialIdx = normalizedHeaders.findIndex(h => h && h.includes(target));
-        if (partialIdx !== -1) return partialIdx;
-      }
-      return -1;
-    }
-
-    async function loadAllSheetsData() {
-      const statusText = document.getElementById('sync-status-text');
-      statusText.textContent = "Syncing data from sheets...";
-
-      for (let key in sheetCache) delete sheetCache[key];
-
-      const notificationPromise = loadScheduleNotification();
-      const weekRange = getLastWeekMonToSatRange();
-
-      const cardPromises = DASHBOARD_CARDS_CONFIG.map(async (config) => {
-        const valueEl = document.getElementById(`${config.id}-value`);
-        const subtextEl = document.getElementById(`${config.id}-subtext`);
-
         try {
-          const data = await getSheetData(config.sheetId, config.sheetName, config.gid);
-          const rows = data.table.rows || [];
-          const cols = data.table.cols || [];
-
-          let headerRowIndex = -1;
-          let colIndex = -1;
-          let headerRowValues = [];
-
-          // 1. आधी data.table.cols मधून हेडर्स तपासा (Google Sheet "Table1" असल्यास हेडर्स इथेच असतात!)
+          const data = await getSheetData(
+            SCHEDULE_CONFIG.sheetId,
+            "",
+            SCHEDULE_CONFIG.gid,
+            false,
+          );
+          const rows = data.table.rows || [],
+            cols = data.table.cols || [];
+          const targetColLower = normalizeHeader(SCHEDULE_CONFIG.targetColumn);
+          let headerRowIndex = -1,
+            scheduleColIdx = -1,
+            dateColIdx = -1;
           if (cols.length > 0) {
-            const colLabels = cols.map(c => (c && c.label ? String(c.label).replace(/\s+/g, " ").trim() : ""));
-            const normColLabels = colLabels.map(normalizeHeader);
-            const foundInCols = findColumnIndex(normColLabels, config.columnName, Boolean(config.exactMatchOnly));
-            if (foundInCols !== -1) {
-              headerRowIndex = -1; // डेटा थेट row 0 पासून सुरू होतो
-              colIndex = foundInCols;
-              headerRowValues = colLabels;
+            const colLabels = cols.map((c) => normalizeHeader(c && c.label));
+            const sIdx = colLabels.findIndex(
+              (h) => h === targetColLower || h.includes(targetColLower),
+            );
+            if (sIdx !== -1) {
+              scheduleColIdx = sIdx;
+              dateColIdx = colLabels.findIndex(
+                (h) =>
+                  h === "date" || h.includes("date") || h.includes("timestamp"),
+              );
+              if (dateColIdx === -1) dateColIdx = 0;
             }
           }
-
-          // 2. जर cols मध्ये सापडले नाही तर पहिल्या 30 rows मध्ये हेडर शोधा
-          if (colIndex === -1) {
-            for (let r = 0; r < Math.min(30, rows.length); r++) {
+          if (scheduleColIdx === -1) {
+            for (let r = 0; r < Math.min(20, rows.length); r++) {
               if (!rows[r] || !rows[r].c) continue;
-              const rawHeaders = rows[r].c.map(cell => {
-                const val = cell ? (cell.v !== null && cell.v !== undefined ? cell.v : cell.f) : "";
-                return val !== null && val !== undefined ? String(val).replace(/\s+/g, " ").trim() : "";
-              });
-              const normHeaders = rawHeaders.map(normalizeHeader);
-
-              const foundIdx = findColumnIndex(normHeaders, config.columnName, Boolean(config.exactMatchOnly));
-              if (foundIdx !== -1) {
+              const headers = rows[r].c.map((c) =>
+                c && c.v !== null ? normalizeHeader(c.v) : "",
+              );
+              const sIdx = headers.findIndex(
+                (h) => h === targetColLower || h.includes(targetColLower),
+              );
+              if (sIdx !== -1) {
                 headerRowIndex = r;
-                colIndex = foundIdx;
-                headerRowValues = rawHeaders;
+                scheduleColIdx = sIdx;
+                dateColIdx = headers.findIndex(
+                  (h) =>
+                    h === "date" ||
+                    h.includes("date") ||
+                    h.includes("timestamp"),
+                );
+                if (dateColIdx === -1) dateColIdx = 0;
                 break;
               }
             }
           }
-
-          if (colIndex === -1) {
-            valueEl.textContent = "Col Missing";
-            subtextEl.style.color = "#dc2626";
-            subtextEl.textContent = `"${config.columnName}" column not found`;
-            cardRecordsStore[config.id] = { title: config.title, icon: config.icon, headers: [], rows: [] };
+          if (scheduleColIdx === -1) {
+            sheetScheduleError = `"${SCHEDULE_CONFIG.targetColumn}" not found.`;
+            isSheetScheduleLoaded = true;
+            renderCombinedSchedules();
             return;
           }
-
-          const normHeaderRow = headerRowValues.map(normalizeHeader);
-
-          let dateFilterColIdx = -1;
-          if (config.filterMode === "lastWeekMonSat") {
-            dateFilterColIdx = findColumnIndex(
-              normHeaderRow,
-              config.dateFilterColumn || "Date",
-              Boolean(config.exactMatchOnly)
-            );
-            if (dateFilterColIdx === -1) {
-              valueEl.textContent = "Date Col Missing";
-              subtextEl.style.color = "#dc2626";
-              subtextEl.textContent = `"${config.dateFilterColumn || 'Date'}" not found`;
-              cardRecordsStore[config.id] = { title: config.title, icon: config.icon, headers: [], rows: [] };
-              return;
-            }
-          }
-
-          const requestedCols = (config.displayColumns && config.displayColumns.length > 0)
-            ? config.displayColumns
-            : [config.columnName];
-
-          const mappedColumns = [];
-          requestedCols.forEach(reqCol => {
-            const idx = findColumnIndex(normHeaderRow, reqCol, Boolean(config.exactMatchOnly));
-            if (idx !== -1 && !mappedColumns.some(m => m.index === idx)) {
-              mappedColumns.push({
-                label: headerRowValues[idx] || reqCol,
-                index: idx
-              });
-            }
-          });
-
-          if (mappedColumns.length === 0) {
-            headerRowValues.forEach((h, idx) => {
-              if (h) mappedColumns.push({ label: h, index: idx });
-            });
-          }
-
-          let sum = 0;
-          let count = 0;
-          const extractedRows = [];
-
           for (let r = headerRowIndex + 1; r < rows.length; r++) {
             if (!rows[r] || !rows[r].c) continue;
-
-            const firstCell = rows[r].c[0] && rows[r].c[0].v ? String(rows[r].c[0].v).trim().toLowerCase() : "";
-            if (firstCell === "total" || firstCell === "grand total") continue;
-
-            if (config.filterMode === "lastWeekMonSat") {
-              const rowDateObj = parseCellToDateObj(rows[r].c[dateFilterColIdx]);
-              if (!rowDateObj || rowDateObj < weekRange.start || rowDateObj > weekRange.end) {
-                continue;
-              }
-            }
-
-            if (!rows[r].c[colIndex]) continue;
-            const rawVal = rows[r].c[colIndex].v;
-            const formattedVal = rows[r].c[colIndex].f;
-            const cellVal = rawVal !== null && rawVal !== undefined ? rawVal : formattedVal;
-
-            if (cellVal !== null && cellVal !== undefined && String(cellVal).trim() !== "") {
-              const cellStr = String(cellVal).trim().toLowerCase();
-
-              if (config.condition) {
-                const expectedCond = String(config.condition).trim().toLowerCase();
-                if (cellStr !== expectedCond) continue;
-              }
-
-              if (config.calculationType === "sum") {
-                const cleanNum = parseFloat(String(cellVal).replace(/[^0-9.-]+/g, ""));
-                if (isNaN(cleanNum)) continue;
-                sum += cleanNum;
-              }
-              count++;
-
-              const rowData = mappedColumns.map(col => {
-                const c = rows[r].c[col.index];
-                if (!c) return "-";
-                const vStr = (c.v !== undefined && c.v !== null) ? String(c.v) : "";
-                const fStr = (c.f !== undefined && c.f !== null) ? String(c.f) : "";
-                if (vStr.startsWith("http://") || vStr.startsWith("https://")) return vStr;
-                return fStr !== "" ? fStr : (vStr !== "" ? vStr : "-");
-              });
-              extractedRows.push(rowData);
+            if (parseCellDateKey(rows[r].c[dateColIdx]) === targetDateKey) {
+              const schedCell = rows[r].c[scheduleColIdx];
+              const schedText = schedCell
+                ? (schedCell.f || schedCell.v || "").toString().trim()
+                : "";
+              if (schedText && schedText !== "-")
+                fetchedSheetSchedules.push(schedText);
             }
           }
-
-          // नवीन एन्ट्री सर्वात वर दिसण्यासाठी (Descending)
-          extractedRows.reverse();
-
-          cardRecordsStore[config.id] = {
-            title: config.title,
-            icon: config.icon,
-            headers: mappedColumns.map(c => c.label),
-            rows: extractedRows
-          };
-
-          const finalResult = config.calculationType === "sum" ? sum : count;
-          valueEl.textContent = config.isCurrency ? formatINR(finalResult) : finalResult.toLocaleString('en-IN');
-          subtextEl.style.color = "#F07D00";
-          subtextEl.textContent = config.subtextPrefix || "";
-
+          isSheetScheduleLoaded = true;
+          renderCombinedSchedules();
         } catch (err) {
-          console.error(`Error in ${config.title}:`, err);
-          valueEl.textContent = "Error";
-          subtextEl.style.color = "#dc2626";
-          subtextEl.textContent = err.message;
-          cardRecordsStore[config.id] = { title: config.title, icon: config.icon, headers: [], rows: [] };
+          sheetScheduleError = err.message;
+          isSheetScheduleLoaded = true;
+          renderCombinedSchedules();
         }
-      });
-
-      await Promise.all([notificationPromise, ...cardPromises]);
-      statusText.textContent = `Last synced: ${new Date().toLocaleTimeString()}`;
-
-      if (activeCardId) {
-        openCardDetailsModal(activeCardId);
       }
-    }
 
-    function handleCardClick(cardId) {
-      activeCardId = cardId;
-      document.querySelectorAll('.kpi-card').forEach(el => el.classList.remove('active-card'));
-      const selectedCardEl = document.getElementById(cardId);
-      if (selectedCardEl) selectedCardEl.classList.add('active-card');
-      openCardDetailsModal(cardId);
-    }
+      function findColumnIndex(
+        normalizedHeaders,
+        primaryName,
+        exactOnly = false,
+      ) {
+        const target = normalizeHeader(primaryName);
+        if (!target) return -1;
+        const exactIdx = normalizedHeaders.findIndex((h) => h === target);
+        if (exactIdx !== -1) return exactIdx;
+        if (!exactOnly)
+          return normalizedHeaders.findIndex((h) => h && h.includes(target));
+        return -1;
+      }
 
-    function openCardDetailsModal(cardId) {
-      const modal = document.getElementById('cardDetailsPopupModal');
-      const iconEl = document.getElementById('cardModalIcon');
-      const titleEl = document.getElementById('cardModalTitle');
-      const countBadge = document.getElementById('cardModalRecordCount');
-      const thead = document.getElementById('cardModalTableHead');
-      const tbody = document.getElementById('cardModalTableBody');
-      const searchInput = document.getElementById('cardModalSearchInput');
+      async function loadAllSheetsData() {
+        const statusText = document.getElementById("sync-status-text");
+        statusText.textContent = "Syncing data from sheets...";
+        for (let key in sheetCache) delete sheetCache[key];
 
-      searchInput.value = "";
-      const config = DASHBOARD_CARDS_CONFIG.find(c => c.id === cardId);
-      const store = cardRecordsStore[cardId];
+        const notificationPromise = loadScheduleNotification();
+        const weekRange = getLastWeekMonToSatRange();
 
-      iconEl.className = (store && store.icon) || (config && config.icon) || "fa-solid fa-table-list";
+        const cardPromises = DASHBOARD_CARDS_CONFIG.map(async (config) => {
+          const valueEl = document.getElementById(`${config.id}-value`);
+          const subtextEl = document.getElementById(`${config.id}-subtext`);
 
-      if (!store) {
-        titleEl.textContent = `${config ? config.title : "Card"} — Loading...`;
-        countBadge.textContent = "0 Records";
-        thead.innerHTML = "";
-        tbody.innerHTML = `<tr><td class="empty-table-msg">Please Wait... Data Loading</td></tr>`;
-      } else {
-        titleEl.textContent = `${store.title}`;
-        countBadge.textContent = `${store.rows.length} Records`;
+          try {
+            const data = await getSheetData(
+              config.sheetId,
+              config.sheetName,
+              config.gid,
+              Boolean(config.isFmsTimeline),
+            );
+            const rows = data.table.rows || [];
+            const cols = data.table.cols || [];
+            let headerRowIndex = -1,
+              colIndex = -1,
+              headerRowValues = [];
 
-        if (store.headers.length === 0 || store.rows.length === 0) {
-          thead.innerHTML = "";
-          tbody.innerHTML = `<tr><td class="empty-table-msg">No data is available in this card.</td></tr>`;
+            if (cols.length > 0) {
+              const colLabels = cols.map((c) =>
+                c && c.label ? String(c.label).replace(/\s+/g, " ").trim() : "",
+              );
+              const foundInCols = findColumnIndex(
+                colLabels.map(normalizeHeader),
+                config.columnName,
+                Boolean(config.exactMatchOnly),
+              );
+              if (foundInCols !== -1) {
+                colIndex = foundInCols;
+                headerRowValues = colLabels;
+              }
+            }
+
+            if (colIndex === -1) {
+              for (let r = 0; r < Math.min(30, rows.length); r++) {
+                if (!rows[r] || !rows[r].c) continue;
+                const rawHeaders = rows[r].c.map((cell) => {
+                  const val = cell
+                    ? cell.v !== null && cell.v !== undefined
+                      ? cell.v
+                      : cell.f
+                    : "";
+                  return val !== null && val !== undefined
+                    ? String(val).replace(/\s+/g, " ").trim()
+                    : "";
+                });
+                const foundIdx = findColumnIndex(
+                  rawHeaders.map(normalizeHeader),
+                  config.columnName,
+                  Boolean(config.exactMatchOnly),
+                );
+                if (foundIdx !== -1) {
+                  headerRowIndex = r;
+                  colIndex = foundIdx;
+                  headerRowValues = rawHeaders;
+                  break;
+                }
+              }
+            }
+
+            if (colIndex === -1) {
+              if (valueEl) valueEl.textContent = "Col Missing";
+              if (subtextEl) {
+                subtextEl.style.color = "#dc2626";
+                subtextEl.textContent = `"${config.columnName}" not found`;
+              }
+              return;
+            }
+
+            const normHeaderRow = headerRowValues.map(normalizeHeader);
+
+            if (config.isFmsTimeline) {
+              const maxCols = Math.max(
+                cols.length || 0,
+                ...rows.slice(0, 15).map((r) => (r && r.c ? r.c.length : 0)),
+              );
+
+              // 1) Sub-header row शोधा (Planned, Actual, Status, Time Delay असलेली row)
+              let bestHeaderRow = headerRowIndex;
+              let bestScore = -1;
+              for (let r = 0; r < Math.min(15, rows.length); r++) {
+                if (!rows[r] || !rows[r].c) continue;
+                let score = 0;
+                for (let c = 0; c < rows[r].c.length; c++) {
+                  const txt = normalizeHeader(
+                    rows[r].c[c]
+                      ? rows[r].c[c].f || rows[r].c[c].v || ""
+                      : "",
+                  );
+                  if (
+                    txt === "planned" ||
+                    txt === "actual" ||
+                    txt === "status" ||
+                    txt.includes("time delay") ||
+                    txt.includes("doer") ||
+                    txt.includes("remark") ||
+                    txt.includes("upload") ||
+                    txt.includes("order id") ||
+                    txt.includes("company name")
+                  ) {
+                    score++;
+                  }
+                }
+                if (score > bestScore) {
+                  bestScore = score;
+                  bestHeaderRow = r;
+                }
+              }
+
+              // 2) प्रत्येक column चा sub-header घ्या
+              const subHeaders = [];
+              for (let c = 0; c < maxCols; c++) {
+                const subCell =
+                  bestHeaderRow !== -1 &&
+                  rows[bestHeaderRow] &&
+                  rows[bestHeaderRow].c
+                    ? rows[bestHeaderRow].c[c]
+                    : null;
+                subHeaders[c] = normalizeHeader(
+                  subCell ? subCell.f || subCell.v || "" : cols[c]?.label || "",
+                );
+              }
+
+              // 3) वरच्या rows (merged step names) forward-fill करून प्रत्येक column ला step name द्या
+              const topLimit = bestHeaderRow !== -1 ? bestHeaderRow : 5;
+              const colStepNames = Array.from({ length: maxCols }, () => "");
+              for (let r = 0; r < topLimit && r < rows.length; r++) {
+                if (!rows[r] || !rows[r].c) continue;
+                let lastVal = "";
+                for (let c = 0; c < maxCols; c++) {
+                  const cell = rows[r].c[c];
+                  const val = normalizeHeader(
+                    cell ? cell.f || cell.v || "" : "",
+                  );
+                  if (val && val !== "what" && val !== "upload") lastVal = val;
+                  if (lastVal) {
+                    colStepNames[c] = (colStepNames[c] + " " + lastVal).trim();
+                  }
+                }
+              }
+
+              // 4) प्रत्येक "Planned" column आणि त्याच्या वरचा step name एकत्र करा
+              const plannedBlocks = [];
+              for (let c = 0; c < subHeaders.length; c++) {
+                if (
+                  subHeaders[c] === "planned" ||
+                  subHeaders[c].includes("planned")
+                ) {
+                  plannedBlocks.push({
+                    plannedCol: c,
+                    headerText: colStepNames[c] || "",
+                  });
+                }
+              }
+
+// 5) fmsSteps नावावरून (punctuation/space ignore करून) किंवा index नुसार plannedBlock map करा
+              const cleanAlpha = (s) =>
+                String(s || "")
+                  .toLowerCase()
+                  .replace(/[^a-z0-9]/g, "");
+
+              const usedBlockIndexes = new Set();
+              const stepColMap = config.fmsSteps.map((stepName, stepIdx) => {
+                const target = normalizeHeader(stepName);
+                const targetClean = cleanAlpha(stepName);
+
+                // 1) Exact match (normalized)
+                let bIdx = plannedBlocks.findIndex(
+                  (b, i) =>
+                    !usedBlockIndexes.has(i) && b.headerText.includes(target),
+                );
+
+                // 2) Punctuation/space ignore करून match (उदा. "Layout Details/Measurement")
+                if (bIdx === -1 && targetClean) {
+                  bIdx = plannedBlocks.findIndex(
+                    (b, i) =>
+                      !usedBlockIndexes.has(i) &&
+                      cleanAlpha(b.headerText).includes(targetClean),
+                  );
+                }
+
+                // 3) Backup: पहिले 2 words match करा
+                if (bIdx === -1) {
+                  const words = target
+                    .split(" ")
+                    .filter((w) => w.length > 2)
+                    .slice(0, 2)
+                    .join(" ");
+                  if (words) {
+                    bIdx = plannedBlocks.findIndex(
+                      (b, i) =>
+                        !usedBlockIndexes.has(i) &&
+                        b.headerText.includes(words),
+                    );
+                  }
+                }
+
+                // 4) Final Fallback: जर नावाने match नाही झाले तर थेट position (index) नुसार घ्या
+                if (
+                  bIdx === -1 &&
+                  stepIdx < plannedBlocks.length &&
+                  !usedBlockIndexes.has(stepIdx)
+                ) {
+                  bIdx = stepIdx;
+                }
+
+                if (bIdx === -1) {
+                  return { name: stepName, plannedCol: -1 };
+                }
+
+                usedBlockIndexes.add(bIdx);
+                const plannedCol = plannedBlocks[bIdx].plannedCol;
+                const blockEnd =
+                  bIdx < plannedBlocks.length - 1
+                    ? plannedBlocks[bIdx + 1].plannedCol - 1
+                    : subHeaders.length - 1;
+
+                const sub = {};
+                for (
+                  let c = plannedCol;
+                  c <= blockEnd && c < subHeaders.length;
+                  c++
+                ) {
+                  const key = subHeaders[c];
+                  if (key && sub[key] === undefined) sub[key] = c;
+                }
+
+                const findKey = (...keys) => {
+                  for (const k of keys) {
+                    for (const h in sub) {
+                      if (h === k || h.includes(k)) return sub[h];
+                    }
+                  }
+                  return undefined;
+                };
+
+                return {
+                  name: stepName,
+                  plannedCol: plannedCol,
+                  actualCol: findKey("actual") ?? plannedCol + 1,
+                  statusCol: findKey("status", "yes/no") ?? plannedCol + 2,
+                  delayCol: findKey("time delay", "delay") ?? plannedCol + 3,
+                  uploadCol: findKey("upload", "link", "doc", "file"),
+                  doerCol: findKey("doer", "who", "assign"),
+                  remarksCol: findKey("remark", "note", "comment"),
+                  blockEnd: blockEnd,
+                };
+              });
+
+              const findSubIdx = (name) => {
+                const target = normalizeHeader(name);
+                let idx = subHeaders.findIndex((h) => h === target);
+                if (idx !== -1) return idx;
+                return subHeaders.findIndex((h) => h && h.includes(target));
+              };
+
+              const orderIdIdx = findSubIdx("Order ID");
+              const companyIdx = findSubIdx("Company Name");
+              const projectIdx = findSubIdx("Project Name");
+
+              const formatGvizDateTime = (vStr) => {
+                const m = vStr.match(
+                  /Date\((\d{4}),\s*(\d{1,2}),\s*(\d{1,2})(?:,\s*(\d{1,2}),\s*(\d{1,2}),?\s*(\d{1,2})?)?\)/,
+                );
+                if (!m) return vStr;
+                const dd = String(m[3]).padStart(2, "0");
+                const mm = String(parseInt(m[2], 10) + 1).padStart(2, "0");
+                const yyyy = m[1];
+                if (m[4] !== undefined) {
+                  const hh = String(m[4]).padStart(2, "0");
+                  const min = String(m[5] || 0).padStart(2, "0");
+                  const sec = String(m[6] || 0).padStart(2, "0");
+                  return `${dd}/${mm}/${yyyy} ${hh}:${min}:${sec}`;
+                }
+                return `${dd}/${mm}/${yyyy}`;
+              };
+
+              const records = [];
+              for (let r = bestHeaderRow + 1; r < rows.length; r++) {
+                if (!rows[r] || !rows[r].c) continue;
+
+                const getCellText = (idx) => {
+                  if (idx === undefined || idx === -1 || !rows[r].c[idx])
+                    return "";
+                  const c = rows[r].c[idx];
+                  const vStr =
+                    c.v !== undefined && c.v !== null ? String(c.v).trim() : "";
+                  const fStr =
+                    c.f !== undefined && c.f !== null ? String(c.f).trim() : "";
+                  if (vStr.startsWith("http://") || vStr.startsWith("https://"))
+                    return vStr;
+                  if (fStr !== "") return fStr;
+                  if (vStr.startsWith("Date(")) return formatGvizDateTime(vStr);
+                  return vStr;
+                };
+
+                const company = getCellText(
+                  companyIdx !== -1 ? companyIdx : colIndex,
+                );
+                const project = getCellText(projectIdx);
+                const orderId = getCellText(orderIdIdx);
+                if (!company && !orderId && !project) continue;
+
+                const steps = stepColMap.map((def, idx) => {
+                  if (def.plannedCol === -1) {
+                    return {
+                      stepNo: idx + 1,
+                      name: def.name,
+                      planned: "",
+                      actual: "",
+                      statusText: "",
+                      timeDelay: "",
+                      uploads: [],
+                      doer: "",
+                      remarks: "",
+                      status: "pending",
+                    };
+                  }
+
+                  const planned = getCellText(def.plannedCol);
+                  const actual = getCellText(def.actualCol);
+                  const statusText = getCellText(def.statusCol);
+                  const timeDelay = getCellText(def.delayCol);
+                  const doer = getCellText(def.doerCol);
+                  const remarks = getCellText(def.remarksCol);
+
+                  const uploads = [];
+                  if (def.uploadCol !== undefined) {
+                    const uText = getCellText(def.uploadCol);
+                    const matches = uText.match(/(https?:\/\/[^\s,]+)/gi);
+                    if (matches)
+                      matches.forEach((u) => {
+                        if (!uploads.includes(u)) uploads.push(u);
+                      });
+                  } else {
+                    for (let c = def.plannedCol; c <= def.blockEnd; c++) {
+                      const cellVal = getCellText(c);
+                      if (/https?:\/\//i.test(cellVal)) {
+                        const matches = cellVal.match(/(https?:\/\/[^\s,]+)/gi);
+                        if (matches)
+                          matches.forEach((u) => {
+                            if (!uploads.includes(u)) uploads.push(u);
+                          });
+                      }
+                    }
+                  }
+
+                  let status = "pending";
+                  const sl = statusText.toLowerCase().trim();
+                  if (
+                    sl === "done" ||
+                    sl === "yes" ||
+                    sl === "no" ||
+                    sl === "na" ||
+                    sl === "completed" ||
+                    sl === "1" ||
+                    sl.includes("done") ||
+                    sl.includes("complet") ||
+                    (!statusText && actual)
+                  ) {
+                    status = "done";
+                  } else if (
+                    sl === "in progress" ||
+                    sl === "wip" ||
+                    sl === "ongoing" ||
+                    (!statusText && planned)
+                  ) {
+                    status = "active";
+                  }
+
+                  return {
+                    stepNo: idx + 1,
+                    name: def.name,
+                    planned,
+                    actual,
+                    statusText,
+                    timeDelay,
+                    uploads,
+                    doer,
+                    remarks,
+                    status,
+                  };
+                });
+
+                const doneCount = steps.filter(
+                  (s) => s.status === "done",
+                ).length;
+                records.push({
+                  orderId: orderId || `ROW-${r + 1}`,
+                  company: company || "Unnamed Company",
+                  project: project || "",
+                  steps,
+                  doneCount,
+                  totalSteps: steps.length,
+                });
+              }
+
+              records.reverse();
+              fmsRecordsStore[config.id] = {
+                title: config.title,
+                icon: config.icon,
+                records,
+              };
+              updateMainFmsCardSummary();
+              return;
+            }
+
+            /* ====== HANDLE STANDARD KPI CARDS ====== */
+            let dateFilterColIdx = -1;
+            if (config.filterMode === "lastWeekMonSat") {
+              dateFilterColIdx = findColumnIndex(
+                normHeaderRow,
+                config.dateFilterColumn || "Date",
+                Boolean(config.exactMatchOnly),
+              );
+              if (dateFilterColIdx === -1) {
+                valueEl.textContent = "Date Col Missing";
+                return;
+              }
+            }
+
+            const requestedCols =
+              config.displayColumns && config.displayColumns.length > 0
+                ? config.displayColumns
+                : [config.columnName];
+            const mappedColumns = [];
+            requestedCols.forEach((reqCol) => {
+              const idx = findColumnIndex(
+                normHeaderRow,
+                reqCol,
+                Boolean(config.exactMatchOnly),
+              );
+              if (idx !== -1 && !mappedColumns.some((m) => m.index === idx))
+                mappedColumns.push({
+                  label: headerRowValues[idx] || reqCol,
+                  index: idx,
+                });
+            });
+            if (mappedColumns.length === 0)
+              headerRowValues.forEach((h, idx) => {
+                if (h) mappedColumns.push({ label: h, index: idx });
+              });
+
+            let sum = 0,
+              count = 0;
+            const extractedRows = [];
+
+            for (let r = headerRowIndex + 1; r < rows.length; r++) {
+              if (!rows[r] || !rows[r].c) continue;
+              const firstCell =
+                rows[r].c[0] && rows[r].c[0].v
+                  ? String(rows[r].c[0].v).trim().toLowerCase()
+                  : "";
+              if (firstCell === "total" || firstCell === "grand total")
+                continue;
+
+              if (config.filterMode === "lastWeekMonSat") {
+                const rowDateObj = parseCellToDateObj(
+                  rows[r].c[dateFilterColIdx],
+                );
+                if (
+                  !rowDateObj ||
+                  rowDateObj < weekRange.start ||
+                  rowDateObj > weekRange.end
+                )
+                  continue;
+              }
+              if (!rows[r].c[colIndex]) continue;
+              const cellVal =
+                rows[r].c[colIndex].v !== null &&
+                rows[r].c[colIndex].v !== undefined
+                  ? rows[r].c[colIndex].v
+                  : rows[r].c[colIndex].f;
+
+              if (
+                cellVal !== null &&
+                cellVal !== undefined &&
+                String(cellVal).trim() !== ""
+              ) {
+                if (
+                  config.condition &&
+                  String(cellVal).trim().toLowerCase() !==
+                    String(config.condition).trim().toLowerCase()
+                )
+                  continue;
+                if (config.calculationType === "sum") {
+                  const cleanNum = parseFloat(
+                    String(cellVal).replace(/[^0-9.-]+/g, ""),
+                  );
+                  if (isNaN(cleanNum)) continue;
+                  sum += cleanNum;
+                }
+                count++;
+                extractedRows.push(
+                  mappedColumns.map((col) => {
+                    const c = rows[r].c[col.index];
+                    if (!c) return "-";
+                    const vStr =
+                      c.v !== undefined && c.v !== null ? String(c.v) : "";
+                    const fStr =
+                      c.f !== undefined && c.f !== null ? String(c.f) : "";
+                    if (
+                      vStr.startsWith("http://") ||
+                      vStr.startsWith("https://")
+                    )
+                      return vStr;
+                    return fStr !== "" ? fStr : vStr !== "" ? vStr : "-";
+                  }),
+                );
+              }
+            }
+
+            extractedRows.reverse();
+            cardRecordsStore[config.id] = {
+              title: config.title,
+              icon: config.icon,
+              headers: mappedColumns.map((c) => c.label),
+              rows: extractedRows,
+            };
+            const finalResult = config.calculationType === "sum" ? sum : count;
+            valueEl.textContent = config.isCurrency
+              ? formatINR(finalResult)
+              : finalResult.toLocaleString("en-IN");
+            subtextEl.style.color = "#F07D00";
+            subtextEl.textContent = config.subtextPrefix || "";
+          } catch (err) {
+            if (valueEl) valueEl.textContent = "Error";
+            if (subtextEl) {
+              subtextEl.style.color = "#dc2626";
+              subtextEl.textContent = err.message;
+            }
+          }
+        });
+
+        await Promise.allSettled([notificationPromise, ...cardPromises]);
+        updateMainFmsCardSummary();
+        statusText.textContent = `Last synced: ${new Date().toLocaleTimeString()}`;
+      }
+
+      function handleCardClick(cardId) {
+        document
+          .querySelectorAll(".kpi-card")
+          .forEach((el) => el.classList.remove("active-card"));
+        const selectedCardEl = document.getElementById(cardId);
+        if (selectedCardEl) selectedCardEl.classList.add("active-card");
+        activeCardId = cardId;
+        openCardDetailsModal(cardId);
+      }
+
+      /* ====== LIVE FMS TIMELINE MODAL FUNCTIONS (UNIFIED 3-BUTTON VIEW) ====== */
+      function openFmsLiveModal(defaultCardId = "card-fms-lead-to-enquiry") {
+        document
+          .querySelectorAll(".kpi-card")
+          .forEach((el) => el.classList.remove("active-card"));
+        const mainCard = document.getElementById("card-fms-main");
+        if (mainCard) mainCard.classList.add("active-card");
+
+        const modal = document.getElementById("fmsLiveModal");
+        switchFmsTab(defaultCardId);
+        modal.style.display = "flex";
+      }
+
+      function switchFmsTab(cardId) {
+        activeFmsCardId = cardId;
+        activeFmsRecordIdx = 0;
+
+        document
+          .querySelectorAll(".fms-tab-btn")
+          .forEach((btn) => btn.classList.remove("active"));
+        const activeBtn = document.getElementById(`tab-${cardId}`);
+        if (activeBtn) activeBtn.classList.add("active");
+
+        const store = fmsRecordsStore[cardId];
+        document.getElementById("fmsModalSearch").value = "";
+        document.getElementById("fmsModalTitle").textContent = store
+          ? store.title
+          : "FMS Live Monitoring";
+        document.getElementById("fmsModalIcon").className =
+          (store && store.icon) || "fa-solid fa-diagram-project";
+        document.getElementById("fmsModalCount").textContent =
+          `${store ? store.records.length : 0} Records`;
+
+        renderFmsSidebar();
+        renderFmsTimeline();
+      }
+
+      function closeFmsLiveModal() {
+        document.getElementById("fmsLiveModal").style.display = "none";
+        document
+          .querySelectorAll(".kpi-card")
+          .forEach((el) => el.classList.remove("active-card"));
+      }
+
+      function renderFmsSidebar() {
+        const sidebar = document.getElementById("fmsRecordSidebar");
+        const store = fmsRecordsStore[activeFmsCardId];
+        if (!store || !store.records.length) {
+          sidebar.innerHTML = `<div class="empty-table-msg">No records found.</div>`;
+          return;
+        }
+        const query = document
+          .getElementById("fmsModalSearch")
+          .value.toLowerCase();
+        sidebar.innerHTML =
+          store.records
+            .map((rec, idx) => {
+              const match =
+                (rec.company && rec.company.toLowerCase().includes(query)) ||
+                (rec.project && rec.project.toLowerCase().includes(query)) ||
+                (rec.orderId && rec.orderId.toLowerCase().includes(query));
+              if (!match) return "";
+              const dots = rec.steps
+                .map((s) => `<div class="fms-mini-dot ${s.status}"></div>`)
+                .join("");
+              return `
+          <div class="fms-record-card ${idx === activeFmsRecordIdx ? "selected" : ""}" onclick="selectFmsRecord(${idx})">
+            <div class="fms-rec-title">${escapeHtml(rec.company)}</div>
+            ${rec.project ? `<div style="font-size:0.78rem; color:#4A4D52; margin-bottom:4px;"><i class="fa-solid fa-diagram-project" style="color:var(--brand-orange); font-size:0.7rem;"></i> ${escapeHtml(rec.project)}</div>` : ""}
+            <div class="fms-rec-meta">
+              <span class="fms-id-pill">${escapeHtml(rec.orderId)}</span>
+              <span>${rec.doneCount}/${rec.totalSteps} Done</span>
+            </div>
+            <div class="fms-mini-bar">${dots}</div>
+          </div>
+        `;
+            })
+            .join("") ||
+          `<div class="empty-table-msg">No matching project or company.</div>`;
+      }
+
+      function filterFmsSidebar() {
+        renderFmsSidebar();
+      }
+
+      function selectFmsRecord(idx) {
+        activeFmsRecordIdx = idx;
+        renderFmsSidebar();
+        renderFmsTimeline();
+      }
+
+function renderFmsTimeline() {
+        const pane = document.getElementById("fmsTimelinePane");
+        const store = fmsRecordsStore[activeFmsCardId];
+        if (!store || !store.records.length) {
+          pane.innerHTML = `<div class="empty-table-msg">Select a company to view its live FMS timeline.</div>`;
+          return;
+        }
+        const rec = store.records[activeFmsRecordIdx];
+        if (!rec) return;
+
+        const pct =
+          rec.totalSteps > 0
+            ? Math.round((rec.doneCount / rec.totalSteps) * 100)
+            : 0;
+
+        // सर्व steps (Completed, Active आणि Pending) दाखवा
+        const timelineHtml = rec.steps.length
+          ? rec.steps
+              .map((s) => {
+                const dotIcon =
+                  s.status === "done"
+                    ? `<i class="fa-solid fa-check"></i>`
+                    : s.status === "active"
+                      ? `<i class="fa-solid fa-play" style="font-size:9px"></i>`
+                      : s.stepNo;
+
+                const cardClass =
+                  s.status === "done"
+                    ? "done-step"
+                    : s.status === "active"
+                      ? "active-step"
+                      : "";
+                const badgeLabel = s.statusText
+                  ? escapeHtml(s.statusText)
+                  : s.status === "done"
+                    ? "Completed"
+                    : s.status === "active"
+                      ? "In Progress"
+                      : "Pending";
+                const badgeClass =
+                  s.status === "done"
+                    ? "badge-done"
+                    : s.status === "active"
+                      ? "badge-active"
+                      : "badge-pending";
+
+                const uploadsHtml =
+                  s.uploads && s.uploads.length > 0
+                    ? `<div class="fms-upload-wrap">${s.uploads
+                        .map(
+                          (url, uIdx) => `
+                  <a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="attachment-link">
+                    <i class="fa-solid fa-paperclip"></i> Open Document ${s.uploads.length > 1 ? `#${uIdx + 1}` : ""}
+                  </a>`,
+                        )
+                        .join("")}</div>`
+                    : "";
+
+                return `
+          <div class="fms-timeline-item">
+            <div class="fms-dot ${s.status}">${dotIcon}</div>
+            <div class="fms-content ${cardClass}">
+              <div class="fms-step-num-lbl">Step ${s.stepNo}</div>
+              <div class="fms-step-header">
+                <span class="fms-step-name">${escapeHtml(s.name)}</span>
+                <span class="fms-step-badge ${badgeClass}">${badgeLabel}</span>
+              </div>
+
+              <div class="fms-step-grid">
+                <div class="fms-field-box">
+                  <span class="fms-field-label">Planned</span>
+                  <span class="fms-field-value">${escapeHtml(s.planned || "-")}</span>
+                </div>
+                <div class="fms-field-box">
+                  <span class="fms-field-label">Actual</span>
+                  <span class="fms-field-value">${escapeHtml(s.actual || "-")}</span>
+                </div>
+                <div class="fms-field-box">
+                  <span class="fms-field-label">Status</span>
+                  <span class="fms-field-value">${escapeHtml(s.statusText || "-")}</span>
+                </div>
+                <div class="fms-field-box ${s.timeDelay && s.timeDelay !== "-" ? "delay" : ""}">
+                  <span class="fms-field-label">Time Delay</span>
+                  <span class="fms-field-value">${escapeHtml(s.timeDelay || "-")}</span>
+                </div>
+                <div class="fms-field-box ${s.doer ? "doer" : ""}">
+                  <span class="fms-field-label">Doer</span>
+                  <span class="fms-field-value">${escapeHtml(s.doer || "-")}</span>
+                </div>
+                ${
+                  s.remarks
+                    ? `
+                <div class="fms-field-box remarks">
+                  <span class="fms-field-label">Remarks</span>
+                  <span class="fms-field-value">${escapeHtml(s.remarks)}</span>
+                </div>`
+                    : ""
+                }
+              </div>
+
+              ${uploadsHtml}
+            </div>
+          </div>
+        `;
+              })
+              .join("")
+          : `<div class="empty-table-msg">या रेकॉर्डमध्ये कोणताही step डेटा उपलब्ध नाही.</div>`;
+
+        pane.innerHTML = `
+        <div class="fms-pane-header">
+          <div>
+            <h4>${escapeHtml(rec.company)}${rec.project ? ` — <span style="font-weight:500; color:#4A4D52;">${escapeHtml(rec.project)}</span>` : ""}</h4>
+            <span class="fms-id-pill">${escapeHtml(rec.orderId)}</span>
+          </div>
+          <span class="fms-progress-pill">${rec.doneCount}/${rec.totalSteps} Completed (${pct}%)</span>
+        </div>
+        <div class="fms-timeline">${timelineHtml}</div>
+      `;
+
+        pane.scrollTop = 0;
+      }
+
+      /* ====== STANDARD TABLE MODAL FUNCTIONS ====== */
+      function openCardDetailsModal(cardId) {
+        const modal = document.getElementById("cardDetailsPopupModal");
+        const store = cardRecordsStore[cardId];
+        document.getElementById("cardModalSearchInput").value = "";
+        document.getElementById("cardModalIcon").className =
+          (store && store.icon) || "fa-solid fa-table-list";
+
+        if (!store) {
+          document.getElementById("cardModalTitle").textContent = "Loading...";
+          document.getElementById("cardModalRecordCount").textContent =
+            "0 Records";
+          document.getElementById("cardModalTableHead").innerHTML = "";
+          document.getElementById("cardModalTableBody").innerHTML =
+            `<tr><td class="empty-table-msg">Please Wait... Data Loading</td></tr>`;
         } else {
-          thead.innerHTML = `<tr>${store.headers.map(h => `<th>${escapeHtml(h)}</th>`).join('')}</tr>`;
-          tbody.innerHTML = store.rows.map(row => `
-            <tr>${row.map(cell => `<td>${formatCellContent(cell)}</td>`).join('')}</tr>
-          `).join('');
+          document.getElementById("cardModalTitle").textContent = store.title;
+          document.getElementById("cardModalRecordCount").textContent =
+            `${store.rows.length} Records`;
+          if (!store.headers.length || !store.rows.length) {
+            document.getElementById("cardModalTableHead").innerHTML = "";
+            document.getElementById("cardModalTableBody").innerHTML =
+              `<tr><td class="empty-table-msg">No data is available in this card.</td></tr>`;
+          } else {
+            document.getElementById("cardModalTableHead").innerHTML =
+              `<tr>${store.headers.map((h) => `<th>${escapeHtml(h)}</th>`).join("")}</tr>`;
+            document.getElementById("cardModalTableBody").innerHTML = store.rows
+              .map(
+                (row) =>
+                  `<tr>${row.map((cell) => `<td>${formatCellContent(cell)}</td>`).join("")}</tr>`,
+              )
+              .join("");
+          }
         }
+        modal.style.display = "flex";
       }
 
-      modal.style.display = "flex";
-    }
+      function closeCardDetailsModal() {
+        activeCardId = null;
+        document.getElementById("cardDetailsPopupModal").style.display = "none";
+        document
+          .querySelectorAll(".kpi-card")
+          .forEach((el) => el.classList.remove("active-card"));
+      }
 
-    function closeCardDetailsModal() {
-      activeCardId = null;
-      document.getElementById('cardDetailsPopupModal').style.display = "none";
-      document.querySelectorAll('.kpi-card').forEach(el => el.classList.remove('active-card'));
-    }
+      function filterCardModalTable() {
+        const query = document
+          .getElementById("cardModalSearchInput")
+          .value.toLowerCase();
+        let visibleCount = 0;
+        document.querySelectorAll("#cardModalTableBody tr").forEach((row) => {
+          const match = row.textContent.toLowerCase().includes(query);
+          row.style.display = match ? "" : "none";
+          if (match) visibleCount++;
+        });
+        document.getElementById("cardModalRecordCount").textContent =
+          `${visibleCount} Records`;
+      }
 
-    function filterCardModalTable() {
-      const query = document.getElementById('cardModalSearchInput').value.toLowerCase();
-      const rows = document.querySelectorAll('#cardModalTableBody tr');
-      let visibleCount = 0;
+      function filterDashboardCards() {
+        const input = document
+          .getElementById("systemSearchInput")
+          .value.toLowerCase();
+        document.querySelectorAll(".kpi-card").forEach((card) => {
+          card.style.display = card.textContent.toLowerCase().includes(input)
+            ? "flex"
+            : "none";
+        });
+      }
 
-      rows.forEach(row => {
-        const match = row.textContent.toLowerCase().includes(query);
-        row.style.display = match ? '' : 'none';
-        if (match) visibleCount++;
+      function logout() {
+        sessionStorage.removeItem("isLoggedIn");
+        window.location.href = "login.html";
+      }
+      function toggleNav() {
+        document.getElementById("topnav").classList.toggle("open");
+      }
+
+      window.addEventListener("DOMContentLoaded", () => {
+        renderHomeDateWithDay();
+        renderInitialCards();
+        loadAllSheetsData();
       });
-
-      document.getElementById('cardModalRecordCount').textContent = `${visibleCount} Records`;
-    }
-
-    function filterDashboardCards() {
-      const input = document.getElementById('systemSearchInput').value.toLowerCase();
-      const cards = document.querySelectorAll('.kpi-card');
-      cards.forEach(card => {
-        const text = card.textContent.toLowerCase();
-        card.style.display = text.includes(input) ? 'flex' : 'none';
-      });
-    }
-
-    function logout() {
-      sessionStorage.removeItem('isLoggedIn');
-      window.location.href = 'login.html';
-    }
-
-    window.addEventListener('DOMContentLoaded', () => {
-      renderHomeDateWithDay();
-      renderInitialCards();
-      loadAllSheetsData();
-    });
-
-     function toggleNav() {
-    document.getElementById('topnav').classList.toggle('open');
-  }
-  </script>
+    </script>
     <script src="script.js"></script>
-</body>
+  </body>
 </html>
