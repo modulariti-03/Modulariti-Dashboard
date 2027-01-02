@@ -942,26 +942,20 @@
     </style>
   </head>
   <body>
-    <script>
-      if (sessionStorage.getItem("isLoggedIn") !== "true") {
-        window.location.href = "login.html";
-      }
-    </script>
-
+ 
     <header class="topnav" id="topnav">
       <div class="topnav-brand">
         <img
           src="Modulariti_Logo.png"
           alt="MODULARITI Logo"
           class="topnav-logo"
-          onerror="
-            this.src = 'https://via.placeholder.com/180x50?text=MODULARITI'
-          "
-        />
+          onerror="this.src = 'https://via.placeholder.com/180x50?text=MODULARITI'"/>
       </div>
+      
       <button class="topnav-toggle" onclick="toggleNav()" aria-label="Menu">
         <i class="fa-solid fa-bars"></i>
       </button>
+
       <nav class="topnav-menu">
         <a href="documents.html" class="topnav-link"
           ><i class="fa-solid fa-file-contract"></i
