@@ -146,11 +146,7 @@
 </head>
 <body>
 
-  <script>
-    if (sessionStorage.getItem('isLoggedIn') !== 'true') {
-      window.location.href = 'login.html';
-    }
-  </script>
+
 
   <header class="topnav" id="topnav">
     <div class="topnav-brand">
@@ -558,7 +554,34 @@
      function toggleNav() {
     document.getElementById('topnav').classList.toggle('open');
   }
-  </script>
 
+  document.addEventListener('DOMContentLoaded', () => {
+  if (sessionStorage.getItem('isLoggedIn') !== 'true') {
+    window.location.replace('login.html');
+    return;
+  }
+
+  const role = (sessionStorage.getItem('loggedInUserRole') || '').toLowerCase().trim();
+  const blockedPages = JSON.parse(sessionStorage.getItem('blockedPages') || '[]')
+    .map(p => p.toLowerCase().trim());
+
+
+  const currentPage = window.location.pathname.split('/').pop().toLowerCase();
+  if (role !== 'admin' && blockedPages.includes(currentPage)) {
+    window.location.replace(sessionStorage.getItem('homePage') || 'documents.html');
+    return;
+  }
+
+
+  if (role !== 'admin') {
+    document.querySelectorAll('a, .topnav-link, .nav-btn').forEach(link => {
+      const href = (link.getAttribute('href') || '').toLowerCase().split('?')[0].split('#')[0].split('/').pop();
+      if (href && blockedPages.includes(href)) {
+        link.remove(); 
+      }
+    });
+  }
+});
+  </script>
 </body>
 </html>
