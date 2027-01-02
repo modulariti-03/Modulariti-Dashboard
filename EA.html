@@ -217,7 +217,7 @@
       </div>
 
       <div class="modal-nav-bar">
-        <span id="sheetFilterBadge" class="badge-filter-info">Showing: All Records (Newest First)</span>
+        <span id="sheetFilterBadge" class="badge-filter-info">Showing: All Records</span>
         <span id="sheetStatusText" style="font-size: 0.85rem; color: #000000; margin-left: auto;"></span>
       </div>
 
@@ -267,7 +267,7 @@
       const container = document.getElementById("sheetTableContainer");
 
       titleEl.innerHTML = `<i class="fa-solid fa-table" style="color: #2563eb;"></i> ${config.title}`;
-      badgeEl.textContent = "Showing: All Records (Newest First)";
+      badgeEl.textContent = "Showing: All Records";
       statusEl.textContent = "Fetching live data...";
 
       container.innerHTML = `
