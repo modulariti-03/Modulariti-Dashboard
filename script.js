@@ -29,9 +29,9 @@ const employeesData = [
         calcType: 'count_match', 
         matchValue: 'Hot',
         icon: 'fa-solid fa-fire',
-        accentColor: '#DC2626',
-        bgTint: '#FEF2F2',
-        borderTint: '#FECACA',
+        accentColor: '#F07D00',
+        bgTint: '#FFF4E8',
+        borderTint: '#FFD8B0',
         selectedColumns: ['Date','Firm Name','Client Name','Lead Type']
       },
       {
@@ -42,9 +42,9 @@ const employeesData = [
         columnName: 'Call Date',
         calcType: 'count_date', 
         icon: 'fa-solid fa-phone-volume',
-        accentColor: '#0284C7',
-        bgTint: '#F0F9FF',
-        borderTint: '#BAE6FD',
+        accentColor: '#F07D00',
+        bgTint: '#FFF4E8',
+        borderTint: '#fceee1',
         selectedColumns: ['Call Date','Company Name','Name','Category','Remark',]
 
       }
@@ -68,12 +68,13 @@ const employeesData = [
       }
     ],
     sheets: [
-      { name: 'Registered Lead', docId: '1lvM9C2ujtwB0OVdUxIxZesYiKk_-FBCAalroeyf3pfY', gid: '516693356', selectedColumns: ['Doer Name', 'Project Name','Client Name',  'Location', 'Quoted Amount','Stage'] },
+      { name: 'Registered Lead', docId: '1lvM9C2ujtwB0OVdUxIxZesYiKk_-FBCAalroeyf3pfY', gid: '516693356', selectedColumns: ['Date', 'Project Name','Client Name',  'Location', 'Quoted Amount','Stage','Remark'] },
       { name: 'Daily Report',formUrl:'https://script.google.com/macros/s/AKfycbyQmRzwOrAZdVK-_P6KqF7EOpE27ZF_uIhX_pu85_5Rd_x_v-v7nIPjQrM7kHzfZB2R/exec', docId: '1Pn6UY6wt0Ermdk93TRcmTpaWe7NRsFCsURi_hBCfvdU', gid: '1344169583', selectedColumns: ['Date','Executive Name', 'In - Time','Experience Center Visit',  'Enquiry Generated', 'Client Visit','Site Visit','Describe Day Activities','Out Time','Next Day','Next Day Schedule'] },
       { name: 'Client Meeting Tracker',formUrl:'https://script.google.com/macros/s/AKfycbwn8ULUXZT6-rGIxGywiXDAKCemjqdmIdAt7oR6IiIskPRj9vvzpXtcnnDiXqWwGANPfA/exec', docId: '1O3U2i0kupIaLuAUCynX7j3VdPLFCt_xiifiTPUPbzLY', gid: '326542808', selectedColumns: ['Date', 'Category','Firm Name',  'Client Name', 'Location','Discussion Notes ','Stage'] },
       { name: 'Travel & Expense Claims', formUrl:'https://docs.google.com/forms/d/e/1FAIpQLSceNmdF0mXkPjid9HOpIg81yq4PdDVNNA7reXcd0dmd18dIPw/viewform', docId: '18gjIt7CvJ4F075Dn1xRDl1Wo5NTSQwDKUM1EIOMz1xo', gid: '1028818296', selectedColumns: ['Date','Name', 'From', 'To', 'Km', 'Upload'] },
       { name: 'Leave Application', formUrl:'https://docs.google.com/forms/d/e/1FAIpQLScVKjl4j1wPbzV4QFAK9TlP8xpOkrHYxej75WTdFzt-lkV4Dg/viewform', docId: '1mrjfYpGMSMY-Em7Y4O4m9JZgfED0gdvbdPBD9qscgcM', gid: '148992', selectedColumns: ['Employee Name', 'Leave Type', 'Reason/Purpose', 'Half Day', 'Start Date of Leave','End Date of Leave'] },
       { name: 'Old Daily Report',formUrl:'https://script.google.com/macros/s/AKfycbyQmRzwOrAZdVK-_P6KqF7EOpE27ZF_uIhX_pu85_5Rd_x_v-v7nIPjQrM7kHzfZB2R/exec', docId: '1Pn6UY6wt0Ermdk93TRcmTpaWe7NRsFCsURi_hBCfvdU', gid: '1399501440', selectedColumns: ['Date','Executive Name', 'In - Time','Experience Center Visit',  'Enquiry Generated', 'Client Visit','Site Visit','Out Time','Next Day','Next Day Schedule'] }
+
     ]
   },
 ];
@@ -83,46 +84,63 @@ let currentActiveSheet = null;
 let currentDelegationSheet = null;
 
 
-const ADMIN_ONLY_PAGES = ['systems.html', 'crm.html', 'mis.html', 'ea.html'];
-
+// ==================== DYNAMIC PAGE ACCESS CONTROL ====================
 function getCurrentRole() {
   return (sessionStorage.getItem('loggedInUserRole') || '').toLowerCase().trim();
 }
 
+function getBlockedPages() {
+  try {
+    const list = JSON.parse(sessionStorage.getItem('blockedPages') || '[]');
+    return Array.isArray(list) ? list.map(p => p.toLowerCase().trim()) : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function getUserHomePage() {
+  return sessionStorage.getItem('homePage') || 'documents.html';
+}
+
 function isRestrictedPage(pathOrHref) {
   if (!pathOrHref) return false;
-  const clean = pathOrHref.toLowerCase().split('?')[0].split('#')[0];
-  return ADMIN_ONLY_PAGES.some(page => {
-    const pageWithoutExt = page.replace('.html', '');
-    return (
-      clean.includes(page) ||
-      clean.endsWith('/' + pageWithoutExt) ||
-      clean === pageWithoutExt
-    );
+  if (getCurrentRole() === 'admin') return false; 
+
+  const blockedPages = getBlockedPages();
+  const clean = pathOrHref.toLowerCase().split('?')[0].split('#')[0].split('/').pop();
+
+  if (!clean) return false;
+
+  return blockedPages.some(page => {
+    const pageNoExt = page.replace('.html', '');
+    return clean === page || clean === pageNoExt;
   });
 }
 
 function applyRoleAccess() {
-  const isAdmin = getCurrentRole() === 'admin';
-  if (!isAdmin) {
-    document.querySelectorAll('.topnav-link, .nav-btn').forEach(link => {
-      const href = link.getAttribute('href') || '';
-      if (isRestrictedPage(href)) {
-        link.remove();
-      }
-    });
-  }
+  if (getCurrentRole() === 'admin') return;
+
+  document.querySelectorAll('a, .topnav-link, .nav-btn').forEach(link => {
+    const href = link.getAttribute('href') || '';
+    if (href && href !== '#' && isRestrictedPage(href)) {
+      link.remove(); 
+    }
+  });
 }
 
 function enforcePageAccess() {
-  const isAdmin = getCurrentRole() === 'admin';
+  if (sessionStorage.getItem('isLoggedIn') !== 'true') {
+    window.location.replace('login.html');
+    return;
+  }
+
   const currentPage = window.location.pathname.split('/').pop().toLowerCase();
-  if (!isAdmin && isRestrictedPage(currentPage)) {
-    window.location.replace('employee.html');
+  if (isRestrictedPage(currentPage)) {
+    window.location.replace(getUserHomePage());
   }
 }
-
 enforcePageAccess();
+
 
 document.addEventListener('DOMContentLoaded', () => {
   if (sessionStorage.getItem('isLoggedIn') !== 'true') {
@@ -171,22 +189,14 @@ document.addEventListener('DOMContentLoaded', () => {
 function setupNavigation() {
   const navBtns = document.querySelectorAll('.nav-btn');
   const views = document.querySelectorAll('.content-view');
-  const role = (sessionStorage.getItem('loggedInUserRole') || '').toLowerCase().trim();
-  const isAdmin = role === 'admin';
-  // const restrictedPages = ['system.html', 'crm.html', 'mis.html'];
 
   navBtns.forEach(btn => {
     btn.onclick = (e) => {
       const href = (btn.getAttribute('href') || '').toLowerCase();
       const targetView = btn.getAttribute('data-target');
 
-      if (!isAdmin && isRestrictedPage(href)) {
-  e.preventDefault();
-  return false;
-}
-
-      // Click var suddha non-admin la block kara
-      if (!isAdmin && restrictedPages.some(page => href.includes(page))) {
+      // इथे आता थेट isRestrictedPage() वापरले आहे
+      if (isRestrictedPage(href)) {
         e.preventDefault();
         return false;
       }
@@ -310,11 +320,9 @@ function isValidDateCell(cell) {
     return false;
   }
 
-  // DD/MM/YYYY, DD-MM-YYYY, DD.MM.YYYY
   if (/^\d{1,2}[\/\-\.]\d{1,2}[\/\-\.]\d{2,4}(\s.*)?$/.test(str)) {
     return true;
   }
-  // YYYY-MM-DD
   if (/^\d{4}[\/\-\.]\d{1,2}[\/\-\.]\d{1,2}(\s.*)?$/.test(str)) {
     return true;
   }
@@ -1657,7 +1665,7 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 function logout() {
-  sessionStorage.removeItem('isLoggedIn');
+  sessionStorage.clear();
   window.location.href = 'login.html';
 }
 
@@ -1962,3 +1970,4 @@ window.handleMISGvizResponse = function(response) {
 
   container.innerHTML = html;
 };
+
