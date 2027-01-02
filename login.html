@@ -9,12 +9,6 @@
     <link rel="manifest" href="favicon/site.webmanifest" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-     <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
-<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-<link rel="shortcut icon" href="/favicon.ico" />
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-<link rel="manifest" href="/site.webmanifest" />
-    
     <title>MODULARITI - Login</title>
     <style>
         :root {
@@ -37,7 +31,7 @@
         }
 
         body {
-            background-color: #0f172a; 
+            background-color: #0f172a;
             min-height: 100vh;
             display: flex;
             justify-content: center;
@@ -66,7 +60,6 @@
             z-index: 1;
         }
 
-        /* Premium Light Glass Card */
         .login-card {
             background: var(--card-glass);
             backdrop-filter: blur(20px);
@@ -76,7 +69,7 @@
             max-width: 400px;
             padding: 2.25rem 2rem;
             border-radius: 20px;
-            box-shadow: 
+            box-shadow:
                 0 20px 40px rgba(0, 0, 0, 0.25),
                 0 0 30px var(--primary-orange-glow);
             position: relative;
@@ -231,15 +224,12 @@
 </head>
 <body>
 
-    <!-- Fullscreen Background Video -->
     <video autoplay muted loop playsinline id="bgVideo">
         <source src="Login Video.mp4" type="video/mp4">
-        <!-- Your browser does not support HTML5 video. -->
     </video>
     <div class="video-overlay"></div>
 
     <div class="login-card">
-        <!-- Logo Header -->
         <div class="logo-container">
             <img src="Modulariti_Logo.png" alt="MODULARITI Logo" onerror="this.style.display='none'">
         </div>
@@ -277,6 +267,34 @@
         const errorMessage = document.getElementById('errorMessage');
         const submitBtn = document.getElementById('submitBtn');
 
+        // कोणाला कोणती पेजेस दिसावीत / लपवावीत ते इथे ठरवा
+        const USERS_DB = {
+            'admin': {
+                pass: 'Modulariti@2026',
+                role: 'admin',
+                empId: 'admin',
+                name: 'Admin',
+                homePage: 'documents.html',
+                blockedPages: []
+            },
+            'lokesh': {
+                pass: 'Lokesh@1410',
+                role: 'employee',
+                empId: 'lokesh-k',
+                name: 'Lokesh Katariya',
+                homePage: 'employee.html',
+                blockedPages: ['systems.html', 'crm.html', 'mis.html', 'ea.html']
+            },
+          'namrata': {
+    pass: 'Namrata@2027',
+    role: 'viewer',
+    empId: 'namrata',
+    name: 'Namrata',
+    homePage: 'documents.html',
+    blockedPages: ['index.html','employee.html'] 
+}
+        };
+
         togglePasswordBtn.addEventListener('click', () => {
             const isPassword = passwordInput.type === 'password';
             passwordInput.type = isPassword ? 'text' : 'password';
@@ -290,26 +308,22 @@
             const username = usernameInput.value.trim().toLowerCase();
             const password = passwordInput.value.trim();
 
-            const USERS_DB = {
-                'admin': { pass: 'Modulariti@2026', role: 'admin', empId: 'admin', name: 'Admin'},
-                'lokesh': { pass: 'Lokesh@1410', role: 'employee', empId: 'lokesh-k', name: 'Lokesh Katariya'},
-            };
-
-            const user = USERS_DB[username];
+            const user = Object.prototype.hasOwnProperty.call(USERS_DB, username) ? USERS_DB[username] : null;
 
             if (user && user.pass === password) {
                 submitBtn.disabled = true;
                 submitBtn.textContent = 'Authenticating...';
-                
+
+                sessionStorage.clear();
                 sessionStorage.setItem('isLoggedIn', 'true');
                 sessionStorage.setItem('loggedInUserRole', user.role);
                 sessionStorage.setItem('loggedInEmpId', user.empId);
                 sessionStorage.setItem('loggedInUserName', user.name);
+                sessionStorage.setItem('homePage', user.homePage || 'documents.html');
+                sessionStorage.setItem('accessIds', JSON.stringify([user.empId]));
+                sessionStorage.setItem('blockedPages', JSON.stringify(user.blockedPages || []));
 
-                const allowedIds = user.accessIds || [user.empId];
-                sessionStorage.setItem('accessIds', JSON.stringify(allowedIds));
-
-                window.location.href = 'documents.html'; 
+                window.location.href = user.homePage || 'documents.html';
             } else {
                 showError('Invalid Username or Password!');
             }
